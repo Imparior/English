@@ -43,7 +43,7 @@ const num = (s: string | null) => Number((s ?? '').replace(/\s/g, '').replace(',
 
 test('record, open voice lab, see measurements', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('Лаборатория голоса').click();
+  await page.getByText('Голосовая лаборатория').click();
   await page.getByRole('button', { name: 'Записать', exact: true }).click();
   await page.waitForTimeout(4500);
   await page.getByRole('button', { name: 'Стоп' }).click();

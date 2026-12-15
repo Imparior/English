@@ -21,7 +21,11 @@ test('record, save, persists after reload, delete', async ({ page }) => {
 
 test('back is one step', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('Хранилище').click();
+  await page.locator('.top').getByRole('button', { name: 'Настройки' }).click();
+  await page.locator('.page').getByText('Хранилище', { exact: true }).click();
+  await expect(page.getByText('Защита от очистки браузером')).toBeVisible();
   await page.goBack();
-  await expect(page.getByText('Продолжить обучение')).toBeVisible();
+  await expect(page.getByText('Версия')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByText('Узнаем, с чего начать')).toBeVisible();
 });
