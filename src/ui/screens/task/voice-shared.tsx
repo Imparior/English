@@ -1,7 +1,7 @@
 // Pieces the voice trainers (F, G, H) share: the take block (player + measurements + what was not measured), targets switches, grade block, recording helpers.
 import type { ReactNode } from 'react';
-import type { LearnerState, Result, Task } from '../../../engine';
-import { gradeOptions } from '../../../session';
+import type { LearnerState, Task } from '../../../engine';
+import { type SelfGrade, gradeOptions } from '../../../session';
 import type { AnalysisSummary } from '../../../storage';
 import { SELF_TAGS } from '../../../session';
 import type { Attempt } from '../../../engine';
@@ -46,7 +46,7 @@ export function TargetsBlock({ head, items, used, onToggle, hint }: { head: stri
 }
 
 export function GradeBlock({ learner, task, hints, grade, onGrade, tags, onTag, withTags }: {
-  learner: LearnerState; task: Task; hints: number; grade: Result | null; onGrade: (r: Result) => void; tags?: string[]; onTag?: (t: string) => void; withTags?: boolean;
+  learner: LearnerState; task: Task; hints: number; grade: SelfGrade | null; onGrade: (r: SelfGrade) => void; tags?: string[]; onTag?: (t: string) => void; withTags?: boolean;
 }) {
   return (
     <Block head="ОЦЕНИ САМ">

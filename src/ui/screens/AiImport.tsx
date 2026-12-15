@@ -18,7 +18,7 @@ const ruError = (e: string): string =>
         : /^v must be/.test(e) ? 'Версия отчёта (v) не поддерживается.'
           : /neither items/.test(e) ? 'В отчёте нет ни разбора ответов, ни конструкций: возможно, id не из твоего журнала.'
             : e;
-const RESULT_RU = ['Неверно', 'С ошибкой', 'Почти', 'Верно'];
+const RESULT_RU = ['Неверно', 'С ошибкой', 'Верно', 'Верно'];
 const VERDICT_RU = { correct: 'Верно', acceptable: 'Приемлемо', incorrect: 'Ошибка' } as const;
 
 interface Done { res: ReviewImportResult; undo: { changed: Attempt[]; attempts: Attempt[]; learner: LearnerState } | null }

@@ -1,8 +1,8 @@
 // G · Быстрый ответ: the question is spoken once, then the microphone starts by itself; the answer is a recording (or typed text). The analyzer measures
 // the time to the first word. Review: the take, measured values, sample answers, which target constructions were used (the learner's own mark), self grade, error tags.
 import { useEffect, useRef, useState } from 'react';
-import type { HintUse, Result } from '../../../engine';
-import type { Outcome } from '../../../session';
+import type { HintUse } from '../../../engine';
+import { type Outcome, type SelfGrade, keepsTags, selfResult } from '../../../session';
 import { useApp } from '../../app-data';
 import { AnswerLine, BigPlay, Block, BlockBody, Button, Field, Foot, Hint, ModeHead, Pattern, Recorder, TaskCard, TaskLayout, Variants, Verdict } from '../../components';
 import { useVoiceTake } from '../../voice/use-take';
@@ -22,7 +22,7 @@ export function TrainerG({ rt, session, learner, settings, queue, save, next, sk
   const [typing, setTyping] = useState(false);
   const [typed, setTyped] = useState<string | null>(null);
   const [text, setText] = useState('');
-  const [grade, setGrade] = useState<Result | null>(null);
+  const [grade, setGrade] = useState<SelfGrade | null>(null);
   const [tags, setTags] = useState<string[]>([]);
   const [used, setUsed] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
@@ -52,11 +52,11 @@ export function TrainerG({ rt, session, learner, settings, queue, save, next, sk
     if (grade === null || saving) return;
     setSaving(true);
     const t = clock.take();
-    const errorTags = grade >= 2 ? [] : tags;
+    const errorTags = keepsTags(grade) ? tags : [];
     let o: Outcome;
     if (reviewTyped) {
       o = {
-        result: grade, graded: 'self', selfGrade: grade, errorTags, hintsUsed, answerText: (typed as string).slice(0, 1000), acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
+        result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags, hintsUsed, answerText: (typed as string).slice(0, 1000), acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
         promptEn: q.en, latencyMs: t.latencyMs, durationMs: t.durationMs,
       };
     } else {
@@ -64,7 +64,7 @@ export function TrainerG({ rt, session, learner, settings, queue, save, next, sk
         mode: 'G', referenceText: q.en, promptEn: q.en, constructionIds: [c.id], taskId: task.id, sessionId: session.id, attemptNo: attemptNoOf(app.attempts, task), hints: 0, used: [...used],
       });
       o = {
-        result: grade, graded: 'self', selfGrade: grade, errorTags, hintsUsed, promptEn: q.en, acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
+        result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags, hintsUsed, promptEn: q.en, acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
         // measured by the analyzer: time from the start of the recording (right after the question) to the first speech
         latencyMs: vt.summary?.latencyMs ?? t.durationMs, durationMs: t.durationMs, ...(recordingId ? { recordingId } : {}),
       };

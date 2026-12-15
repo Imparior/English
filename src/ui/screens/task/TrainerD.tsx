@@ -1,7 +1,7 @@
 // D · Трансформация: change a base sentence step by step. Each step is checked on its own; the attempt is as good as its weakest step.
 import { useEffect, useState } from 'react';
-import type { HintUse, Result } from '../../../engine';
-import { type StepRecord, evaluateSteps, evaluateTyped, fastFor, gradeOptions, type TypedEvaluation } from '../../../session';
+import type { HintUse } from '../../../engine';
+import { type SelfGrade, type StepRecord, evaluateSteps, evaluateTyped, fastFor, gradeOptions, type TypedEvaluation } from '../../../session';
 import { Block, Button, ConstructionCard, Field, Foot, HintPanel, ModeHead, Row, Rows, StatusWord, TaskCard, TaskLayout } from '../../components';
 import { MODE_META, TypedReview, skillOf, stageName, stageNow, suggestedQuick, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
@@ -15,7 +15,8 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
   const [text, setText] = useState('');
   const [done, setDone] = useState<StepRecord[]>([]);
   const [ev, setEv] = useState<TypedEvaluation | null>(null);
-  const [grade, setGrade] = useState<0 | 1 | 2 | 3 | null>(null);
+  const [grade, setGrade] = useState<SelfGrade | null>(null);
+  const [gaveUp, setGaveUp] = useState(false);
   const [tags, setTags] = useState<string[]>([]);
   const [hint, setHint] = useState(false);
   const [timing, setTiming] = useState({ latencyMs: 0, durationMs: 0 });
@@ -27,7 +28,7 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
   // the previous answer is the base of the next step (the learner's own, or the accepted one when he missed)
   useEffect(() => { setDirty(!finished && ((text.trim().length > 0 && !ev) || done.length > 0)); }, [text, ev, done.length, finished, setDirty]);
 
-  const evalStep = (selfGrade?: Result) => evaluateTyped({
+  const evalStep = (selfGrade?: SelfGrade) => evaluateTyped({
     text, accepted: step.answers, hintsUsed, ...timing, fastMs: fastFor(task), promptRu: step.instructionRu, promptEn: set.base,
     ...(selfGrade !== undefined ? { selfGrade, errorTags: tags } : {}),
   });
@@ -35,7 +36,7 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
     const o = e.outcome!;
     return {
       promptRu: step.instructionRu, answerText: answer, accepted: step.answers, result: o.result, graded: o.graded, errorTags: o.errorTags,
-      autoVerdict: e.check.kind === 'match' ? 'match' : 'no-match', ...(o.selfGrade !== undefined ? { selfGrade: o.selfGrade } : {}),
+      autoVerdict: o.autoVerdict ?? 'no-match', ...(o.selfGrade !== undefined ? { selfGrade: o.selfGrade } : {}),
     };
   };
   /** The last step is done: save the whole attempt (all steps) once. */
@@ -49,9 +50,10 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
   async function check(skip: boolean) {
     const t = clock.take();
     setTiming(t);
-    const answer = skip ? '' : text;
-    const e = evaluateTyped({ text: answer, accepted: step.answers, hintsUsed, ...t, fastMs: fastFor(task), promptRu: step.instructionRu, promptEn: set.base });
-    if (skip) setText('');
+    // "Не знаю": the text in the box (if any) is kept verbatim, the step is 0 and graded by the learner
+    const answer = text;
+    const e = evaluateTyped({ text: answer, accepted: step.answers, hintsUsed, ...t, fastMs: fastFor(task), promptRu: step.instructionRu, promptEn: set.base, ...(skip ? { gaveUp: true } : {}) });
+    setGaveUp(skip);
     setEv(e);
     setTags(suggestedQuick(e.check));
     if (last && e.outcome) await saveAll(e, answer, t);
@@ -62,7 +64,7 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
     const e = ev.outcome ? ev : evalStep(grade ?? 0);
     if (last) { await saveAll(e, text); await next(); return; }
     setDone([...done, stepRecord(e, text)]);
-    setI(i + 1); setText(''); setEv(null); setGrade(null); setTags([]);
+    setI(i + 1); setText(''); setEv(null); setGrade(null); setGaveUp(false); setTags([]);
   }
 
   const head = <ModeHead mode="D" name={MODE_META.D.name} help="Измени фразу по шагам" />;
@@ -88,7 +90,7 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
   const b = ev
     ? (
       <TypedReview
-        check={ev.check} text={text} accepted={step.answers} explain={step.explainRu} grade={grade} onGrade={setGrade} tags={tags}
+        check={ev.check} gaveUp={gaveUp} text={text} accepted={step.answers} explain={step.explainRu} grade={grade} onGrade={setGrade} tags={tags}
         onTag={(t) => setTags((xs) => (xs.includes(t) ? xs.filter((x) => x !== t) : [...xs, t]))}
         gradeOptions={gradeOptions(skillOf(learner, task), task, hintsUsed.length, Date.now())}
         after={finished && info ? { stage: info.stage, pattern: c.pattern, next: info.nextReview } : null}

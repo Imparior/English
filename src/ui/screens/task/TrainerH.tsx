@@ -1,8 +1,7 @@
 // H · Свободная речь: a Russian topic, 30-60 s of talking (pause / resume, hard cap 2:00), review with the analyzer's values, target switches, self grade.
 // The saved recording is queued for an AI review (the Row leads to the ai screen, where the recordings pack is exported).
 import { useEffect, useState } from 'react';
-import type { Result } from '../../../engine';
-import type { Outcome } from '../../../session';
+import { type Outcome, type SelfGrade, selfResult } from '../../../session';
 import { useApp } from '../../app-data';
 import { Block, BlockBody, Button, Foot, Hint, ModeHead, Recorder, Row, Rows, TaskCard, TaskLayout, Waveform } from '../../components';
 import { useNav } from '../../router';
@@ -20,7 +19,7 @@ export function TrainerH({ rt, session, learner, queue, save, next, skip, setDir
   const app = useApp();
   const { go } = useNav();
   const clock = useTaskClock();
-  const [grade, setGrade] = useState<Result | null>(null);
+  const [grade, setGrade] = useState<SelfGrade | null>(null);
   const [used, setUsed] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
   const vt = useVoiceTake({ maxMs: H_MAX_MS });
@@ -40,7 +39,7 @@ export function TrainerH({ rt, session, learner, queue, save, next, skip, setDir
       mode: 'H', promptRu: tp.ru, constructionIds: [c.id], taskId: task.id, sessionId: session.id, attemptNo: attemptNoOf(app.attempts, task), hints: 0, used: [...used], queued: true,
     });
     const o: Outcome = {
-      result: grade, graded: 'self', selfGrade: grade, errorTags: [], hintsUsed: [], promptRu: tp.ru, latencyMs: vt.summary?.latencyMs ?? t.latencyMs, durationMs: t.durationMs,
+      result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags: [], hintsUsed: [], promptRu: tp.ru, latencyMs: vt.summary?.latencyMs ?? t.latencyMs, durationMs: t.durationMs,
       ...(recordingId ? { recordingId } : {}),
     };
     await save(o);

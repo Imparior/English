@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { pack } from '../content/data';
 import {
-  type Attempt, type LearnerState, type Result, applyAttempt, emptyLearner, indexContent, mulberry32, stageOf, applyDiagnostic, DAY_MS,
+  type Attempt, type LearnerState, type Result, applyAttempt, emptyLearner, indexContent, isClean, mulberry32, review as srsReview, stageOf, applyDiagnostic, DAY_MS,
 } from '../engine';
 import type { StoredSession, TaskResult } from '../storage';
 import {
@@ -62,8 +62,26 @@ describe('answer record', () => {
     const g = evaluateTyped({ ...base, text: 'completely wrong words', selfGrade: 1, errorTags: ['vocab'] });
     expect(g.outcome).toMatchObject({ result: 1, graded: 'self', selfGrade: 1, autoVerdict: 'no-match', errorTags: ['vocab'], answerText: 'completely wrong words' });
   });
-  it('a self grade of 2+ carries no error tags', () => {
-    expect(evaluateTyped({ ...base, text: 'nope', selfGrade: 2, errorTags: ['vocab'] }).outcome?.errorTags).toEqual([]);
+  it('self grade buttons map to engine results 0, 1, 1, 2 and keep the button index; never 3 (H2)', () => {
+    const run = (selfGrade: 0 | 1 | 2 | 3) => evaluateTyped({ ...base, text: 'nope nope', selfGrade, errorTags: ['vocab'] }).outcome!;
+    expect([0, 1, 2, 3].map((g) => run(g as 0).result)).toEqual([0, 1, 1, 2]);
+    expect([0, 1, 2, 3].map((g) => run(g as 0).selfGrade)).toEqual([0, 1, 2, 3]);
+    expect([0, 1, 2, 3].every((g) => run(g as 0).graded === 'self')).toBe(true);
+    // "Почти" is not a clean pass
+    expect(isClean({ result: run(2).result, hints: 0 })).toBe(false);
+    expect(isClean({ result: run(3).result, hints: 0 })).toBe(true);
+  });
+  it('error tags are kept for every grade below Верно, dropped for Верно (H2)', () => {
+    const tags = (selfGrade: 0 | 1 | 2 | 3) => evaluateTyped({ ...base, text: 'nope', selfGrade, errorTags: ['vocab'] }).outcome?.errorTags;
+    expect([tags(0), tags(1), tags(2), tags(3)]).toEqual([['vocab'], ['vocab'], ['vocab'], []]);
+  });
+  it('"Не знаю" with the right answer typed in the box is result 0, graded self, text verbatim (H6)', () => {
+    const e = evaluateTyped({ ...base, text: `  ${ex.en}  `, gaveUp: true });
+    expect(e.check.kind).toBe('match'); // what the checker would have said
+    expect(e.outcome).toMatchObject({ result: 0, graded: 'self', selfGrade: 0, autoVerdict: 'no-match', answerText: `  ${ex.en}  `.slice(0, 1000) });
+    expect(evaluateTyped({ ...base, text: '', gaveUp: true }).outcome).toMatchObject({ result: 0, graded: 'self', answerText: '' });
+    // without the flag the same text is a clean automatic pass
+    expect(evaluateTyped({ ...base, text: ex.en }).outcome).toMatchObject({ graded: 'auto', autoVerdict: 'match' });
   });
   it('toAttempt fills the whole contract', () => {
     const o = evaluateTyped({ ...base, text: 'nope', hintsUsed: [{ kind: 'construction', text: 'p' }], selfGrade: 0, errorTags: ['tense', 'bogus'] }).outcome!;
@@ -94,7 +112,16 @@ describe('answer record', () => {
   it('grade buttons show the next review the SRS would give', () => {
     const g = gradeOptions(undefined, task, 0, T0);
     expect(g.map((x) => x.label)).toEqual(['Неверно', 'С ошибкой', 'Почти', 'Верно']);
+    expect(g.map((x) => x.grade)).toEqual([0, 1, 2, 3]);
     expect(g.every((x) => x.next === 'завтра')).toBe(true);
+  });
+  it('the hint under each button is the interval of the result that button really gives (H2)', () => {
+    const skill = { constructionId: task.constructionId, track: task.track, intervalIdx: 2, due: T0, streak: 2, lapses: 0, last: T0 - 7 * 86_400_000, reps: 4, easy: 0 };
+    const g = gradeOptions(skill, task, 0, T0);
+    const real = (result: Result) => inDays(srsReview(skill, { constructionId: task.constructionId, track: task.track, result, hints: 0, ts: T0 }).state.due, T0);
+    expect(g.map((x) => x.next)).toEqual([real(0), real(1), real(1), real(2)]);
+    expect(g[1]!.next).toBe(g[2]!.next); // С ошибкой and Почти are the same hold
+    expect(g[3]!.next).not.toBe(g[2]!.next); // Верно moves the review out
   });
 });
 

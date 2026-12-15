@@ -1,7 +1,7 @@
 // C · Конструкция: build the sentence from word tiles. Stages 1-4 show the construction (a hint, recorded); later stages hide it behind "Показать подсказку".
 import { useEffect, useMemo, useState } from 'react';
 import type { HintUse } from '../../../engine';
-import { acceptedOf, buildTiles, evaluateTyped, fastFor, gradeOptions, tilesText, type TypedEvaluation } from '../../../session';
+import { acceptedOf, buildTiles, evaluateTyped, fastFor, gradeOptions, type SelfGrade, tilesText, type TypedEvaluation } from '../../../session';
 import { Button, ConstructionCard, Foot, HintPanel, ModeHead, TaskCard, TaskLayout, WordTiles } from '../../components';
 import { MODE_META, TypedReview, skillOf, stageName, stageNow, suggestedQuick, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
@@ -19,7 +19,7 @@ export function TrainerC({ rt, learner, queue, save, next, setDirty }: TrainerPr
   const [ev, setEv] = useState<TypedEvaluation | null>(null);
   const [timing, setTiming] = useState({ latencyMs: 0, durationMs: 0 });
   const [info, setInfo] = useState<SaveInfo | null>(null);
-  const [grade, setGrade] = useState<0 | 1 | 2 | 3 | null>(null);
+  const [grade, setGrade] = useState<SelfGrade | null>(null);
   const [tags, setTags] = useState<string[]>([]);
   const hintsUsed: HintUse[] = showsCard || openHint ? [{ kind: 'construction-card', text: `${c.pattern} — ${c.meaningRu}` }] : [];
   const text = tilesText(tiles, placed);
