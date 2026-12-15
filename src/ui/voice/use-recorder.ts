@@ -15,6 +15,8 @@ export function useRecorder(o: { maxMs?: number; onTake: (t: Take) => void }) {
   const onTake = useRef(o.onTake);
   onTake.current = o.onTake;
   const meter = useRef<{ ctx: AudioContext; stop: () => void } | null>(null);
+  // true from the moment the UI shows "recording" until it shows anything else: makes a second start() or stop() a no-op
+  const live = useRef(false);
 
   const stopMeter = useCallback(() => { meter.current?.stop(); meter.current = null; setLevels(Array(LEVEL_BARS).fill(0)); }, []);
   const startMeter = useCallback((stream: MediaStream) => {
@@ -45,6 +47,10 @@ export function useRecorder(o: { maxMs?: number; onTake: (t: Take) => void }) {
       setError(e instanceof Error ? e.message : String(e));
       return false;
     }
+    // released (screen left) while the microphone request was pending: nothing is recording
+    if (rec.current.state === 'idle') return false;
+    if (live.current) return true; // a second start() that shared the first one's request
+    live.current = true;
     clock.current = { acc: 0, since: performance.now() };
     setElapsed(0); setState('recording');
     if (rec.current.media) startMeter(rec.current.media);
@@ -52,11 +58,27 @@ export function useRecorder(o: { maxMs?: number; onTake: (t: Take) => void }) {
   }, [startMeter]);
 
   const stop = useCallback(async () => {
-    if (rec.current.state === 'idle') return;
+    if (!live.current) return;
+    live.current = false;
     stopMeter();
-    const t = await rec.current.stop();
+    let t: Take;
+    try { t = await rec.current.stop(); } catch (e) { setState('error'); setError(e instanceof Error ? e.message : String(e)); return; }
     setState('idle'); setElapsed(t.durationMs);
     onTake.current(t);
+  }, [stopMeter]);
+
+  // the recorder ended by itself (headset unplugged, permission revoked, a call): keep what was captured and say so
+  useEffect(() => {
+    const r = rec.current;
+    r.onUnexpectedEnd = (t, reason) => {
+      if (!live.current) return;
+      live.current = false;
+      stopMeter();
+      setState('idle'); setElapsed(t.durationMs);
+      setError(reason === 'track-ended' ? 'Микрофон отключился, запись остановлена. Сохранено то, что успело записаться.' : 'Запись прервалась. Сохранено то, что успело записаться.');
+      onTake.current(t);
+    };
+    return () => { r.onUnexpectedEnd = undefined; };
   }, [stopMeter]);
 
   const pause = useCallback(() => {
@@ -83,8 +105,8 @@ export function useRecorder(o: { maxMs?: number; onTake: (t: Take) => void }) {
     return () => window.clearInterval(id);
   }, [state, o.maxMs, stop]);
 
-  // leaving the screen releases the microphone
-  useEffect(() => () => { meter.current?.stop(); if (rec.current.state !== 'idle') void rec.current.stop().catch(() => undefined); }, []);
+  // leaving the screen releases the microphone, also when the request for it is still pending
+  useEffect(() => { const r = rec.current; return () => { meter.current?.stop(); live.current = false; r.release(); }; }, []);
 
-  return { state, elapsed, levels, error, start, stop, pause, resume, reset: () => { setState('idle'); setElapsed(0); setError(''); } };
+  return { state, elapsed, levels, error, start, stop, pause, resume, reset: () => { live.current = false; setState('idle'); setElapsed(0); setError(''); } };
 }
