@@ -6,7 +6,7 @@ import { Block, BlockBody, Button, ConstructionCard, Hint, Icon, MeaningBlocks, 
 import { MODE_META, stageName, useSpeech, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
 
-export function TrainerA({ rt, queue, save, next }: TrainerProps) {
+export function TrainerA({ rt, queue, save, next, busy }: TrainerProps) {
   const { task, example, construction: c } = rt;
   const ex = example!;
   const learn = task.phase === 'learn';
@@ -60,10 +60,10 @@ export function TrainerA({ rt, queue, save, next }: TrainerProps) {
     b = <Block head="КАК ЭТО РАБОТАЕТ"><BlockBody tight><p className="sec">Отмеченные части попадут в повторение. Если понятно всё, жми «{learn ? 'Понятно' : 'Всё понятно'}».</p></BlockBody></Block>;
   }
   const foot = done
-    ? <Foot><Button kind="p" onClick={() => void next()}>Дальше</Button></Foot>
+    ? <Foot><Button kind="p" disabled={busy} onClick={() => void next()}>Дальше</Button></Foot>
     : marked.size === 0
-      ? <Foot>{!learn && <Button onClick={() => { setTranslation(true); void finish(true); }}>Перевод</Button>}<Button kind="p" data-testid="understood" onClick={() => void finish()}>{learn ? 'Понятно' : 'Всё понятно'}</Button></Foot>
-      : <Foot><Button kind="p" data-testid="done" onClick={() => void finish()}>Готово</Button></Foot>;
+      ? <Foot>{!learn && <Button disabled={busy} onClick={() => { setTranslation(true); void finish(true); }}>Перевод</Button>}<Button kind="p" data-testid="understood" disabled={busy} onClick={() => void finish()}>{learn ? 'Понятно' : 'Всё понятно'}</Button></Foot>
+      : <Foot><Button kind="p" data-testid="done" disabled={busy} onClick={() => void finish()}>Готово</Button></Foot>;
   return (
     <TaskLayout
       head={<ModeHead mode="A" name={learn ? 'Новая конструкция' : MODE_META.A.name} help={review ? (marked.size ? `Отмечено ${marked.size}` : undefined) : 'Нажми на часть, которую не понял'} />}

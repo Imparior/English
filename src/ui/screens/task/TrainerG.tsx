@@ -26,6 +26,7 @@ export function TrainerG({ rt, session, learner, settings, queue, save, next, sk
   const [tags, setTags] = useState<string[]>([]);
   const [used, setUsed] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
+  const [saveErr, setSaveErr] = useState('');
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
   const vt = useVoiceTake({ maxMs: 60_000 });
@@ -51,27 +52,34 @@ export function TrainerG({ rt, session, learner, settings, queue, save, next, sk
   async function finish() {
     if (grade === null || saving) return;
     setSaving(true);
-    const t = clock.take();
-    const errorTags = keepsTags(grade) ? tags : [];
-    let o: Outcome;
-    if (reviewTyped) {
-      o = {
-        result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags, hintsUsed, answerText: (typed as string).slice(0, 1000), acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
-        promptEn: q.en, latencyMs: t.latencyMs, durationMs: t.durationMs,
-      };
-    } else {
-      const recordingId = await vt.persist({
-        mode: 'G', referenceText: q.en, promptEn: q.en, constructionIds: [c.id], taskId: task.id, sessionId: session.id, attemptNo: attemptNoOf(app.attempts, task), hints: 0, used: [...used],
-      });
-      o = {
-        result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags, hintsUsed, promptEn: q.en, acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
-        // measured by the analyzer: time from the start of the recording (right after the question) to the first speech
-        latencyMs: vt.summary?.latencyMs ?? t.durationMs, durationMs: t.durationMs, ...(recordingId ? { recordingId } : {}),
-      };
+    setSaveErr('');
+    try {
+      const t = clock.take();
+      const errorTags = keepsTags(grade) ? tags : [];
+      let o: Outcome;
+      if (reviewTyped) {
+        o = {
+          result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags, hintsUsed, answerText: (typed as string).slice(0, 1000), acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
+          promptEn: q.en, latencyMs: t.latencyMs, durationMs: t.durationMs,
+        };
+      } else {
+        const recordingId = await vt.persist({
+          mode: 'G', referenceText: q.en, promptEn: q.en, constructionIds: [c.id], taskId: task.id, sessionId: session.id, attemptNo: attemptNoOf(app.attempts, task), hints: 0, used: [...used],
+        });
+        o = {
+          result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags, hintsUsed, promptEn: q.en, acceptedSnapshot: q.sampleAnswers.slice(0, 20).map((v) => v.slice(0, 300)),
+          // measured by the analyzer: time from the start of the recording (right after the question) to the first speech
+          latencyMs: vt.summary?.latencyMs ?? t.durationMs, durationMs: t.durationMs, ...(recordingId ? { recordingId } : {}),
+        };
+      }
+      await save(o);
+      setDirty(false);
+      await next();
+    } catch (e) {
+      setSaveErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSaving(false);
     }
-    await save(o);
-    setDirty(false);
-    await next();
   }
 
   const recState = rec.state === 'recording' || rec.state === 'paused' ? rec.state : rec.state === 'denied' || rec.state === 'error' ? 'denied' : 'idle';
@@ -97,6 +105,7 @@ export function TrainerG({ rt, session, learner, settings, queue, save, next, sk
     );
     b = (
       <>
+        {saveErr && <div role="alert" data-testid="save-error"><Hint icon="warn">Не удалось сохранить запись: {saveErr}. Нажми «Дальше», чтобы повторить.</Hint></div>}
         <Block head="КАК МОЖНО ОТВЕТИТЬ"><BlockBody tight><Variants label="Примеры, не единственно верные" items={q.sampleAnswers.slice(0, 4)} numbered /></BlockBody></Block>
         {targets.length > 0 && <TargetsBlock head="ЦЕЛЬ ЗАДАНИЯ" items={targets.map((t) => ({ ...t, title: `Использовал ${t.title}` }))} used={used} onToggle={toggle} />}
         <GradeBlock learner={learner} task={task} hints={0} grade={grade} onGrade={setGrade} tags={tags} onTag={(t) => setTags((xs) => (xs.includes(t) ? xs.filter((x) => x !== t) : [...xs, t]))} withTags />

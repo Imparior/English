@@ -6,7 +6,7 @@ import { Button, ConstructionCard, Field, Foot, Hint, HintPanel, ModeHead, Patte
 import { MODE_META, TypedReview, skillOf, stageName, stageNow, suggestedQuick, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
 
-export function TrainerB({ rt, learner, queue, save, next, setDirty }: TrainerProps) {
+export function TrainerB({ rt, learner, queue, save, next, setDirty, busy }: TrainerProps) {
   const { task, example, construction: c } = rt;
   const ex = example!;
   const accepted = acceptedOf(ex);
@@ -71,14 +71,14 @@ export function TrainerB({ rt, learner, queue, save, next, setDirty }: TrainerPr
     foot = (
       <Foot>
         <Button iconOnly icon="bulb" aria-label="Подсказка" title="Подсказка" onClick={() => setHint(true)} disabled={hint} />
-        <Button onClick={() => void check(true)}>Не знаю</Button>
-        <Button kind="p" data-testid="check" disabled={!text.trim()} title={text.trim() ? '' : 'Сначала напиши перевод'} onClick={() => void check(false)}>{text.trim() ? 'Проверить' : 'Напиши ответ'}</Button>
+        <Button disabled={busy} onClick={() => void check(true)}>Не знаю</Button>
+        <Button kind="p" data-testid="check" disabled={!text.trim() || busy} title={text.trim() ? '' : 'Сначала напиши перевод'} onClick={() => void check(false)}>{text.trim() ? 'Проверить' : 'Напиши ответ'}</Button>
       </Foot>
     );
   } else if (ev.outcome) {
-    foot = <Foot><Button kind="p" data-testid="next" onClick={() => void next()}>Дальше</Button></Foot>;
+    foot = <Foot><Button kind="p" data-testid="next" disabled={busy} onClick={() => void next()}>Дальше</Button></Foot>;
   } else {
-    foot = <Foot><Button kind="p" data-testid="next" disabled={grade === null} title={grade === null ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void finishSelf()}>{grade === null ? 'Оцени ответ' : 'Дальше'}</Button></Foot>;
+    foot = <Foot><Button kind="p" data-testid="next" disabled={grade === null || busy} title={grade === null ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void finishSelf()}>{grade === null ? 'Оцени ответ' : 'Дальше'}</Button></Foot>;
   }
   return <TaskLayout head={head} a={a} b={b} c={queue} foot={foot} reviewSplitOnly={!ev} />;
 }

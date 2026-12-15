@@ -50,7 +50,8 @@ export function UpdateBanner() {
   const { needRefresh, update } = useUpdate();
   // `?update=1` shows the strip without a waiting worker (design check, as in the mockup)
   if (!needRefresh && new URLSearchParams(location.search).get('update') !== '1') return null;
-  return <button type="button" className="upd" onClick={update}><i className="dot" />Новая версия {__APP_VERSION__}<span className="go">Обновить</span></button>;
+  // the version of the waiting worker is not known to the running page: do not print the running one as the new one
+  return <button type="button" className="upd" onClick={update}><i className="dot" />Доступно обновление<span className="go">Обновить</span></button>;
 }
 
 /** One screen: shell + header + page. Flows (no tab) hide the bottom bar. Layers (Card, Dialog, Toast) go in `layers`. */

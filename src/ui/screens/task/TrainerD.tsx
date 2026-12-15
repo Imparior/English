@@ -6,7 +6,7 @@ import { Block, Button, ConstructionCard, Field, Foot, HintPanel, ModeHead, Row,
 import { MODE_META, TypedReview, skillOf, stageName, stageNow, suggestedQuick, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
 
-export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerProps) {
+export function TrainerD({ rt, learner, queue, save, next, setDirty, busy }: TrainerProps) {
   const { task, transform: tr, construction: c } = rt;
   const set = tr!;
   const clock = useTaskClock();
@@ -102,13 +102,13 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
     foot = (
       <Foot>
         <Button iconOnly icon="bulb" aria-label="Подсказка" title="Подсказка" onClick={() => setHint(true)} disabled={hint} />
-        <Button onClick={() => void check(true)}>Не знаю</Button>
-        <Button kind="p" data-testid="check" disabled={!text.trim()} onClick={() => void check(false)}>{text.trim() ? 'Проверить' : 'Напиши ответ'}</Button>
+        <Button disabled={busy} onClick={() => void check(true)}>Не знаю</Button>
+        <Button kind="p" data-testid="check" disabled={!text.trim() || busy} onClick={() => void check(false)}>{text.trim() ? 'Проверить' : 'Напиши ответ'}</Button>
       </Foot>
     );
   } else {
     const needGrade = !ev.outcome && grade === null;
-    foot = <Foot><Button kind="p" data-testid="next" disabled={needGrade} title={needGrade ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void nextStep()}>{needGrade ? 'Оцени ответ' : last || finished ? 'Дальше' : 'Следующий шаг'}</Button></Foot>;
+    foot = <Foot><Button kind="p" data-testid="next" disabled={needGrade || busy} title={needGrade ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void nextStep()}>{needGrade ? 'Оцени ответ' : last || finished ? 'Дальше' : 'Следующий шаг'}</Button></Foot>;
   }
   return <TaskLayout head={head} a={a} b={b} c={queue} foot={foot} reviewSplitOnly={!ev} />;
 }

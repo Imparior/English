@@ -6,7 +6,7 @@ import { Button, ConstructionCard, Foot, HintPanel, ModeHead, TaskCard, TaskLayo
 import { MODE_META, TypedReview, skillOf, stageName, stageNow, suggestedQuick, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
 
-export function TrainerC({ rt, learner, queue, save, next, setDirty }: TrainerProps) {
+export function TrainerC({ rt, learner, queue, save, next, setDirty, busy }: TrainerProps) {
   const { task, example, construction: c } = rt;
   const ex = example!;
   const accepted = acceptedOf(ex);
@@ -69,10 +69,10 @@ export function TrainerC({ rt, learner, queue, save, next, setDirty }: TrainerPr
     foot = (
       <Foot>
         <Button onClick={() => setPlaced([])}>Сбросить</Button>
-        <Button kind="p" data-testid="check" disabled={placed.length === 0} title={placed.length ? '' : 'Собери фразу из слов'} onClick={() => void check()}>{placed.length ? 'Проверить' : 'Собери фразу'}</Button>
+        <Button kind="p" data-testid="check" disabled={placed.length === 0 || busy} title={placed.length ? '' : 'Собери фразу из слов'} onClick={() => void check()}>{placed.length ? 'Проверить' : 'Собери фразу'}</Button>
       </Foot>
     );
-  } else if (ev.outcome) foot = <Foot><Button kind="p" data-testid="next" onClick={() => void next()}>Дальше</Button></Foot>;
-  else foot = <Foot><Button kind="p" data-testid="next" disabled={grade === null} title={grade === null ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void finishSelf()}>{grade === null ? 'Оцени ответ' : 'Дальше'}</Button></Foot>;
+  } else if (ev.outcome) foot = <Foot><Button kind="p" data-testid="next" disabled={busy} onClick={() => void next()}>Дальше</Button></Foot>;
+  else foot = <Foot><Button kind="p" data-testid="next" disabled={grade === null || busy} title={grade === null ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void finishSelf()}>{grade === null ? 'Оцени ответ' : 'Дальше'}</Button></Foot>;
   return <TaskLayout head={head} a={a} b={b} c={queue} foot={foot} reviewSplitOnly={!ev} />;
 }

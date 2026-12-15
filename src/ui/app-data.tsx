@@ -2,7 +2,8 @@
 // written first (one transaction) and then mirrored in memory.
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { type Attempt, type ContentIndex, type LearnerState, emptyLearner, indexContent, mulberry32 } from '../engine';
-import { type DiagnosticRecord, type Settings, type StoredSession, DEFAULT_SETTINGS, repos } from '../storage';
+import { type DiagnosticRecord, type Settings, type StoredSession, DB_STALE_EVENT, DEFAULT_SETTINGS, repos } from '../storage';
+import { CrashScreen } from './ErrorBoundary';
 import { abandon as abandonSession, startSession } from '../session';
 import { applyMotion, applyTheme } from './theme';
 
@@ -40,6 +41,13 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [content, setContent] = useState<ContentIndex>(EMPTY);
   const [error, setError] = useState('');
+  // another tab opened a newer version of the database: this tab's connection was closed, a reload reopens it (L3)
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    const on = () => setStale(true);
+    window.addEventListener(DB_STALE_EVENT, on);
+    return () => window.removeEventListener(DB_STALE_EVENT, on);
+  }, []);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [learner, setLearner] = useState<LearnerState>(emptyLearner());
   const [attempts, setAttempts] = useState<Attempt[]>([]);
@@ -112,7 +120,16 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     },
   }), [content, settings, learner, attempts, sessions, diagnostic, upsertSession]);
 
-  if (error) return <div className="boot" role="alert">Не удалось открыть хранилище: {error}</div>;
+  if (error) return <CrashScreen message={`Не удалось открыть хранилище: ${error}`} />;
   if (!ready) return <div className="boot">Загрузка…</div>;
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      {stale && (
+        <button type="button" className="upd" role="alert" data-testid="db-stale" onClick={() => location.reload()}>
+          <i className="dot" />Приложение обновилось в другой вкладке. Перезагрузи страницу, чтобы продолжить<span className="go">Перезагрузить</span>
+        </button>
+      )}
+      {children}
+    </Ctx.Provider>
+  );
 }

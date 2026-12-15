@@ -22,6 +22,7 @@ export function TrainerH({ rt, session, learner, queue, save, next, skip, setDir
   const [grade, setGrade] = useState<SelfGrade | null>(null);
   const [used, setUsed] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
+  const [saveErr, setSaveErr] = useState('');
   const vt = useVoiceTake({ maxMs: H_MAX_MS });
   const { rec } = vt;
   const review = !!vt.take;
@@ -34,17 +35,24 @@ export function TrainerH({ rt, session, learner, queue, save, next, skip, setDir
   async function finish() {
     if (grade === null || saving) return;
     setSaving(true);
-    const t = clock.take();
-    const recordingId = await vt.persist({
-      mode: 'H', promptRu: tp.ru, constructionIds: [c.id], taskId: task.id, sessionId: session.id, attemptNo: attemptNoOf(app.attempts, task), hints: 0, used: [...used], queued: true,
-    });
-    const o: Outcome = {
-      result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags: [], hintsUsed: [], promptRu: tp.ru, latencyMs: vt.summary?.latencyMs ?? t.latencyMs, durationMs: t.durationMs,
-      ...(recordingId ? { recordingId } : {}),
-    };
-    await save(o);
-    setDirty(false);
-    await next();
+    setSaveErr('');
+    try {
+      const t = clock.take();
+      const recordingId = await vt.persist({
+        mode: 'H', promptRu: tp.ru, constructionIds: [c.id], taskId: task.id, sessionId: session.id, attemptNo: attemptNoOf(app.attempts, task), hints: 0, used: [...used], queued: true,
+      });
+      const o: Outcome = {
+        result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags: [], hintsUsed: [], promptRu: tp.ru, latencyMs: vt.summary?.latencyMs ?? t.latencyMs, durationMs: t.durationMs,
+        ...(recordingId ? { recordingId } : {}),
+      };
+      await save(o);
+      setDirty(false);
+      await next();
+    } catch (e) {
+      setSaveErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSaving(false);
+    }
   }
 
   const recState = rec.state === 'recording' || rec.state === 'paused' ? rec.state : rec.state === 'denied' || rec.state === 'error' ? 'denied' : 'idle';
@@ -70,6 +78,7 @@ export function TrainerH({ rt, session, learner, queue, save, next, skip, setDir
     );
     b = (
       <>
+        {saveErr && <div role="alert" data-testid="save-error"><Hint icon="warn">Не удалось сохранить запись: {saveErr}. Нажми «Дальше», чтобы повторить.</Hint></div>}
         <TargetsBlock head="ОТМЕТЬ, ЧТО ИСПОЛЬЗОВАЛ" items={targets} used={used} onToggle={toggle} />
         <Block head="РАЗБОР ОШИБОК">
           <Rows><Row lead="spark" title="Отправить в ChatGPT" sub="Запись в очереди · отчёт вернётся через импорт" onClick={() => go('ai?s=export')} testId="to-ai" /></Rows>

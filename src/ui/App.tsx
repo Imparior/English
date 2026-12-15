@@ -1,4 +1,6 @@
 import { Suspense } from 'react';
+import { ErrorBoundary } from './ErrorBoundary';
+import { UpdateProvider } from './update';
 import { AiScreen } from './screens/Ai';
 import { AppDataProvider } from './app-data';
 import { ToastProvider } from './components';
@@ -44,8 +46,12 @@ function Routes() {
 
 export function App() {
   return (
-    <AppDataProvider>
-      <div id="app"><ToastProvider><Suspense fallback={<div className="boot">Загрузка…</div>}><Routes /></Suspense></ToastProvider></div>
-    </AppDataProvider>
+    <ErrorBoundary>
+      <UpdateProvider>
+        <AppDataProvider>
+          <div id="app"><ToastProvider><Suspense fallback={<div className="boot">Загрузка…</div>}><Routes /></Suspense></ToastProvider></div>
+        </AppDataProvider>
+      </UpdateProvider>
+    </ErrorBoundary>
   );
 }

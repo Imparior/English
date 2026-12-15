@@ -7,3 +7,4 @@ export * from './runner';
 export * from './summary';
 export * from './home';
 export * from './diag';
+export * from './single-flight';

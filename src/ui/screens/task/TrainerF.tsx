@@ -23,6 +23,7 @@ export function TrainerF({ rt, session, learner, settings, queue, save, next, sk
   const [plays, setPlays] = useState(0);
   const [grade, setGrade] = useState<SelfGrade | null>(null);
   const [saving, setSaving] = useState(false);
+  const [saveErr, setSaveErr] = useState('');
   const vt = useVoiceTake({ maxMs: 30_000, findPrev: async () => { const r = await findRecordingByReference('F', ex.en); return r ? { id: r.id, blob: r.blob } : undefined; } });
   const { rec } = vt;
   const review = !!vt.take;
@@ -44,18 +45,25 @@ export function TrainerF({ rt, session, learner, settings, queue, save, next, sk
   async function finish() {
     if (grade === null || saving) return;
     setSaving(true);
-    const t = clock.take();
-    const recordingId = await vt.persist({
-      mode: 'F', referenceText: ex.en, promptEn: ex.en, promptRu: ex.ru, constructionIds: [c.id], taskId: task.id, sessionId: session.id,
-      attemptNo: attemptNoOf(app.attempts, task), hints: hintsUsed.length,
-    });
-    const o: Outcome = {
-      result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags: [], hintsUsed, promptEn: ex.en, promptRu: ex.ru, latencyMs: t.latencyMs, durationMs: t.durationMs,
-      ...(recordingId ? { recordingId } : {}),
-    };
-    await save(o);
-    setDirty(false);
-    await next();
+    setSaveErr('');
+    try {
+      const t = clock.take();
+      const recordingId = await vt.persist({
+        mode: 'F', referenceText: ex.en, promptEn: ex.en, promptRu: ex.ru, constructionIds: [c.id], taskId: task.id, sessionId: session.id,
+        attemptNo: attemptNoOf(app.attempts, task), hints: hintsUsed.length,
+      });
+      const o: Outcome = {
+        result: selfResult(grade), graded: 'self', selfGrade: grade, errorTags: [], hintsUsed, promptEn: ex.en, promptRu: ex.ru, latencyMs: t.latencyMs, durationMs: t.durationMs,
+        ...(recordingId ? { recordingId } : {}),
+      };
+      await save(o);
+      setDirty(false);
+      await next();
+    } catch (e) {
+      setSaveErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSaving(false);
+    }
   }
 
   const recState = rec.state === 'recording' || rec.state === 'paused' ? rec.state : rec.state === 'denied' || rec.state === 'error' ? 'denied' : review ? 'take' : 'idle';
@@ -86,6 +94,7 @@ export function TrainerF({ rt, session, learner, settings, queue, save, next, sk
     );
     b = (
       <>
+        {saveErr && <div role="alert" data-testid="save-error"><Hint icon="warn">Не удалось сохранить запись: {saveErr}. Нажми «Дальше», чтобы повторить.</Hint></div>}
         <TakeBlock vt={vt} mode="F" hasOwnReference={!!vt.prev} />
         <GradeBlock learner={learner} task={task} hints={hintsUsed.length} grade={grade} onGrade={setGrade} />
       </>

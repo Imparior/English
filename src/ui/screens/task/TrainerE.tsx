@@ -6,7 +6,7 @@ import { Block, BlockBody, BigPlay, Button, ConstructionCard, Foot, Hint, Meanin
 import { MODE_META, stageName, useSpeech, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
 
-export function TrainerE({ rt, settings, queue, save, next }: TrainerProps) {
+export function TrainerE({ rt, settings, queue, save, next, busy }: TrainerProps) {
   const { example, construction: c } = rt;
   const ex = example!;
   const clock = useTaskClock();
@@ -64,10 +64,10 @@ export function TrainerE({ rt, settings, queue, save, next }: TrainerProps) {
   } else {
     b = <Block head="СКОРОСТЬ"><BlockBody tight><p className="sec">0,6–1,15 от обычной. Высота голоса не меняется. Замедление ниже 0,9 отмечается как подсказка.</p></BlockBody></Block>;
   }
-  const foot = done ? <Foot><Button kind="p" data-testid="next" onClick={() => void next()}>Дальше</Button></Foot>
+  const foot = done ? <Foot><Button kind="p" data-testid="next" disabled={busy} onClick={() => void next()}>Дальше</Button></Foot>
     : !revealed ? <Foot><Button kind="p" data-testid="reveal" onClick={() => { clock.markInput(); setRevealed(true); }}>Показать текст</Button></Foot>
       : marked.size === 0
-        ? <Foot><Button kind="p" data-testid="done" onClick={() => void finish()}>Всё расслышал</Button></Foot>
-        : <Foot><Button kind="p" data-testid="done" onClick={() => void finish()}>Готово</Button></Foot>;
+        ? <Foot><Button kind="p" data-testid="done" disabled={busy} onClick={() => void finish()}>Всё расслышал</Button></Foot>
+        : <Foot><Button kind="p" data-testid="done" disabled={busy} onClick={() => void finish()}>Готово</Button></Foot>;
   return <TaskLayout head={head} a={a} b={b} c={queue} foot={foot} reviewSplitOnly={!review} />;
 }
