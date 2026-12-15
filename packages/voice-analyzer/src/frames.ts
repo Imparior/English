@@ -5,18 +5,31 @@ export function frameCount(n: number, hop: number): number {
   return n === 0 ? 0 : Math.floor((n - 1) / hop) + 1;
 }
 
-/** Rectangular-window mean-square energy in dB per frame (mean over the in-buffer part of the window). */
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+/**
+ * Rectangular-window mean-square energy in dB per frame (mean over the in-buffer part of the window).
+ * Window edges sit on a grid of gcd(hop, win/2) samples, so prefix sums are kept per grid block (a few
+ * hundred KB for a 10-minute take) instead of per sample (tens of MB) and stay exact on digital silence.
+ */
 export function energyDb(x: Float32Array, hop: number, win: number): Float64Array {
   const nf = frameCount(x.length, hop);
   const out = new Float64Array(nf);
-  // Prefix sums of x^2 for O(1) windows.
-  const cs = new Float64Array(x.length + 1);
-  for (let i = 0; i < x.length; i++) cs[i + 1] = cs[i]! + x[i]! * x[i]!;
   const h = Math.floor(win / 2);
+  const g = Math.max(1, gcd(hop, h));
+  const nb = Math.ceil(x.length / g);
+  const cs = new Float64Array(nb + 1); // cs[k] = sum of x^2 over samples [0, k * g)
+  for (let k = 0; k < nb; k++) {
+    let acc = 0;
+    const end = Math.min(x.length, (k + 1) * g);
+    for (let i = k * g; i < end; i++) acc += x[i]! * x[i]!;
+    cs[k + 1] = cs[k]! + acc;
+  }
+  const at = (i: number) => (i >= x.length ? cs[nb]! : cs[i / g]!); // i is a multiple of g, or x.length
   for (let f = 0; f < nf; f++) {
     const c = f * hop;
     const a = Math.max(0, c - h), b = Math.min(x.length, c + h);
-    out[f] = b > a ? powerToDb((cs[b]! - cs[a]!) / (b - a)) : powerToDb(0);
+    out[f] = b > a ? powerToDb((at(b) - at(a)) / (b - a)) : powerToDb(0);
   }
   return out;
 }

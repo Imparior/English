@@ -50,22 +50,56 @@ export function resample(x: Float32Array, fromRate: number, toRate: number): Flo
     const w = 0.42 + 0.5 * Math.cos(Math.PI * u) + 0.08 * Math.cos(2 * Math.PI * u);
     table[k] = k > tableLen ? 0 : sinc * w;
   }
-  const step = 1 / ratio;
-  for (let j = 0; j < outLen; j++) {
-    const t = j * step;
+  const kernel = (dist: number) => { // table-interpolated kernel weight at |distance| in input samples (0 outside)
+    const pos = (dist / half) * tableLen;
+    const k = Math.floor(pos);
+    if (k >= tableLen) return 0;
+    return table[k]! + (table[k + 1]! - table[k]!) * (pos - k);
+  };
+  const generic = (j: number) => {
+    const t = (j * fromRate) / toRate;
     const i0 = Math.max(0, Math.ceil(t - half));
     const i1 = Math.min(x.length - 1, Math.floor(t + half));
     let acc = 0, wsum = 0;
     for (let i = i0; i <= i1; i++) {
-      const pos = (Math.abs(i - t) / half) * tableLen;
-      const k = Math.floor(pos);
-      if (k >= tableLen) continue;
-      const fr = pos - k;
-      const w = table[k]! + (table[k + 1]! - table[k]!) * fr;
+      const w = kernel(Math.abs(i - t));
       acc += x[i]! * w;
       wsum += w;
     }
     out[j] = wsum > 1e-9 ? acc / wsum : 0;
+  };
+  // Rational ratios (48000 -> 16000, 44100 -> 16000, ...) repeat after L outputs: weights are tabulated once
+  // per phase and normalised. Outputs whose kernel would be cut by the buffer ends take the generic path.
+  const g = gcd(Math.round(fromRate), Math.round(toRate));
+  const L = Math.round(toRate) / g, M = Math.round(fromRate) / g;
+  const poly = Number.isInteger(fromRate) && Number.isInteger(toRate) && L <= MAX_PHASES;
+  if (!poly) {
+    for (let j = 0; j < outLen; j++) generic(j);
+    return out;
+  }
+  const width = Math.floor(2 * half) + 2; // taps per phase, upper bound
+  const kLo = new Int32Array(L), kN = new Int32Array(L);
+  const wt = new Float64Array(L * width);
+  for (let p = 0; p < L; p++) {
+    const frac = p / L; // t = base + frac
+    const lo = Math.ceil(frac - half), hi = Math.floor(frac + half);
+    kLo[p] = lo; kN[p] = hi - lo + 1;
+    let wsum = 0;
+    for (let k = lo; k <= hi; k++) { const w = kernel(Math.abs(k - frac)); wt[p * width + (k - lo)] = w; wsum += w; }
+    if (wsum > 1e-9) for (let k = 0; k < kN[p]!; k++) wt[p * width + k] = wt[p * width + k]! / wsum;
+  }
+  for (let j = 0; j < outLen; j++) {
+    const jm = j * M;
+    const base = Math.floor(jm / L), p = jm - base * L;
+    const first = base + kLo[p]!, n = kN[p]!;
+    if (first < 0 || first + n > x.length) { generic(j); continue; }
+    let acc = 0;
+    const o = p * width;
+    for (let k = 0; k < n; k++) acc += x[first + k]! * wt[o + k]!;
+    out[j] = acc;
   }
   return out;
 }
+
+const MAX_PHASES = 2000;
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));

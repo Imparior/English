@@ -36,12 +36,13 @@ export function analyze(samples: Float32Array, sampleRate: number, opts: Analyze
   const nm = (field: string, code: NotMeasuredCode, reason: string) => notMeasured.push({ field, code, reason });
   const flags: QualityFlag[] = [];
 
-  // Sanitise: NaN/Infinity -> 0.
-  const x = new Float32Array(samples.length);
+  // Sanitise: NaN/Infinity -> 0. The input is only copied when it holds such samples (a 10-minute 48 kHz take is 115 MB).
   let nonFinite = 0;
-  for (let i = 0; i < samples.length; i++) {
-    const v = samples[i]!;
-    if (Number.isFinite(v)) x[i] = v; else nonFinite++;
+  for (let i = 0; i < samples.length; i++) if (!Number.isFinite(samples[i]!)) nonFinite++;
+  let x = samples;
+  if (nonFinite) {
+    x = new Float32Array(samples.length);
+    for (let i = 0; i < samples.length; i++) { const v = samples[i]!; if (Number.isFinite(v)) x[i] = v; }
   }
   if (nonFinite) flags.push('non-finite-samples');
   const durationMs = (x.length / sampleRate) * 1000;
