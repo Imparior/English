@@ -23,6 +23,8 @@ export interface AppData {
   saveSession(s: StoredSession): Promise<void>;
   saveDiagnostic(rec: DiagnosticRecord, learner?: LearnerState): Promise<void>;
   abandonActive(): Promise<void>;
+  /** After an AI report was applied (or undone): write the changed attempt rows and the learner delta, then mirror both in memory. */
+  replaceLog(o: { changed: Attempt[]; attempts: Attempt[]; learner: LearnerState }): Promise<void>;
 }
 
 const Ctx = createContext<AppData | null>(null);
@@ -94,6 +96,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       if (next) { await repos.diagnostic.save(rec, live.current.learner, next); live.current = { ...live.current, learner: next }; setLearner(next); }
       else await repos.diagnostic.savePartial(rec);
       setDiagnostic(rec);
+    },
+    async replaceLog({ changed, attempts: all, learner: next }) {
+      await repos.attempts.putMany(changed);
+      await repos.learner.save(live.current.learner, next);
+      live.current = { ...live.current, learner: next };
+      setLearner(next); setAttempts(all);
     },
     async abandonActive() {
       const old = live.current.sessions.find((s) => s.status === 'active');
