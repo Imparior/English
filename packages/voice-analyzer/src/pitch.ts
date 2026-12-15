@@ -16,27 +16,44 @@ export interface PitchTrack {
 /**
  * YIN per frame. Frame f is centred at sample f * hop; integration window `win` samples.
  * `analyse[f]` false skips the frame (unvoiced, conf 0) - used to skip silence.
+ *
+ * Speed (audit L8): the difference function over every lag is the cost. It is evaluated on a 2x decimated copy
+ * of the signal (a quarter of the multiply-adds: half the lags times half the window), the YIN decision runs
+ * there, and the lag is then refined on the full-rate signal over +-3 lags with parabolic interpolation, so
+ * the reported F0 keeps full-rate precision. Signals below 12 kHz are tracked directly.
  */
 export function yin(x: Float32Array, sr: number, hop: number, win: number, nFrames: number, analyse: (f: number) => boolean): PitchTrack {
-  const tauMin = Math.max(2, Math.floor(sr / MAX_F0));
-  const tauMax = Math.ceil(sr / MIN_F0);
   const f0 = new Float64Array(nFrames);
   const conf = new Float64Array(nFrames);
-  const buf = new Float64Array(win + tauMax + 1);
+  if (nFrames === 0) return { f0, conf };
+  const dec = sr >= 12000 && win >= 64;
+  const coarse = dec ? decimate2(x) : x;
+  const r = dec ? 2 : 1; // full-rate lags per coarse lag
+  const csr = sr / r;
+  const cwin = Math.floor(win / r);
+  const tauMin = Math.max(2, Math.floor(csr / MAX_F0));
+  const tauMax = Math.ceil(csr / MIN_F0);
+  const buf = new Float64Array(cwin + tauMax + 1);
   const d = new Float64Array(tauMax + 2);
   const dn = new Float64Array(tauMax + 2);
-  const half = Math.floor(win / 2);
+  const half = Math.floor(cwin / 2);
+  // Full-rate refinement buffers.
+  const fTauMin = Math.max(2, Math.floor(sr / MAX_F0));
+  const fTauMax = Math.ceil(sr / MIN_F0);
+  const fHalf = Math.floor(win / 2);
+  const fBuf = dec ? new Float64Array(win + 2 * REFINE + 2 + fTauMax + 2) : null;
+  const dd = new Float64Array(2 * REFINE + 3);
   for (let f = 0; f < nFrames; f++) {
     if (!analyse(f)) continue;
-    const s = f * hop - half;
+    const s = Math.round((f * hop) / r) - half;
     for (let k = 0; k < buf.length; k++) {
       const i = s + k;
-      buf[k] = i >= 0 && i < x.length ? x[i]! : 0;
+      buf[k] = i >= 0 && i < coarse.length ? coarse[i]! : 0;
     }
     // Step 2: difference function.
     for (let tau = 1; tau <= tauMax + 1; tau++) {
       let acc = 0;
-      for (let j = 0; j < win; j++) { const v = buf[j]! - buf[j + tau]!; acc += v * v; }
+      for (let j = 0; j < cwin; j++) { const v = buf[j]! - buf[j + tau]!; acc += v * v; }
       d[tau] = acc;
     }
     // Step 3: cumulative mean normalised difference.
@@ -64,15 +81,76 @@ export function yin(x: Float32Array, sr: number, hop: number, win: number, nFram
     conf[f] = Math.min(1, Math.max(0, 1 - dmin));
     // A minimum on the search boundary is not a period inside the F0 range.
     if (dmin > VOICED_MAX || best <= tauMin || best >= tauMax) continue;
-    // Step 5: parabolic interpolation on the raw difference function.
-    const a = d[best - 1]!, b = d[best]!, c = d[best + 1]!;
-    const den = a - 2 * b + c;
-    let delta = den > 0 ? (a - c) / (2 * den) : 0;
-    if (!Number.isFinite(delta) || Math.abs(delta) > 1) delta = 0;
-    const hz = sr / (best + delta);
+    let period: number;
+    if (!dec) {
+      // Step 5: parabolic interpolation on the raw difference function.
+      const a = d[best - 1]!, b = d[best]!, c = d[best + 1]!;
+      period = best + parabolic(a, b, c);
+    } else {
+      // Refine on the full-rate signal around the coarse lag (with the coarse sub-lag offset).
+      const a = d[best - 1]!, b = d[best]!, c = d[best + 1]!;
+      const centre = Math.round(r * (best + parabolic(a, b, c)));
+      const lo = Math.max(1, centre - REFINE), hi = Math.min(fTauMax + 1, centre + REFINE);
+      const fs = f * hop - fHalf;
+      for (let k = 0; k < win + hi + 1; k++) {
+        const i = fs + k;
+        fBuf![k] = i >= 0 && i < x.length ? x[i]! : 0;
+      }
+      let bt = lo, bd = Infinity;
+      for (let tau = lo - 1; tau <= hi + 1; tau++) {
+        let acc = 0;
+        for (let j = 0; j < win; j++) { const v = fBuf![j]! - fBuf![j + tau]!; acc += v * v; }
+        dd[tau - (lo - 1)] = acc;
+        if (tau >= lo && tau <= hi && acc < bd) { bd = acc; bt = tau; }
+      }
+      const o = bt - (lo - 1);
+      period = bt + parabolic(dd[o - 1]!, dd[o]!, dd[o + 1]!);
+      if (bt <= fTauMin || bt >= fTauMax) continue;
+    }
+    const hz = sr / period;
     if (hz >= MIN_F0 * 0.97 && hz <= MAX_F0 * 1.03) f0[f] = hz;
   }
   return { f0, conf };
+}
+
+const REFINE = 3; // full-rate lags searched either side of the coarse lag
+
+function parabolic(a: number, b: number, c: number): number {
+  const den = a - 2 * b + c;
+  const delta = den > 0 ? (a - c) / (2 * den) : 0;
+  return Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : 0;
+}
+
+// 23-tap Blackman-windowed sinc low-pass at 0.22 cycles/sample (3.5 kHz at 16 kHz), then keep every second sample.
+const DEC_TAPS = (() => {
+  const n = 23, mid = (n - 1) / 2, fc = 0.22;
+  const h = new Float64Array(n);
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i - mid;
+    const sinc = t === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * t) / (Math.PI * t);
+    h[i] = sinc * (0.42 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1)) + 0.08 * Math.cos((4 * Math.PI * i) / (n - 1)));
+    sum += h[i]!;
+  }
+  for (let i = 0; i < n; i++) h[i] = h[i]! / sum;
+  return h;
+})();
+
+function decimate2(x: Float32Array): Float32Array {
+  const n = Math.ceil(x.length / 2);
+  const out = new Float32Array(n);
+  const taps = DEC_TAPS, mid = (taps.length - 1) / 2;
+  for (let j = 0; j < n; j++) {
+    const c = 2 * j;
+    let acc = 0;
+    if (c - mid >= 0 && c + mid < x.length) {
+      for (let k = 0; k < taps.length; k++) acc += taps[k]! * x[c - mid + k]!;
+    } else {
+      for (let k = 0; k < taps.length; k++) { const i = c - mid + k; if (i >= 0 && i < x.length) acc += taps[k]! * x[i]!; }
+    }
+    out[j] = acc;
+  }
+  return out;
 }
 
 /**

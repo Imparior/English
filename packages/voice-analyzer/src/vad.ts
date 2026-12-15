@@ -16,12 +16,22 @@ export interface VadResult {
   thresholdDb: number | null;
 }
 
-export function vad(energy: Float64Array, voiced: Float64Array, hopMs: number): VadResult {
+/**
+ * `excluded` (optional) marks frames that can never be speech and are ignored when finding the loudness peak
+ * (flat stretches such as mains hum, see stationary.ts); they still count towards the noise floor.
+ */
+export function vad(energy: Float64Array, voiced: Float64Array, hopMs: number, excluded?: Uint8Array): VadResult {
   const nf = energy.length;
   const speech = new Uint8Array(nf);
   if (nf === 0) return { speech, segments: [], mode: 'none', thresholdDb: null };
   const noise = percentile(energy, 5);
-  const peak = percentile(energy, 95);
+  let peak = percentile(energy, 95);
+  if (excluded) {
+    const kept: number[] = [];
+    for (let f = 0; f < nf; f++) if (!excluded[f]) kept.push(energy[f]!);
+    if (kept.length === 0) return { speech, segments: [], mode: 'none', thresholdDb: null };
+    peak = percentile(kept, 95);
+  }
   let mode: VadResult['mode'];
   let thresholdDb: number | null = null;
   if (peak - noise >= MIN_DYNAMIC_DB) {
@@ -46,6 +56,7 @@ export function vad(energy: Float64Array, voiced: Float64Array, hopMs: number): 
     mode = 'voicing';
     for (let f = 0; f < nf; f++) speech[f] = voiced[f]! > 0 && energy[f]! >= peak - 20 && energy[f]! >= -70 ? 1 : 0;
   }
+  if (excluded) for (let f = 0; f < nf; f++) if (excluded[f]) speech[f] = 0;
   // Hangover: fill gaps shorter than a pause.
   const maxGap = Math.round(MIN_PAUSE_MS / hopMs);
   let segs = runs(speech);
