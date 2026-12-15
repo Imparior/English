@@ -95,7 +95,9 @@
    "altEn": [
     "I would rather stay home tonight.",
     "Tonight I'd rather stay home.",
-    "I'd rather stay at home tonight."
+    "I'd rather stay at home tonight.",
+    "Tonight I would rather stay home.",
+    "I would rather stay at home tonight."
    ],
    "blocks": [
     {
@@ -173,7 +175,9 @@
    "altEn": [
     "I would rather pay by card than carry cash.",
     "I'd rather pay with a card than carry cash.",
-    "I'd rather pay with my card than carry cash around."
+    "I'd rather pay with my card than carry cash around.",
+    "I would rather pay with a card than carry cash.",
+    "I would rather pay with my card than carry cash around."
    ],
    "blocks": [
     {
@@ -202,7 +206,9 @@
    "altEn": [
     "After work he'd rather play guitar than watch TV.",
     "He would rather play the guitar than watch TV after work.",
-    "After work he would rather play the guitar than watch TV."
+    "After work he would rather play the guitar than watch TV.",
+    "He would rather play guitar than watch TV after work.",
+    "After work he would rather play guitar than watch TV."
    ],
    "blocks": [
     {
@@ -231,7 +237,10 @@
    "altEn": [
     "Honestly, I would rather work for a small company than for a huge corporation.",
     "To be honest, I'd rather work for a small company than a huge corporation.",
-    "Honestly, I'd rather work at a small company than at a huge corporation."
+    "Honestly, I'd rather work at a small company than at a huge corporation.",
+    "Honestly, I would rather work for a small company than a huge corporation.",
+    "To be honest, I would rather work for a small company than a huge corporation.",
+    "Honestly, I would rather work at a small company than at a huge corporation."
    ],
    "blocks": [
     {
@@ -264,7 +273,9 @@
    "altEn": [
     "I would rather you sent me the final numbers before the meeting starts.",
     "I'd rather you sent me the final numbers before the meeting begins.",
-    "I'd rather you sent me the final figures before the meeting starts."
+    "I'd rather you sent me the final figures before the meeting starts.",
+    "I would rather you sent me the final numbers before the meeting begins.",
+    "I would rather you sent me the final figures before the meeting starts."
    ],
    "blocks": [
     {
@@ -318,7 +329,9 @@
    "altEn": [
     "We had better leave now.",
     "We'd better go now.",
-    "We'd better leave right now."
+    "We'd better leave right now.",
+    "We had better go now.",
+    "We had better leave right now."
    ],
    "blocks": [
     {
@@ -343,7 +356,9 @@
    "altEn": [
     "You had better take an umbrella.",
     "You'd better bring an umbrella.",
-    "You'd better take your umbrella."
+    "You'd better take your umbrella.",
+    "You had better bring an umbrella.",
+    "You had better take your umbrella."
    ],
    "blocks": [
     {
@@ -368,7 +383,9 @@
    "altEn": [
     "You had better not be late for the interview.",
     "You'd better not be late to the interview.",
-    "You'd better not be late for your interview."
+    "You'd better not be late for your interview.",
+    "You had better not be late to the interview.",
+    "You had better not be late for your interview."
    ],
    "blocks": [
     {
@@ -397,7 +414,10 @@
    "altEn": [
     "We had better call the client before he hears it from someone else.",
     "We'd better call the client before he hears about it from someone else.",
-    "We'd better call the client before someone else tells him."
+    "We'd better call the client before someone else tells him.",
+    "We had better call the client before he finds out from someone else.",
+    "We had better call the client before he hears about it from someone else.",
+    "We had better call the client before someone else tells him."
    ],
    "blocks": [
     {
@@ -430,7 +450,9 @@
    "altEn": [
     "You had better keep your receipt, or the store won't take it back.",
     "You'd better keep your receipt, otherwise the store won't take it back.",
-    "You'd better hold on to your receipt, or the store won't take it back."
+    "You'd better hold on to your receipt, or the store won't take it back.",
+    "You had better keep your receipt, otherwise the store won't take it back.",
+    "You had better hold on to your receipt, or the store won't take it back."
    ],
    "blocks": [
     {
@@ -875,7 +897,9 @@
    "altEn": [
     "It is time to go home.",
     "It's time to head home.",
-    "It's time to go back home."
+    "It's time to go back home.",
+    "It is time to head home.",
+    "It is time to go back home."
    ],
    "blocks": [
     {
@@ -900,7 +924,9 @@
    "altEn": [
     "It's time to take the trash out.",
     "It's time to take the garbage out.",
-    "It is time to take out the trash."
+    "It is time to take out the trash.",
+    "It is time to take the trash out.",
+    "It is time to take the garbage out."
    ],
    "blocks": [
     {
@@ -929,7 +955,9 @@
    "altEn": [
     "It is time to restring my guitar.",
     "It's time to put new strings on my guitar.",
-    "It's time to change the strings on my guitar."
+    "It's time to change the strings on my guitar.",
+    "It is time to put new strings on my guitar.",
+    "It is time to change the strings on my guitar."
    ],
    "blocks": [
     {
@@ -958,7 +986,9 @@
    "altEn": [
     "It is time to talk about next year's budget.",
     "It's time to discuss next year's budget.",
-    "It's time to discuss the budget for next year."
+    "It's time to discuss the budget for next year.",
+    "It is time to discuss next year's budget.",
+    "It is time to discuss the budget for next year."
    ],
    "blocks": [
     {
@@ -987,7 +1017,9 @@
    "altEn": [
     "It is time to renew your driver's license before the DMV gets busy.",
     "It's time to renew your driver's license before the DMV gets crowded.",
-    "It's time to renew your driver's license before the DMV gets packed."
+    "It's time to renew your driver's license before the DMV gets packed.",
+    "It is time to renew your driver's license before the DMV gets crowded.",
+    "It is time to renew your driver's license before the DMV gets packed."
    ],
    "blocks": [
     {
@@ -1020,7 +1052,9 @@
    "altEn": [
     "It's time to stop pretending burnout is just a personal weakness.",
     "It is time to stop pretending that burnout is only a personal weakness.",
-    "It's time to stop pretending that burnout is only a personal weakness."
+    "It's time to stop pretending that burnout is only a personal weakness.",
+    "It is time to stop pretending that burnout is just a personal weakness.",
+    "It is time to stop pretending burnout is just a personal weakness."
    ],
    "blocks": [
     {
@@ -1073,7 +1107,8 @@
      "answers": [
       "I'd rather stay home tonight than go out.",
       "I would rather stay home tonight than go out.",
-      "I'd rather stay home than go out tonight."
+      "I'd rather stay home than go out tonight.",
+      "I would rather stay home than go out tonight."
      ],
      "explainRu": "Для сравнения ставим than и снова глагол без to: would rather A than B."
     }

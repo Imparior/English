@@ -292,7 +292,6 @@
    "en": "I set an alarm in order to wake up early.",
    "ru": "Я завожу будильник, чтобы рано проснуться.",
    "altEn": [
-    "I set an alarm to wake up early.",
     "I set an alarm so as to wake up early.",
     "I set an alarm so that I can wake up early."
    ],
@@ -321,7 +320,6 @@
    "en": "I'm calling in order to confirm the meeting.",
    "ru": "Я звоню, чтобы подтвердить встречу.",
    "altEn": [
-    "I'm calling to confirm the meeting.",
     "I am calling so as to confirm the meeting.",
     "I'm calling so that I can confirm the meeting."
    ],
@@ -351,9 +349,7 @@
    "ru": "Мы вышли пораньше, чтобы не опоздать на поезд.",
    "altEn": [
     "We left early in order not to miss the train.",
-    "We left early so as not to miss the train.",
-    "We left early so we wouldn't miss the train.",
-    "We left early to avoid missing the train."
+    "We left early so as not to miss the train."
    ],
    "blocks": [
     {
@@ -381,8 +377,7 @@
    "ru": "Многие американцы берут вторую работу, чтобы выплатить студенческие кредиты.",
    "altEn": [
     "Many Americans take a second job so that they can pay off their student loans.",
-    "Many Americans take a second job so as to pay off their student loans.",
-    "Many Americans work a second job to pay off their student loans."
+    "Many Americans take a second job so as to pay off their student loans."
    ],
    "blocks": [
     {
@@ -409,7 +404,6 @@
    "en": "We use a shared calendar so that everyone knows the schedule.",
    "ru": "Мы пользуемся общим календарём, чтобы все знали расписание.",
    "altEn": [
-    "We use a shared calendar so everyone knows the schedule.",
     "We use a shared calendar so that everybody knows the schedule.",
     "We use a shared calendar in order for everyone to know the schedule."
    ],
@@ -438,7 +432,6 @@
    "en": "He practices every day in order to improve his technique before the competition.",
    "ru": "Он тренируется каждый день, чтобы улучшить технику к соревнованиям.",
    "altEn": [
-    "He practices every day to improve his technique before the competition.",
     "He practices every day so as to improve his technique before the competition.",
     "He practices every day so that he can improve his technique before the competition."
    ],
@@ -472,8 +465,7 @@
    "ru": "Она говорила тихо, чтобы не разбудить ребёнка, который наконец уснул.",
    "altEn": [
     "She spoke quietly in order not to wake the baby, who had finally fallen asleep.",
-    "She spoke quietly so that she wouldn't wake the baby, who had finally fallen asleep.",
-    "She spoke quietly so she wouldn't wake the baby, who had finally fallen asleep."
+    "She spoke quietly so that she wouldn't wake the baby, who had finally fallen asleep."
    ],
    "blocks": [
     {
@@ -709,7 +701,10 @@
    "altEn": [
     "I'd say that it's too expensive.",
     "It's too expensive, I'd say.",
-    "I would say that it's too expensive."
+    "I would say that it's too expensive.",
+    "I would say it is too expensive.",
+    "I would say that it is too expensive.",
+    "It is too expensive, I would say."
    ],
    "blocks": [
     {
@@ -734,7 +729,8 @@
    "altEn": [
     "It seems to me you are working too hard.",
     "It seems to me that you work too hard.",
-    "I'd say you're working too hard."
+    "I'd say you're working too hard.",
+    "I would say you're working too hard."
    ],
    "blocks": [
     {
@@ -791,7 +787,7 @@
    "ru": "По-моему, новое меню лучше, чем старое.",
    "altEn": [
     "It seems to me the new menu is better than the old one.",
-    "In my opinion, the new menu is better than the old one."
+    "I would say the new menu is better than the old one."
    ],
    "blocks": [
     {
@@ -823,7 +819,8 @@
    "ru": "Мне кажется, нам нужно больше времени на тестирование.",
    "altEn": [
     "I'd say we need more time for testing.",
-    "It seems to me we need more time for testing."
+    "It seems to me we need more time for testing.",
+    "I would say we need more time for testing."
    ],
    "blocks": [
     {
@@ -855,7 +852,8 @@
    "ru": "Я бы сказал, что машина — необходимость в большинстве американских пригородов, а не роскошь.",
    "altEn": [
     "It seems to me a car is a necessity in most American suburbs, not a luxury.",
-    "As far as I'm concerned, a car is a necessity in most American suburbs, not a luxury."
+    "As far as I'm concerned, a car is a necessity in most American suburbs, not a luxury.",
+    "I would say a car is a necessity in most American suburbs, not a luxury."
    ],
    "blocks": [
     {
@@ -887,7 +885,7 @@
    "ru": "Мне кажется, что люди сегодня чувствуют себя более одинокими, хотя связаться так легко.",
    "altEn": [
     "I'd say people feel lonelier today, even though it's so easy to connect.",
-    "As far as I can tell, people feel lonelier today, even though we can connect so easily."
+    "I would say people feel lonelier today, even though it is so easy to connect."
    ],
    "blocks": [
     {
@@ -971,7 +969,9 @@
    "ru": "Слишком холодно, чтобы плавать.",
    "altEn": [
     "It's too cold for swimming.",
-    "It is too cold to swim."
+    "It is too cold to swim.",
+    "It is too cold to go swimming.",
+    "It is too cold for swimming."
    ],
    "blocks": [
     {
@@ -1087,7 +1087,10 @@
    "ru": "Телефоны стали такой важной частью жизни, что трудно представить жизнь без них.",
    "altEn": [
     "Phones are so important in our lives that it's hard to imagine living without them.",
-    "Phones are such a big part of our lives that it's hard to imagine living without them."
+    "Phones are such a big part of our lives that it's hard to imagine living without them.",
+    "Phones are such a big part of life that it is hard to imagine living without them.",
+    "Phones are so important in our lives that it is hard to imagine living without them.",
+    "Phones are such a big part of our lives that it is hard to imagine living without them."
    ],
    "blocks": [
     {

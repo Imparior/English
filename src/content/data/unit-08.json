@@ -315,8 +315,7 @@
    "en": "The book turned out to be better than the movie.",
    "ru": "Книга оказалась лучше фильма.",
    "altEn": [
-    "It turned out that the book was better than the movie.",
-    "The book turned out better than the movie."
+    "It turned out that the book was better than the movie."
    ],
    "blocks": [
     {
@@ -656,7 +655,8 @@
    "ru": "К тому времени я уже пообедал.",
    "altEn": [
     "By then, I had already eaten lunch.",
-    "I'd already had lunch by then."
+    "I'd already had lunch by then.",
+    "I had already had lunch by then."
    ],
    "blocks": [
     {

@@ -132,7 +132,9 @@
    "altEn": [
     "It is supposed to rain all weekend.",
     "It's supposed to rain the whole weekend.",
-    "It's supposed to rain all weekend long."
+    "It's supposed to rain all weekend long.",
+    "It is supposed to rain the whole weekend.",
+    "It is supposed to rain all weekend long."
    ],
    "blocks": [
     {
@@ -334,7 +336,9 @@
    "altEn": [
     "It is going to rain this afternoon.",
     "This afternoon it's going to rain.",
-    "It's going to rain later this afternoon."
+    "It's going to rain later this afternoon.",
+    "This afternoon it is going to rain.",
+    "It is going to rain later this afternoon."
    ],
    "blocks": [
     {
@@ -417,7 +421,8 @@
    "altEn": [
     "She isn't going to run the marathon this year.",
     "She is not going to run the marathon this year.",
-    "This year she's not going to run the marathon."
+    "This year she's not going to run the marathon.",
+    "This year she is not going to run the marathon."
    ],
    "blocks": [
     {
@@ -479,7 +484,8 @@
    "altEn": [
     "I'm not going to say that the policy is perfect, but it's going to help most families.",
     "I am not going to say the policy is perfect, but it is going to help most families.",
-    "I'm not going to say the policy is perfect, but it is going to help most families."
+    "I'm not going to say the policy is perfect, but it is going to help most families.",
+    "I'm not going to say that the policy is perfect, but it is going to help most families."
    ],
    "blocks": [
     {
@@ -696,7 +702,8 @@
    "ru": "Сегодня ночью, скорее всего, пойдёт снег.",
    "altEn": [
     "It is likely to snow tonight.",
-    "Tonight it's likely to snow."
+    "Tonight it's likely to snow.",
+    "Tonight it is likely to snow."
    ],
    "blocks": [
     {
@@ -725,7 +732,8 @@
    "altEn": [
     "He is unlikely to call back today.",
     "He isn't likely to call back today.",
-    "He's not likely to call back today."
+    "He's not likely to call back today.",
+    "He is not likely to call back today."
    ],
    "blocks": [
     {

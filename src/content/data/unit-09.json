@@ -107,7 +107,6 @@
    "en": "He must be tired.",
    "ru": "Он, должно быть, устал.",
    "altEn": [
-    "He has to be tired.",
     "He must be really tired."
    ],
    "blocks": [
@@ -135,8 +134,7 @@
    "en": "That can't be true.",
    "ru": "Этого не может быть!",
    "altEn": [
-    "That cannot be true.",
-    "There's no way that's true."
+    "That cannot be true."
    ],
    "blocks": [
     {
@@ -163,8 +161,7 @@
    "en": "You must be hungry after that long drive.",
    "ru": "Ты, наверное, проголодался после такой долгой дороги.",
    "altEn": [
-    "After that long drive, you must be hungry.",
-    "You have to be hungry after that long drive."
+    "After that long drive, you must be hungry."
    ],
    "blocks": [
     {
@@ -315,7 +312,6 @@
    "en": "You don't have to wait for me.",
    "ru": "Тебе не обязательно меня ждать.",
    "altEn": [
-    "You don't need to wait for me.",
     "You do not have to wait for me."
    ],
    "blocks": [
@@ -343,7 +339,6 @@
    "en": "We have to finish this before Friday.",
    "ru": "Мы должны закончить это до пятницы.",
    "altEn": [
-    "We need to finish this before Friday.",
     "We've got to finish this before Friday."
    ],
    "blocks": [
@@ -371,8 +366,7 @@
    "en": "Did you have to work last weekend?",
    "ru": "Тебе пришлось работать в прошлые выходные?",
    "altEn": [
-    "Did you have to work this past weekend?",
-    "Did you need to work last weekend?"
+    "Did you have to work this past weekend?"
    ],
    "blocks": [
     {
@@ -855,8 +849,8 @@
    "en": "You don't need to bring anything.",
    "ru": "Тебе не нужно ничего приносить.",
    "altEn": [
-    "You don't have to bring anything.",
-    "There's no need to bring anything."
+    "There's no need to bring anything.",
+    "There is no need to bring anything."
    ],
    "blocks": [
     {
@@ -883,8 +877,7 @@
    "en": "We need to talk about the budget.",
    "ru": "Нам нужно поговорить о бюджете.",
    "altEn": [
-    "We need to discuss the budget.",
-    "We have to talk about the budget."
+    "We need to discuss the budget."
    ],
    "blocks": [
     {
@@ -911,8 +904,7 @@
    "en": "I need to tune my guitar before the show.",
    "ru": "Мне нужно настроить гитару перед выступлением.",
    "altEn": [
-    "Before the show, I need to tune my guitar.",
-    "I have to tune my guitar before the show."
+    "Before the show, I need to tune my guitar."
    ],
    "blocks": [
     {

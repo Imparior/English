@@ -410,8 +410,7 @@
    "en": "My uncle has been to every national park in the country.",
    "ru": "Мой дядя побывал в каждом национальном парке страны.",
    "altEn": [
-    "My uncle has been to all of the national parks in the country.",
-    "My uncle has visited every national park in the country."
+    "My uncle has been to all of the national parks in the country."
    ],
    "blocks": [
     {
@@ -442,7 +441,9 @@
    "en": "I've been to that climbing gym a few times, and it's great.",
    "ru": "Я несколько раз был в том скалодроме, и там здорово.",
    "altEn": [
-    "I've been to that climbing gym a couple of times, and it's great."
+    "I've been to that climbing gym a couple of times, and it's great.",
+    "I've been to that climbing gym a few times, and it is great.",
+    "I've been to that climbing gym a couple of times, and it is great."
    ],
    "blocks": [
     {
@@ -505,8 +506,7 @@
    "en": "I've just woken up.",
    "ru": "Я только что проснулся.",
    "altEn": [
-    "I have just woken up.",
-    "I just woke up."
+    "I have just woken up."
    ],
    "blocks": [
     {
@@ -529,8 +529,7 @@
    "en": "Have you called your mom yet?",
    "ru": "Ты уже позвонил маме?",
    "altEn": [
-    "Have you phoned your mom yet?",
-    "Did you call your mom yet?"
+    "Have you phoned your mom yet?"
    ],
    "blocks": [
     {
@@ -557,8 +556,7 @@
    "en": "I haven't answered his email yet.",
    "ru": "Я ещё не ответил на его письмо.",
    "altEn": [
-    "I haven't replied to his email yet.",
-    "I still haven't answered his email."
+    "I haven't replied to his email yet."
    ],
    "blocks": [
     {
@@ -585,7 +583,6 @@
    "en": "Don't turn on the TV, the baby has just fallen asleep.",
    "ru": "Не включай телевизор, ребёнок только что уснул.",
    "altEn": [
-    "Don't turn on the TV, the baby just fell asleep.",
     "Don't turn the TV on, the baby has just fallen asleep."
    ],
    "blocks": [
@@ -948,7 +945,9 @@
    "ru": "Это лучший кофе, который я когда-либо пил.",
    "altEn": [
     "This is the best coffee I've ever had.",
-    "That's the best coffee I have ever had."
+    "That's the best coffee I have ever had.",
+    "It is the best coffee I've ever had.",
+    "That is the best coffee I have ever had."
    ],
    "blocks": [
     {

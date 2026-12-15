@@ -510,7 +510,8 @@
    "ru": "Здесь стоит подождать столик.",
    "altEn": [
     "It is worth waiting for a table here.",
-    "It's worth waiting for a table at this place."
+    "It's worth waiting for a table at this place.",
+    "It is worth waiting for a table at this place."
    ],
    "blocks": [
     {
@@ -539,7 +540,8 @@
    "altEn": [
     "It's worth watching that movie twice.",
     "That film is worth watching twice.",
-    "That movie is worth seeing twice."
+    "That movie is worth seeing twice.",
+    "It is worth watching that movie twice."
    ],
    "blocks": [
     {
@@ -568,7 +570,8 @@
    "altEn": [
     "It's not worth arguing with the client over one small detail.",
     "It isn't worth arguing with the client about a small detail.",
-    "It is not worth arguing with the client about one small detail."
+    "It is not worth arguing with the client about one small detail.",
+    "It is not worth arguing with the client over one small detail."
    ],
    "blocks": [
     {
@@ -597,7 +600,9 @@
    "altEn": [
     "It's worth comparing prices before signing up for health insurance.",
     "It is worth comparing prices before you sign up for health insurance.",
-    "It's worth comparing plans before you sign up for health insurance."
+    "It's worth comparing plans before you sign up for health insurance.",
+    "It is worth comparing prices before signing up for health insurance.",
+    "It is worth comparing plans before you sign up for health insurance."
    ],
    "blocks": [
     {
@@ -629,7 +634,10 @@
    "ru": "Не думаю, что стоит так много тратить на телефон, который заменишь через два года.",
    "altEn": [
     "I don't think it's worth spending so much money on a phone you'll replace in two years.",
-    "I don't think it's worth spending that much on a phone that you'll replace in two years."
+    "I don't think it's worth spending that much on a phone that you'll replace in two years.",
+    "I don't think it is worth spending so much on a phone you'll replace in two years.",
+    "I don't think it is worth spending so much money on a phone you'll replace in two years.",
+    "I don't think it is worth spending that much on a phone that you'll replace in two years."
    ],
    "blocks": [
     {
@@ -724,7 +732,10 @@
    "altEn": [
     "She is really good at playing piano.",
     "She's very good at playing the piano.",
-    "She's great at playing the piano."
+    "She's great at playing the piano.",
+    "She is really good at playing the piano.",
+    "She is very good at playing the piano.",
+    "She is great at playing the piano."
    ],
    "blocks": [
     {
@@ -782,7 +793,10 @@
    "altEn": [
     "He is good at explaining technical things in simple language.",
     "He's good at explaining technical stuff in simple words.",
-    "He's great at explaining technical things in simple words."
+    "He's great at explaining technical things in simple words.",
+    "He is good at explaining technical things in simple words.",
+    "He is good at explaining technical stuff in simple words.",
+    "He is great at explaining technical things in simple words."
    ],
    "blocks": [
     {

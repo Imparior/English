@@ -605,7 +605,9 @@
    "ru": "Я хотел бы узнать, одобрил ли клиент бюджет.",
    "altEn": [
     "I'd like to know if the client has approved the budget.",
-    "Could you tell me whether the client has approved the budget?"
+    "Could you tell me whether the client has approved the budget?",
+    "I would like to know whether the client has approved the budget.",
+    "I would like to know if the client has approved the budget."
    ],
    "blocks": [
     {
@@ -697,7 +699,8 @@
    "ru": "Интересно, будет ли дождь завтра.",
    "altEn": [
     "I wonder whether it will rain tomorrow.",
-    "I wonder if it's going to rain tomorrow."
+    "I wonder if it's going to rain tomorrow.",
+    "I wonder if it is going to rain tomorrow."
    ],
    "blocks": [
     {
@@ -776,7 +779,8 @@
    "ru": "Я хотел спросить, не могли бы вы меня подвезти.",
    "altEn": [
     "I was wondering whether you could give me a ride.",
-    "I was wondering if you'd be able to give me a ride."
+    "I was wondering if you'd be able to give me a ride.",
+    "I was wondering if you would be able to give me a ride."
    ],
    "blocks": [
     {
@@ -897,7 +901,8 @@
    "ru": "Она пообещала позвонить мне сегодня вечером.",
    "altEn": [
     "She promised that she would call me tonight.",
-    "She promised she'd call me tonight."
+    "She promised she'd call me tonight.",
+    "She promised she would call me tonight."
    ],
    "blocks": [
     {

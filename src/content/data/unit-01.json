@@ -91,7 +91,9 @@
    "ru": "На улице темнеет.",
    "altEn": [
     "It's getting dark out.",
-    "It is starting to get dark outside."
+    "It is starting to get dark outside.",
+    "It is getting dark outside.",
+    "It is getting dark out."
    ],
    "blocks": [
     {
@@ -118,7 +120,6 @@
    "en": "The soup is getting cold.",
    "ru": "Суп остывает.",
    "altEn": [
-    "The soup is cooling down.",
     "The soup is getting cold now."
    ],
    "blocks": [
@@ -261,7 +262,8 @@
    "en": "There's a cat on the sofa.",
    "ru": "На диване кошка.",
    "altEn": [
-    "There is a cat on the couch."
+    "There is a cat on the couch.",
+    "There is a cat on the sofa."
    ],
    "blocks": [
     {
@@ -362,7 +364,8 @@
    "ru": "Почти на каждом углу в этом городе есть аптека CVS.",
    "altEn": [
     "There is a CVS pharmacy on almost every corner in this city.",
-    "In this city, there's a CVS pharmacy on almost every corner."
+    "In this city, there's a CVS pharmacy on almost every corner.",
+    "In this city, there is a CVS pharmacy on almost every corner."
    ],
    "blocks": [
     {
@@ -422,7 +425,8 @@
    "ru": "Не думаю, что есть хоть какая-то причина покупать новый телефон каждый год.",
    "altEn": [
     "I don't think there is any reason to buy a new phone every year.",
-    "I don't think there's any reason to buy a new phone every year."
+    "I don't think there's any reason to buy a new phone every year.",
+    "I don't think there is any reason to buy a new phone every single year."
    ],
    "blocks": [
     {
@@ -851,7 +855,7 @@
    "en": "Can I sit here?",
    "ru": "Можно мне здесь сесть?",
    "altEn": [
-    "May I sit here?"
+    "Can I sit here, please?"
    ],
    "blocks": [
     {
@@ -901,7 +905,6 @@
    "en": "Can you send me the file today?",
    "ru": "Можешь отправить мне файл сегодня?",
    "altEn": [
-    "Could you send me the file today?",
     "Can you email me the file today?"
    ],
    "blocks": [
@@ -993,8 +996,7 @@
    "en": "In most states, you can turn right on a red light after a full stop.",
    "ru": "В большинстве штатов можно повернуть направо на красный свет после полной остановки.",
    "altEn": [
-    "In most states, you can turn right on red after coming to a full stop.",
-    "In most states you are allowed to turn right on red after a full stop."
+    "In most states, you can turn right on red after coming to a full stop."
    ],
    "blocks": [
     {

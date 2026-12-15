@@ -257,8 +257,7 @@
    "en": "On Sundays, we would visit Grandma.",
    "ru": "По воскресеньям мы ездили к бабушке.",
    "altEn": [
-    "We would visit Grandma on Sundays.",
-    "On Sundays we used to visit Grandma."
+    "We would visit Grandma on Sundays."
    ],
    "blocks": [
     {
@@ -489,7 +488,9 @@
    "ru": "Она привыкла рано вставать.",
    "altEn": [
     "She is used to waking up early.",
-    "She's used to getting up early in the morning."
+    "She's used to getting up early in the morning.",
+    "She is used to getting up early.",
+    "She is used to getting up early in the morning."
    ],
    "blocks": [
     {
@@ -545,7 +546,8 @@
    "ru": "Он привык бегать по пять миль каждое утро.",
    "altEn": [
     "He is used to running five miles every morning.",
-    "He's used to running five miles each morning."
+    "He's used to running five miles each morning.",
+    "He is used to running five miles each morning."
    ],
    "blocks": [
     {

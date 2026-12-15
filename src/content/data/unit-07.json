@@ -99,8 +99,7 @@
    "en": "If it rains, we stay home.",
    "ru": "Если идёт дождь, мы сидим дома.",
    "altEn": [
-    "We stay home if it rains.",
-    "When it rains, we stay home."
+    "We stay home if it rains."
    ],
    "blocks": [
     {
@@ -127,8 +126,7 @@
    "en": "If I drink coffee late, I can't sleep.",
    "ru": "Если я пью кофе поздно, я не могу уснуть.",
    "altEn": [
-    "I can't sleep if I drink coffee late.",
-    "When I drink coffee late, I can't sleep."
+    "I can't sleep if I drink coffee late."
    ],
    "blocks": [
     {
@@ -155,8 +153,7 @@
    "en": "If people feel respected, they work harder.",
    "ru": "Если люди чувствуют уважение, они работают усерднее.",
    "altEn": [
-    "People work harder if they feel respected.",
-    "When people feel respected, they work harder."
+    "People work harder if they feel respected."
    ],
    "blocks": [
     {
@@ -183,8 +180,7 @@
    "en": "If a customer calls after five, the call goes to voicemail.",
    "ru": "Если клиент звонит после пяти, звонок переходит на голосовую почту.",
    "altEn": [
-    "The call goes to voicemail if a customer calls after five.",
-    "When a customer calls after five, the call goes to voicemail."
+    "The call goes to voicemail if a customer calls after five."
    ],
    "blocks": [
     {
@@ -251,8 +247,7 @@
    "en": "If my back hurts after a long day, I stretch before I make dinner.",
    "ru": "Если после долгого дня у меня болит спина, я делаю растяжку, прежде чем готовить ужин.",
    "altEn": [
-    "I stretch before I make dinner if my back hurts after a long day.",
-    "When my back hurts after a long day, I stretch before I make dinner."
+    "I stretch before I make dinner if my back hurts after a long day."
    ],
    "blocks": [
     {
@@ -284,7 +279,9 @@
    "ru": "Если будет холодно, я надену куртку.",
    "altEn": [
     "I'll wear a jacket if it's cold.",
-    "If it gets cold, I'll wear a jacket."
+    "If it gets cold, I'll wear a jacket.",
+    "If it is cold, I'll wear a jacket.",
+    "I'll wear a jacket if it is cold."
    ],
    "blocks": [
     {
@@ -368,7 +365,8 @@
    "ru": "Если в субботу будет хорошая погода, мы пойдём в поход.",
    "altEn": [
     "We'll go hiking on Saturday if the weather is nice.",
-    "If it's nice out on Saturday, we'll go hiking."
+    "If it's nice out on Saturday, we'll go hiking.",
+    "If it is nice out on Saturday, we'll go hiking."
    ],
    "blocks": [
     {
@@ -399,8 +397,7 @@
    "en": "If I finish the slides tonight, I'll send them to you before the meeting.",
    "ru": "Если я закончу слайды сегодня вечером, я отправлю их тебе до встречи.",
    "altEn": [
-    "I'll send you the slides before the meeting if I finish them tonight.",
-    "If I finish the slides tonight, I'll send them to you before the meeting."
+    "I'll send you the slides before the meeting if I finish them tonight."
    ],
    "blocks": [
     {
@@ -468,7 +465,8 @@
    "ru": "Если бы у меня было больше времени, я бы больше готовил.",
    "altEn": [
     "I'd cook more if I had more time.",
-    "I would cook more if I had more time."
+    "I would cook more if I had more time.",
+    "If I had more time, I would cook more."
    ],
    "blocks": [
     {
@@ -496,7 +494,10 @@
    "ru": "Если бы было теплее, мы бы ели на улице.",
    "altEn": [
     "We'd eat outside if it were warmer.",
-    "If it was warmer, we'd eat outside."
+    "If it was warmer, we'd eat outside.",
+    "If it were warmer, we would eat outside.",
+    "We would eat outside if it were warmer.",
+    "If it was warmer, we would eat outside."
    ],
    "blocks": [
     {
@@ -524,7 +525,10 @@
    "ru": "На твоём месте я бы поговорил со своим руководителем.",
    "altEn": [
     "I'd talk to your manager if I were you.",
-    "If I was you, I'd talk to your manager."
+    "If I was you, I'd talk to your manager.",
+    "If I were you, I would talk to your manager.",
+    "I would talk to your manager if I were you.",
+    "If I was you, I would talk to your manager."
    ],
    "blocks": [
     {
@@ -584,7 +588,8 @@
    "ru": "Если бы у меня дома было пианино, я бы занимался каждый день.",
    "altEn": [
     "I would practice every day if I had a piano at home.",
-    "If I had a piano at home, I'd practice every day."
+    "If I had a piano at home, I'd practice every day.",
+    "If I had a piano at home, I would practice every day."
    ],
    "blocks": [
     {
@@ -652,7 +657,8 @@
    "ru": "Если бы я знал, я бы позвонил.",
    "altEn": [
     "I would have called if I had known.",
-    "If I'd known, I would have called you."
+    "If I'd known, I would have called you.",
+    "If I had known, I would have called you."
    ],
    "blocks": [
     {
@@ -680,7 +686,8 @@
    "ru": "Если бы мы вышли пораньше, мы бы не опоздали на автобус.",
    "altEn": [
     "We wouldn't have missed the bus if we had left earlier.",
-    "If we'd left earlier, we would not have missed the bus."
+    "If we'd left earlier, we would not have missed the bus.",
+    "If we had left earlier, we would not have missed the bus."
    ],
    "blocks": [
     {
@@ -836,7 +843,8 @@
    "ru": "Не звони, если это не срочно.",
    "altEn": [
     "Don't call me unless it's urgent.",
-    "Only call if it's urgent."
+    "Don't call unless it is urgent.",
+    "Don't call me unless it is urgent."
    ],
    "blocks": [
     {
@@ -863,8 +871,7 @@
    "en": "I won't go unless you come with me.",
    "ru": "Я не пойду, если ты не пойдёшь со мной.",
    "altEn": [
-    "Unless you come with me, I won't go.",
-    "I won't go if you don't come with me."
+    "Unless you come with me, I won't go."
    ],
    "blocks": [
     {
@@ -891,8 +898,7 @@
    "en": "We can't start unless everyone is here.",
    "ru": "Мы не можем начать, если не все на месте.",
    "altEn": [
-    "Unless everyone is here, we can't start.",
-    "We can't start until everyone is here."
+    "Unless everyone is here, we can't start."
    ],
    "blocks": [
     {
@@ -983,8 +989,7 @@
    "en": "Unless you have a reservation, you'll probably wait an hour for a table on Saturday night.",
    "ru": "Если у вас нет брони, в субботу вечером вам, скорее всего, придётся ждать столик около часа.",
    "altEn": [
-    "You'll probably wait an hour for a table on Saturday night unless you have a reservation.",
-    "If you don't have a reservation, you'll probably wait an hour for a table on Saturday night."
+    "You'll probably wait an hour for a table on Saturday night unless you have a reservation."
    ],
    "blocks": [
     {
