@@ -20,7 +20,7 @@ export const ROUTES: Record<string, RouteDef> = {
   summary: { parent: 'home', flow: true },
   'train-a': { parent: 'home', flow: true }, 'train-b': { parent: 'home', flow: true }, 'train-c': { parent: 'home', flow: true }, 'train-d': { parent: 'home', flow: true },
   'train-e': { parent: 'home', flow: true }, 'train-f': { parent: 'home', flow: true }, 'train-g': { parent: 'home', flow: true }, 'train-h': { parent: 'home', flow: true },
-  weak: { parent: 'home' }, history: { parent: 'home' }, construction: { parent: 'library' }, lab: { parent: 'record' }, ai: { parent: 'home' },
+  weak: { parent: 'home' }, history: { parent: 'stats' }, construction: { parent: 'library' }, lab: { parent: 'record' }, ai: { parent: 'home' },
   backup: { parent: 'home' }, storage: { parent: 'home' }, settings: { parent: 'home' },
 };
 
