@@ -1015,6 +1015,282 @@
    ],
    "topic": "usLife",
    "difficulty": 5
+  },
+  {
+   "id": "zero-conditional.07",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If my daughter doesn't nap in the afternoon, she gets cranky by dinner.",
+   "ru": "Если моя дочь не поспит днём, к ужину она капризничает.",
+   "altEn": [
+    "My daughter gets cranky by dinner if she doesn't nap in the afternoon."
+   ],
+   "blocks": [
+    {
+     "en": "If my daughter doesn't nap in the afternoon,",
+     "ru": "если моя дочь не поспит днём"
+    },
+    {
+     "en": "she gets cranky by dinner.",
+     "ru": "к ужину она капризничает"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "zero-conditional.08",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If I'm late, I call my boss.",
+   "ru": "Если я опаздываю, я звоню начальнику.",
+   "altEn": [
+    "I call my boss if I'm late."
+   ],
+   "blocks": [
+    {
+     "en": "If I'm late,",
+     "ru": "если я опаздываю"
+    },
+    {
+     "en": "I call my boss.",
+     "ru": "я звоню начальнику"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "first-conditional.07",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If the kids finish their homework early, we'll go to the park.",
+   "ru": "Если дети рано закончат уроки, мы пойдём в парк.",
+   "altEn": [
+    "We'll go to the park if the kids finish their homework early."
+   ],
+   "blocks": [
+    {
+     "en": "If the kids finish their homework early,",
+     "ru": "если дети рано закончат уроки"
+    },
+    {
+     "en": "we'll go to the park.",
+     "ru": "мы пойдём в парк"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "first-conditional.08",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If you try it, you'll like it.",
+   "ru": "Если попробуешь, тебе понравится.",
+   "altEn": [
+    "You'll like it if you try it."
+   ],
+   "blocks": [
+    {
+     "en": "If you try it,",
+     "ru": "если попробуешь"
+    },
+    {
+     "en": "you'll like it.",
+     "ru": "тебе понравится"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
+  },
+  {
+   "id": "second-conditional.07",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If I had a bigger budget, I would hire another designer.",
+   "ru": "Если бы у меня был бюджет побольше, я бы нанял ещё одного дизайнера.",
+   "altEn": [
+    "I would hire another designer if I had a bigger budget."
+   ],
+   "blocks": [
+    {
+     "en": "If I had a bigger budget,",
+     "ru": "если бы у меня был бюджет побольше"
+    },
+    {
+     "en": "I would hire another designer.",
+     "ru": "я бы нанял ещё одного дизайнера"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "second-conditional.08",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If I lived in New York, I would take the subway.",
+   "ru": "Если бы я жил в Нью-Йорке, я бы ездил на метро.",
+   "altEn": [
+    "I would take the subway if I lived in New York."
+   ],
+   "blocks": [
+    {
+     "en": "If I lived in New York,",
+     "ru": "если бы я жил в Нью-Йорке"
+    },
+    {
+     "en": "I would take the subway.",
+     "ru": "я бы ездил на метро"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "third-conditional.07",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If I had set an alarm, I wouldn't have overslept this morning.",
+   "ru": "Если бы я поставил будильник, я бы не проспал сегодня утром.",
+   "altEn": [
+    "I wouldn't have overslept this morning if I had set an alarm."
+   ],
+   "blocks": [
+    {
+     "en": "If I had set an alarm,",
+     "ru": "если бы я поставил будильник"
+    },
+    {
+     "en": "I wouldn't have overslept this morning.",
+     "ru": "я бы не проспал сегодня утром"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "third-conditional.08",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If we had started earlier, we would have finished on time.",
+   "ru": "Если бы мы начали раньше, мы бы закончили вовремя.",
+   "altEn": [
+    "We would have finished on time if we had started earlier."
+   ],
+   "blocks": [
+    {
+     "en": "If we had started earlier,",
+     "ru": "если бы мы начали раньше"
+    },
+    {
+     "en": "we would have finished on time.",
+     "ru": "мы бы закончили вовремя"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "third-conditional.09",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If I had practiced, I would have won.",
+   "ru": "Если бы я тренировался, я бы выиграл.",
+   "altEn": [
+    "I would have won if I had practiced."
+   ],
+   "blocks": [
+    {
+     "en": "If I had practiced,",
+     "ru": "если бы я тренировался"
+    },
+    {
+     "en": "I would have won.",
+     "ru": "я бы выиграл"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "unless-as-long-as.07",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "Nothing will change unless people speak up.",
+   "ru": "Ничего не изменится, пока люди не заговорят.",
+   "altEn": [
+    "Unless people speak up, nothing will change."
+   ],
+   "blocks": [
+    {
+     "en": "Nothing will change",
+     "ru": "ничего не изменится"
+    },
+    {
+     "en": "unless people speak up.",
+     "ru": "пока люди не заговорят"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "unless-as-long-as.08",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "You can park here as long as you pay.",
+   "ru": "Здесь можно парковаться, если вы платите.",
+   "altEn": [
+    "As long as you pay, you can park here."
+   ],
+   "blocks": [
+    {
+     "en": "You can park here",
+     "ru": "здесь можно парковаться"
+    },
+    {
+     "en": "as long as you pay.",
+     "ru": "если вы платите"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "unless-as-long-as.09",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "I won't join the hiking trip unless the weather forecast looks good.",
+   "ru": "Я не поеду в поход, если прогноз погоды не будет хорошим.",
+   "altEn": [
+    "Unless the weather forecast looks good, I won't join the hiking trip."
+   ],
+   "blocks": [
+    {
+     "en": "I won't join the hiking trip",
+     "ru": "я не поеду в поход"
+    },
+    {
+     "en": "unless the weather forecast looks good.",
+     "ru": "если прогноз погоды не будет хорошим"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
   }
  ],
  "transforms": [

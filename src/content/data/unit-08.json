@@ -1010,6 +1010,259 @@
    ],
    "topic": "work",
    "difficulty": 5
+  },
+  {
+   "id": "end-up-v-ing.07",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "We ended up working late to fix the bug.",
+   "ru": "В итоге нам пришлось задержаться, чтобы исправить ошибку.",
+   "altEn": [
+    "We wound up working late to fix the bug."
+   ],
+   "blocks": [
+    {
+     "en": "We ended up working late",
+     "ru": "мы в итоге задержались"
+    },
+    {
+     "en": "to fix the bug.",
+     "ru": "чтобы исправить ошибку"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "end-up-v-ing.08",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "I ended up doing it myself.",
+   "ru": "В итоге я сделал это сам.",
+   "altEn": [
+    "I wound up doing it myself."
+   ],
+   "blocks": [
+    {
+     "en": "I ended up",
+     "ru": "в итоге я"
+    },
+    {
+     "en": "doing it myself.",
+     "ru": "сделал это сам"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "turn-out.07",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "The soup turned out to be too salty.",
+   "ru": "Суп оказался слишком солёным.",
+   "altEn": [
+    "It turned out that the soup was too salty."
+   ],
+   "blocks": [
+    {
+     "en": "The soup turned out to be",
+     "ru": "суп оказался"
+    },
+    {
+     "en": "too salty.",
+     "ru": "слишком солёным"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "turn-out.08",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "The hotel turned out to be far from downtown.",
+   "ru": "Отель оказался далеко от центра.",
+   "altEn": [
+    "It turned out that the hotel was far from downtown."
+   ],
+   "blocks": [
+    {
+     "en": "The hotel turned out to be",
+     "ru": "отель оказался"
+    },
+    {
+     "en": "far from downtown.",
+     "ru": "далеко от центра"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "by-the-time.07",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time the pasta is ready, I'll have set the table.",
+   "ru": "К тому времени, как паста будет готова, я накрою на стол.",
+   "altEn": [
+    "I'll have set the table by the time the pasta is ready."
+   ],
+   "blocks": [
+    {
+     "en": "By the time the pasta is ready,",
+     "ru": "к тому времени, как паста будет готова"
+    },
+    {
+     "en": "I'll have set the table.",
+     "ru": "я накрою на стол"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "by-the-time.08",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time people notice a problem, it is often too late.",
+   "ru": "К тому времени, как люди замечают проблему, часто уже поздно.",
+   "altEn": [
+    "It is often too late by the time people notice a problem."
+   ],
+   "blocks": [
+    {
+     "en": "By the time people notice a problem,",
+     "ru": "к тому времени, как люди замечают проблему"
+    },
+    {
+     "en": "it is often too late.",
+     "ru": "часто уже поздно"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "by-the-time.09",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time I arrived, the meeting had started.",
+   "ru": "К моему приходу встреча уже началась.",
+   "altEn": [
+    "The meeting had started by the time I arrived."
+   ],
+   "blocks": [
+    {
+     "en": "By the time I arrived,",
+     "ru": "к тому времени, как я пришёл"
+    },
+    {
+     "en": "the meeting had started.",
+     "ru": "встреча уже началась"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "past-perfect.07",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "We had never seen snow before we moved to Colorado.",
+   "ru": "Мы никогда не видели снега, пока не переехали в Колорадо.",
+   "altEn": [
+    "Before we moved to Colorado, we had never seen snow."
+   ],
+   "blocks": [
+    {
+     "en": "We had never seen snow",
+     "ru": "мы никогда не видели снега"
+    },
+    {
+     "en": "before we moved to Colorado.",
+     "ru": "пока не переехали в Колорадо"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "past-perfect.08",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "The office had already closed when I got there.",
+   "ru": "Офис уже закрылся, когда я приехал.",
+   "altEn": [
+    "When I got there, the office had already closed."
+   ],
+   "blocks": [
+    {
+     "en": "The office had already closed",
+     "ru": "офис уже закрылся"
+    },
+    {
+     "en": "when I got there.",
+     "ru": "когда я приехал"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "wish-past.07",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish I had more time to paint.",
+   "ru": "Хотел бы я иметь больше времени на рисование.",
+   "altEn": [
+    "I wish I had more time for painting."
+   ],
+   "blocks": [
+    {
+     "en": "I wish I had more time",
+     "ru": "хотел бы я иметь больше времени"
+    },
+    {
+     "en": "to paint.",
+     "ru": "на рисование"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "wish-past.08",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish people were kinder.",
+   "ru": "Жаль, что люди не добрее.",
+   "altEn": [
+    "I wish everyone were kinder."
+   ],
+   "blocks": [
+    {
+     "en": "I wish",
+     "ru": "жаль, что"
+    },
+    {
+     "en": "people were kinder.",
+     "ru": "люди не добрее"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
   }
  ],
  "transforms": [

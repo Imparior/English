@@ -1098,6 +1098,152 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "say-tell.08",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "She told me she was running late.",
+   "ru": "Она сказала мне, что опаздывает.",
+   "altEn": [
+    "She said that she was running late."
+   ],
+   "blocks": [
+    {
+     "en": "She told me",
+     "ru": "она сказала мне"
+    },
+    {
+     "en": "she was running late.",
+     "ru": "что опаздывает"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "reported-questions.08",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "He asked me where I had parked the car.",
+   "ru": "Он спросил меня, где я припарковал машину.",
+   "altEn": [
+    "He asked where I had parked the car."
+   ],
+   "blocks": [
+    {
+     "en": "He asked me",
+     "ru": "он спросил меня"
+    },
+    {
+     "en": "where I had parked the car.",
+     "ru": "где я припарковал машину"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "indirect-questions.08",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Do you know if the bakery on the corner is open on Sundays?",
+   "ru": "Вы не знаете, открыта ли пекарня на углу по воскресеньям?",
+   "altEn": [
+    "Could you tell me if the bakery on the corner is open on Sundays?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you know if",
+     "ru": "вы не знаете,"
+    },
+    {
+     "en": "the bakery on the corner is open",
+     "ru": "открыта ли пекарня на углу"
+    },
+    {
+     "en": "on Sundays?",
+     "ru": "по воскресеньям"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "indirect-questions.09",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Could you tell me whether this bus goes to the airport or only downtown?",
+   "ru": "Не подскажете, этот автобус идёт в аэропорт или только до центра?",
+   "altEn": [
+    "Do you know whether this bus goes to the airport or only downtown?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you tell me",
+     "ru": "не подскажете"
+    },
+    {
+     "en": "whether this bus goes to the airport",
+     "ru": "идёт ли этот автобус в аэропорт"
+    },
+    {
+     "en": "or only downtown?",
+     "ru": "или только до центра"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "i-wonder-if.08",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I wonder if the store is still open.",
+   "ru": "Интересно, магазин ещё открыт?",
+   "altEn": [
+    "I wonder whether the store is still open."
+   ],
+   "blocks": [
+    {
+     "en": "I wonder if",
+     "ru": "интересно,"
+    },
+    {
+     "en": "the store is still open.",
+     "ru": "магазин ещё открыт"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "reporting-verbs.08",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "She apologized for being late.",
+   "ru": "Она извинилась за опоздание.",
+   "altEn": [
+    "She apologized for coming late."
+   ],
+   "blocks": [
+    {
+     "en": "She apologized",
+     "ru": "она извинилась"
+    },
+    {
+     "en": "for being late.",
+     "ru": "за опоздание"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
   }
  ],
  "transforms": [

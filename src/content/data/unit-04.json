@@ -1076,6 +1076,220 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "would-rather.08",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "I'd rather play chess.",
+   "ru": "Я лучше сыграю в шахматы.",
+   "altEn": [
+    "I would rather play chess."
+   ],
+   "blocks": [
+    {
+     "en": "I'd rather play",
+     "ru": "я лучше сыграю в"
+    },
+    {
+     "en": "chess.",
+     "ru": "шахматы"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "had-better.07",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better wear a coat, because it's freezing outside.",
+   "ru": "Лучше надень пальто, на улице холодина.",
+   "altEn": [
+    "You'd better put on a coat, because it's freezing outside.",
+    "You had better wear a coat, because it is freezing outside.",
+    "You had better put on a coat, because it is freezing outside."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better wear a coat,",
+     "ru": "тебе лучше надеть пальто"
+    },
+    {
+     "en": "because it's freezing outside.",
+     "ru": "потому что на улице мороз"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "had-better.08",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "We'd better not wait too long.",
+   "ru": "Нам лучше не ждать слишком долго.",
+   "altEn": [
+    "We had better not wait too long."
+   ],
+   "blocks": [
+    {
+     "en": "We'd better not wait",
+     "ru": "нам лучше не ждать"
+    },
+    {
+     "en": "too long.",
+     "ru": "слишком долго"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "had-better.09",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better carry some cash, because not every food truck takes cards.",
+   "ru": "Лучше возьми немного наличных, потому что не все фудтраки принимают карты.",
+   "altEn": [
+    "You'd better bring some cash, because not every food truck takes cards.",
+    "You had better carry some cash, because not every food truck takes cards.",
+    "You had better bring some cash, because not every food truck takes cards."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better carry some cash,",
+     "ru": "лучше возьми наличных"
+    },
+    {
+     "en": "because not every food truck takes cards.",
+     "ru": "потому что не все фудтраки принимают карты"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "should-ought-to.08",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "You should wash your hands before dinner.",
+   "ru": "Тебе стоит вымыть руки перед ужином.",
+   "altEn": [
+    "You ought to wash your hands before dinner."
+   ],
+   "blocks": [
+    {
+     "en": "You should wash your hands",
+     "ru": "тебе стоит вымыть руки"
+    },
+    {
+     "en": "before dinner.",
+     "ru": "перед ужином"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "why-dont-we.08",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we meet before lunch?",
+   "ru": "Почему бы нам не встретиться до обеда?",
+   "altEn": [
+    "Let's meet before lunch."
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we meet",
+     "ru": "почему бы нам не встретиться"
+    },
+    {
+     "en": "before lunch?",
+     "ru": "до обеда"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "why-dont-we.09",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we cook at home tonight and save some money?",
+   "ru": "Почему бы нам сегодня не приготовить дома и не сэкономить немного денег?",
+   "altEn": [
+    "Let's cook at home tonight and save some money."
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we cook at home tonight",
+     "ru": "почему бы нам не приготовить дома сегодня"
+    },
+    {
+     "en": "and save some money?",
+     "ru": "и не сэкономить немного денег"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "its-time-to.07",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to start dinner, because everyone will be hungry soon.",
+   "ru": "Пора начинать готовить ужин, потому что скоро все проголодаются.",
+   "altEn": [
+    "It's time to start cooking dinner, because everyone will be hungry soon.",
+    "It is time to start dinner, because everyone will be hungry soon.",
+    "It is time to start cooking dinner, because everyone will be hungry soon."
+   ],
+   "blocks": [
+    {
+     "en": "It's time to start dinner,",
+     "ru": "пора начинать готовить ужин"
+    },
+    {
+     "en": "because everyone will be hungry soon.",
+     "ru": "потому что скоро все проголодаются"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "its-time-to.08",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to start the meeting.",
+   "ru": "Пора начинать встречу.",
+   "altEn": [
+    "It is time to begin the meeting.",
+    "It is time to start the meeting."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to start the meeting.",
+     "ru": "начинать встречу"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
   }
  ],
  "transforms": [

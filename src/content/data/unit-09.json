@@ -986,6 +986,311 @@
    ],
    "topic": "work",
    "difficulty": 5
+  },
+  {
+   "id": "must-cant-deduce.07",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "She must be busy, because she hasn't answered my message.",
+   "ru": "Она, должно быть, занята, раз не ответила на моё сообщение.",
+   "altEn": [
+    "She must be busy, since she hasn't answered my message."
+   ],
+   "blocks": [
+    {
+     "en": "She must be busy,",
+     "ru": "она, должно быть, занята"
+    },
+    {
+     "en": "because she hasn't answered my message.",
+     "ru": "раз не ответила на моё сообщение"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "must-cant-deduce.08",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "He must be from Texas.",
+   "ru": "Он, должно быть, из Техаса.",
+   "altEn": [
+    "He must come from Texas."
+   ],
+   "blocks": [
+    {
+     "en": "He must be",
+     "ru": "он, должно быть,"
+    },
+    {
+     "en": "from Texas.",
+     "ru": "из Техаса"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "have-to.07",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "I have to finish this report by noon.",
+   "ru": "Мне нужно закончить этот отчёт к полудню.",
+   "altEn": [
+    "I've got to finish this report by noon."
+   ],
+   "blocks": [
+    {
+     "en": "I have to finish",
+     "ru": "мне нужно закончить"
+    },
+    {
+     "en": "this report",
+     "ru": "этот отчёт"
+    },
+    {
+     "en": "by noon.",
+     "ru": "к полудню"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "have-to.08",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "I have to practice today.",
+   "ru": "Мне нужно сегодня позаниматься.",
+   "altEn": [
+    "I've got to practice today."
+   ],
+   "blocks": [
+    {
+     "en": "I have to practice",
+     "ru": "мне нужно позаниматься"
+    },
+    {
+     "en": "today.",
+     "ru": "сегодня"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "have-to.09",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "We don't have to cook tonight, because there's plenty of food in the fridge.",
+   "ru": "Нам не нужно готовить сегодня, потому что в холодильнике полно еды.",
+   "altEn": [
+    "We do not have to cook tonight, because there's plenty of food in the refrigerator.",
+    "We don't have to cook tonight, because there is plenty of food in the fridge.",
+    "We do not have to cook tonight, because there is plenty of food in the refrigerator."
+   ],
+   "blocks": [
+    {
+     "en": "We don't have to cook tonight,",
+     "ru": "нам не нужно сегодня готовить"
+    },
+    {
+     "en": "because there's plenty of food in the fridge.",
+     "ru": "потому что в холодильнике полно еды"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "might-may-could.07",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "Prices might go down next year.",
+   "ru": "Цены, возможно, снизятся в следующем году.",
+   "altEn": [
+    "Prices may go down next year."
+   ],
+   "blocks": [
+    {
+     "en": "Prices might go down",
+     "ru": "цены, возможно, снизятся"
+    },
+    {
+     "en": "next year.",
+     "ru": "в следующем году"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "might-may-could.08",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "It might snow in Boston tonight.",
+   "ru": "Сегодня вечером в Бостоне может пойти снег.",
+   "altEn": [
+    "It may snow in Boston tonight."
+   ],
+   "blocks": [
+    {
+     "en": "It might snow",
+     "ru": "может пойти снег"
+    },
+    {
+     "en": "in Boston tonight.",
+     "ru": "в Бостоне сегодня вечером"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "modal-perfect.07",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "I should have stretched before the race, because my leg hurts now.",
+   "ru": "Мне стоило размяться перед забегом, потому что теперь у меня болит нога.",
+   "altEn": [
+    "I should have warmed up before the race, because my leg hurts now."
+   ],
+   "blocks": [
+    {
+     "en": "I should have stretched before the race,",
+     "ru": "мне стоило размяться перед забегом"
+    },
+    {
+     "en": "because my leg hurts now.",
+     "ru": "потому что теперь у меня болит нога"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "modal-perfect.08",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "She must have forgotten about the meeting.",
+   "ru": "Она, наверное, забыла про встречу.",
+   "altEn": [
+    "She must have forgotten the meeting."
+   ],
+   "blocks": [
+    {
+     "en": "She must have forgotten",
+     "ru": "она, наверное, забыла"
+    },
+    {
+     "en": "about the meeting.",
+     "ru": "про встречу"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "modal-perfect.09",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "You should have emailed the client.",
+   "ru": "Тебе надо было написать клиенту.",
+   "altEn": [
+    "You should have written to the client."
+   ],
+   "blocks": [
+    {
+     "en": "You should have emailed",
+     "ru": "тебе надо было написать"
+    },
+    {
+     "en": "the client.",
+     "ru": "клиенту"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "need-to.07",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "You need to show your ID at the airport.",
+   "ru": "В аэропорту нужно показать удостоверение личности.",
+   "altEn": [
+    "You need to show your identification at the airport."
+   ],
+   "blocks": [
+    {
+     "en": "You need to show your ID",
+     "ru": "нужно показать удостоверение"
+    },
+    {
+     "en": "at the airport.",
+     "ru": "в аэропорту"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "need-to.08",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "We need to listen more.",
+   "ru": "Нам нужно больше слушать.",
+   "altEn": [
+    "We need to listen a lot more."
+   ],
+   "blocks": [
+    {
+     "en": "We need to listen",
+     "ru": "нам нужно слушать"
+    },
+    {
+     "en": "more.",
+     "ru": "больше"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
+  },
+  {
+   "id": "need-to.09",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "I need to get some sleep tonight, because I've been up since five.",
+   "ru": "Мне нужно сегодня выспаться, потому что я на ногах с пяти утра.",
+   "altEn": [
+    "I need to get some sleep tonight, because I have been up since five."
+   ],
+   "blocks": [
+    {
+     "en": "I need to get some sleep tonight,",
+     "ru": "мне нужно сегодня выспаться"
+    },
+    {
+     "en": "because I've been up since five.",
+     "ru": "потому что я на ногах с пяти"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
   }
  ],
  "transforms": [

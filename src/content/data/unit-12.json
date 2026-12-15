@@ -1112,6 +1112,127 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "although-despite.08",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Although I was tired, I cooked dinner.",
+   "ru": "Хотя я устал, я приготовил ужин.",
+   "altEn": [
+    "I cooked dinner although I was tired."
+   ],
+   "blocks": [
+    {
+     "en": "Although I was tired,",
+     "ru": "хотя я устал"
+    },
+    {
+     "en": "I cooked dinner.",
+     "ru": "я приготовил ужин"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "in-order-to.08",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "I'm taking notes in order to remember the details.",
+   "ru": "Я делаю записи, чтобы запомнить детали.",
+   "altEn": [
+    "I'm taking notes so as to remember the details."
+   ],
+   "blocks": [
+    {
+     "en": "I'm taking notes",
+     "ru": "я делаю записи"
+    },
+    {
+     "en": "in order to remember the details.",
+     "ru": "чтобы запомнить детали"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "the-more-the-more.08",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The more I cook at home, the less money I spend on food.",
+   "ru": "Чем больше я готовлю дома, тем меньше денег трачу на еду.",
+   "altEn": [
+    "The more I cook at home, the less I spend on food."
+   ],
+   "blocks": [
+    {
+     "en": "The more I cook at home,",
+     "ru": "чем больше я готовлю дома"
+    },
+    {
+     "en": "the less money I spend on food.",
+     "ru": "тем меньше денег трачу на еду"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "opinion-phrases.08",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "As far as I'm concerned, it's fine to eat dinner late.",
+   "ru": "Что касается меня, ужинать поздно нормально.",
+   "altEn": [
+    "I'd say it's fine to eat dinner late.",
+    "As far as I'm concerned, it is fine to eat dinner late.",
+    "I would say it is fine to eat dinner late."
+   ],
+   "blocks": [
+    {
+     "en": "As far as I'm concerned,",
+     "ru": "что касается меня,"
+    },
+    {
+     "en": "it's fine to eat dinner late.",
+     "ru": "ужинать поздно нормально"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "so-such-enough.08",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "It was such a long day that I fell asleep on the couch.",
+   "ru": "День был таким длинным, что я заснул на диване.",
+   "altEn": [
+    "The day was so long that I fell asleep on the couch."
+   ],
+   "blocks": [
+    {
+     "en": "It was such a long day",
+     "ru": "день был таким длинным"
+    },
+    {
+     "en": "that I fell asleep",
+     "ru": "что я заснул"
+    },
+    {
+     "en": "on the couch.",
+     "ru": "на диване"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
   }
  ],
  "transforms": [

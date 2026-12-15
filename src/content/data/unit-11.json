@@ -1110,6 +1110,121 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "passive-simple.08",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "The meeting was canceled.",
+   "ru": "Встречу отменили.",
+   "altEn": [
+    "The meeting was called off."
+   ],
+   "blocks": [
+    {
+     "en": "The meeting",
+     "ru": "встречу"
+    },
+    {
+     "en": "was canceled.",
+     "ru": "отменили"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "passive-perfect-modal.08",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The email has been sent.",
+   "ru": "Письмо отправлено.",
+   "altEn": [
+    "The email has been sent already."
+   ],
+   "blocks": [
+    {
+     "en": "The email",
+     "ru": "письмо"
+    },
+    {
+     "en": "has been sent.",
+     "ru": "отправлено"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "get-something-done.08",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "I got my bike fixed.",
+   "ru": "Мне починили велосипед.",
+   "altEn": [
+    "I had my bike fixed."
+   ],
+   "blocks": [
+    {
+     "en": "I got",
+     "ru": "я устроил, чтобы"
+    },
+    {
+     "en": "my bike fixed.",
+     "ru": "велосипед починили"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "have-sb-do.08",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "My parents never let me stay out past ten when I was a teenager.",
+   "ru": "Родители никогда не разрешали мне гулять после десяти, когда я был подростком.",
+   "altEn": [
+    "My parents never let me stay out after ten when I was a teenager."
+   ],
+   "blocks": [
+    {
+     "en": "My parents never let me stay out past ten",
+     "ru": "родители никогда не разрешали мне гулять после десяти"
+    },
+    {
+     "en": "when I was a teenager.",
+     "ru": "когда я был подростком"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "it-is-said-that.08",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "It is said that carrots are good for your eyes.",
+   "ru": "Говорят, что морковь полезна для глаз.",
+   "altEn": [
+    "Carrots are said to be good for your eyes."
+   ],
+   "blocks": [
+    {
+     "en": "It is said that",
+     "ru": "говорят, что"
+    },
+    {
+     "en": "carrots are good for your eyes.",
+     "ru": "морковь полезна для глаз"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
   }
  ],
  "transforms": [

@@ -998,6 +998,244 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "used-to.07",
+   "constructionIds": [
+    "used-to"
+   ],
+   "en": "We used to live near the beach.",
+   "ru": "Раньше мы жили рядом с пляжем.",
+   "altEn": [
+    "We used to live close to the beach."
+   ],
+   "blocks": [
+    {
+     "en": "We used to live",
+     "ru": "раньше мы жили"
+    },
+    {
+     "en": "near the beach.",
+     "ru": "рядом с пляжем"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "used-to.08",
+   "constructionIds": [
+    "used-to"
+   ],
+   "en": "I used to work at a bank.",
+   "ru": "Раньше я работал в банке.",
+   "altEn": [
+    "I used to work in a bank."
+   ],
+   "blocks": [
+    {
+     "en": "I used to work",
+     "ru": "раньше я работал"
+    },
+    {
+     "en": "at a bank.",
+     "ru": "в банке"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "would-habit.08",
+   "constructionIds": [
+    "would-habit"
+   ],
+   "en": "Every Fourth of July, we would watch the fireworks from the roof.",
+   "ru": "Каждое Четвёртое июля мы смотрели фейерверк с крыши.",
+   "altEn": [
+    "We would watch the fireworks from the roof every Fourth of July."
+   ],
+   "blocks": [
+    {
+     "en": "Every Fourth of July,",
+     "ru": "каждое Четвёртое июля"
+    },
+    {
+     "en": "we would watch the fireworks",
+     "ru": "мы смотрели фейерверк"
+    },
+    {
+     "en": "from the roof.",
+     "ru": "с крыши"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "would-habit.09",
+   "constructionIds": [
+    "would-habit"
+   ],
+   "en": "My boss would always bring donuts on Fridays.",
+   "ru": "Мой начальник всегда приносил пончики по пятницам.",
+   "altEn": [
+    "On Fridays my boss would always bring donuts."
+   ],
+   "blocks": [
+    {
+     "en": "My boss would always bring",
+     "ru": "мой начальник всегда приносил"
+    },
+    {
+     "en": "donuts",
+     "ru": "пончики"
+    },
+    {
+     "en": "on Fridays.",
+     "ru": "по пятницам"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "be-used-to.07",
+   "constructionIds": [
+    "be-used-to"
+   ],
+   "en": "I'm used to practicing in front of people.",
+   "ru": "Я привык репетировать при людях.",
+   "altEn": [
+    "I am used to practicing in front of an audience."
+   ],
+   "blocks": [
+    {
+     "en": "I'm used to practicing",
+     "ru": "я привык репетировать"
+    },
+    {
+     "en": "in front of people.",
+     "ru": "при людях"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "be-used-to.08",
+   "constructionIds": [
+    "be-used-to"
+   ],
+   "en": "I'm not used to big cities.",
+   "ru": "Я не привык к большим городам.",
+   "altEn": [
+    "I am not used to big cities."
+   ],
+   "blocks": [
+    {
+     "en": "I'm not used to",
+     "ru": "я не привык к"
+    },
+    {
+     "en": "big cities.",
+     "ru": "большим городам"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
+  },
+  {
+   "id": "get-used-to.07",
+   "constructionIds": [
+    "get-used-to"
+   ],
+   "en": "I'm getting used to working from home.",
+   "ru": "Я привыкаю работать из дома.",
+   "altEn": [
+    "I am getting used to working remotely."
+   ],
+   "blocks": [
+    {
+     "en": "I'm getting used to",
+     "ru": "я привыкаю"
+    },
+    {
+     "en": "working from home.",
+     "ru": "работать из дома"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "get-used-to.08",
+   "constructionIds": [
+    "get-used-to"
+   ],
+   "en": "You'll get used to the tipping.",
+   "ru": "Вы привыкнете к чаевым.",
+   "altEn": [
+    "You will get used to the tipping."
+   ],
+   "blocks": [
+    {
+     "en": "You'll get used to",
+     "ru": "вы привыкнете к"
+    },
+    {
+     "en": "the tipping.",
+     "ru": "чаевым"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "past-simple-vs-continuous.08",
+   "constructionIds": [
+    "past-simple-vs-continuous"
+   ],
+   "en": "I was talking to a client when my phone died.",
+   "ru": "Я разговаривал с клиентом, когда у меня сел телефон.",
+   "altEn": [
+    "When my phone died, I was talking to a client."
+   ],
+   "blocks": [
+    {
+     "en": "I was talking to a client",
+     "ru": "я разговаривал с клиентом"
+    },
+    {
+     "en": "when my phone died.",
+     "ru": "когда сел телефон"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "past-simple-vs-continuous.09",
+   "constructionIds": [
+    "past-simple-vs-continuous"
+   ],
+   "en": "It was snowing when we got to Denver.",
+   "ru": "Шёл снег, когда мы приехали в Денвер.",
+   "altEn": [
+    "When we got to Denver, it was snowing."
+   ],
+   "blocks": [
+    {
+     "en": "It was snowing",
+     "ru": "шёл снег"
+    },
+    {
+     "en": "when we got to Denver.",
+     "ru": "когда мы приехали в Денвер"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
   }
  ],
  "transforms": [

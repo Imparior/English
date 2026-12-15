@@ -1079,6 +1079,248 @@
    ],
    "topic": "hobby",
    "difficulty": 5
+  },
+  {
+   "id": "present-perfect.08",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I think prices have gone up too much.",
+   "ru": "Мне кажется, цены слишком сильно выросли.",
+   "altEn": [
+    "I think prices have risen too much."
+   ],
+   "blocks": [
+    {
+     "en": "I think",
+     "ru": "мне кажется"
+    },
+    {
+     "en": "prices have gone up",
+     "ru": "цены выросли"
+    },
+    {
+     "en": "too much.",
+     "ru": "слишком сильно"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "present-perfect.09",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I have finished my work.",
+   "ru": "Я закончил свою работу.",
+   "altEn": [
+    "I've finished my work."
+   ],
+   "blocks": [
+    {
+     "en": "I have finished",
+     "ru": "я закончил"
+    },
+    {
+     "en": "my work.",
+     "ru": "свою работу"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "have-been-to.08",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "We've been to the Grand Canyon twice.",
+   "ru": "Мы дважды были в Гранд-Каньоне.",
+   "altEn": [
+    "We have been to the Grand Canyon twice."
+   ],
+   "blocks": [
+    {
+     "en": "We've been",
+     "ru": "мы были"
+    },
+    {
+     "en": "to the Grand Canyon",
+     "ru": "в Гранд-Каньоне"
+    },
+    {
+     "en": "twice.",
+     "ru": "дважды"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "have-been-to.09",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "She has been to our London office.",
+   "ru": "Она бывала в нашем лондонском офисе.",
+   "altEn": [
+    "She's been to our London office."
+   ],
+   "blocks": [
+    {
+     "en": "She has been",
+     "ru": "она бывала"
+    },
+    {
+     "en": "to our London office.",
+     "ru": "в нашем лондонском офисе"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "already-yet-just.08",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "I've already learned two songs, but I haven't tried a solo yet.",
+   "ru": "Я уже выучил две песни, но соло ещё не пробовал.",
+   "altEn": [
+    "I have already learned two songs, but I haven't tried playing a solo yet."
+   ],
+   "blocks": [
+    {
+     "en": "I've already learned two songs,",
+     "ru": "я уже выучил две песни"
+    },
+    {
+     "en": "but I haven't tried a solo yet.",
+     "ru": "но соло ещё не пробовал"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "already-yet-just.09",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "I've just read the news.",
+   "ru": "Я только что прочитал новости.",
+   "altEn": [
+    "I have just read the news."
+   ],
+   "blocks": [
+    {
+     "en": "I've just read",
+     "ru": "я только что прочитал"
+    },
+    {
+     "en": "the news.",
+     "ru": "новости"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
+  },
+  {
+   "id": "for-since.08",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "She has worked here since January.",
+   "ru": "Она работает здесь с января.",
+   "altEn": [
+    "She's worked here since January."
+   ],
+   "blocks": [
+    {
+     "en": "She has worked here",
+     "ru": "она работает здесь"
+    },
+    {
+     "en": "since January.",
+     "ru": "с января"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "for-since.09",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "We have lived in Chicago for ten years.",
+   "ru": "Мы живём в Чикаго десять лет.",
+   "altEn": [
+    "We've lived in Chicago for ten years."
+   ],
+   "blocks": [
+    {
+     "en": "We have lived",
+     "ru": "мы живём"
+    },
+    {
+     "en": "in Chicago",
+     "ru": "в Чикаго"
+    },
+    {
+     "en": "for ten years.",
+     "ru": "десять лет"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "ever-never.08",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "Have you ever played chess online?",
+   "ru": "Ты когда-нибудь играл в шахматы онлайн?",
+   "altEn": [
+    "Have you ever played chess on the internet?"
+   ],
+   "blocks": [
+    {
+     "en": "Have you ever played",
+     "ru": "ты когда-нибудь играл"
+    },
+    {
+     "en": "chess online?",
+     "ru": "в шахматы онлайн"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "ever-never.09",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "I've never liked loud music.",
+   "ru": "Мне никогда не нравилась громкая музыка.",
+   "altEn": [
+    "I have never liked loud music."
+   ],
+   "blocks": [
+    {
+     "en": "I've never liked",
+     "ru": "мне никогда не нравилась"
+    },
+    {
+     "en": "loud music.",
+     "ru": "громкая музыка"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
   }
  ],
  "transforms": [

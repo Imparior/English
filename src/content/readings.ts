@@ -11,6 +11,8 @@ const NOUN_S_VERBAL = new Set(['good', 'great', 'bad', 'about', 'supposed', 'goi
 const ING_VERBS = new Set(['going', 'getting', 'coming', 'working', 'trying', 'starting', 'looking', 'running', 'being', 'doing', 'taking', 'making', 'having', 'waiting', 'raining', 'snowing']);
 const SKIP = new Set(['not', 'just', 'already', 'never', 'always', 'really', 'still', 'also', 'even', 'only', 'ever', 'finally']);
 const PERFECT_PARTICIPLES = new Set(['been', 'got', 'gotten', 'gone', 'had', 'done', 'seen', 'made', 'taken', 'become', 'left', 'known', 'told', 'said', 'finished', 'lost', 'forgotten', 'heard', 'found', 'come', 'given', 'eaten', 'broken', 'written']);
+/** Words in -ed that follow 's as adjectives ("She's tired"), not as the participle of "has" ("She's worked here"). */
+const ADJ_ED = new Set(['tired', 'bored', 'excited', 'interested', 'scared', 'worried', 'surprised', 'annoyed', 'confused', 'married', 'pleased', 'upset', 'used', 'supposed', 'concerned', 'embarrassed', 'exhausted', 'relaxed', 'amazed', 'disappointed', 'frightened', 'located', 'crowded', 'closed', 'open', 'packed', 'booked', 'canceled', 'delayed', 'allowed', 'required', 'needed', 'qualified', 'experienced', 'limited', 'determined', 'prepared', 'ready', 'inclined', 'obsessed', 'addicted', 'involved']);
 const WHOLE = new Set(["won't", "can't", "shan't", "let's", "y'all", "i'm"]);
 
 /** Lowercase tokens: curly quotes straight, punctuation and hyphens dropped, apostrophes inside words kept. */
@@ -58,7 +60,7 @@ export function ambiguities(text: string): Ambiguity[] {
     if (tok.endsWith("'s")) {
       const base = tok.slice(0, -2);
       if (!PRONOUN_S.has(base) && !NOUN_S_VERBAL.has(next) && !ING_VERBS.has(next)) return;
-      const has = PERFECT_PARTICIPLES.has(next);
+      const has = PERFECT_PARTICIPLES.has(next) || (next.endsWith('ed') && next.length > 4 && !ADJ_ED.has(next));
       out.push({ at, token: tok, readings: has ? [[base, 'has'], [base, 'is']] : [[base, 'is'], [base, 'has']] });
     } else if (tok.endsWith("'d")) {
       const base = tok.slice(0, -2);

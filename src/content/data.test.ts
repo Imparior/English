@@ -9,6 +9,9 @@ import { CONSTRUCTION_MARKERS, ambiguities, lintContent, lintErrors, resolvedTok
 const syllabus = readFileSync('docs/SYLLABUS.md', 'utf8').split('\n')
   .map((l) => l.split('|')[2]?.trim()).filter((x): x is string => !!x && /^[a-z0-9-]+$/.test(x) && x !== 'id');
 
+/** The ladder needs two different sentences at each of difficulty 1-3 and a third topic at 3-4 for every construction (audit H5, M8). */
+const LADDER_SUPPLY = { minPerDifficulty: 2, minTopicsMid: 3 };
+
 describe('authored pack', () => {
   const pack = loadPack();
   const have = new Set(pack.constructions.map((c) => c.id));
@@ -21,9 +24,13 @@ describe('authored pack', () => {
     expect(validateShape(pack)).toEqual([]);
   });
   it('passes lint', () => {
-    let errs = lintErrors(lintContent(pack, { requireAllUnits: false, minExamplesForMix: partial ? 1e9 : 20 }));
+    let errs = lintErrors(lintContent(pack, { requireAllUnits: false, minExamplesForMix: partial ? 1e9 : 20, ...LADDER_SUPPLY }));
     if (partial) errs = errs.filter((e) => !(['prereq-missing', 'confused-missing'].includes(e.code) && missing.some((m) => e.message.includes(m))));
     expect(errs.map((e) => `${e.code} ${e.id ?? ''} ${e.message}`)).toEqual([]);
+  });
+  it('gives every construction two examples at difficulty 1, 2 and 3 and three topics at 3-4', () => {
+    const issues = lintContent(pack, { requireAllUnits: false, minExamplesForMix: 1e9, ...LADDER_SUPPLY }).filter((i) => ['difficulty-thin', 'topic-spread'].includes(i.code));
+    expect(issues.map((i) => i.message)).toEqual([]);
   });
   it('is complete when all units exist', () => {
     if (partial) return;
@@ -34,7 +41,7 @@ describe('authored pack', () => {
     for (const c of pack.constructions) expect(CONSTRUCTION_MARKERS[c.id], c.id).toBeDefined();
   });
   it('has no ambiguous \'s or \'d without its spelled-out sibling, and no variant that skips the construction (H3, H4)', () => {
-    const bad = lintContent(pack, { requireAllUnits: false, minExamplesForMix: 1e9 }).filter((i) => ['contraction-unresolved', 'contraction-wrong', 'alt-bypass'].includes(i.code));
+    const bad = lintContent(pack, { requireAllUnits: false, minExamplesForMix: 1e9, ...LADDER_SUPPLY }).filter((i) => ['contraction-unresolved', 'contraction-wrong', 'alt-bypass'].includes(i.code));
     expect(bad.map((i) => i.message)).toEqual([]);
   });
 });

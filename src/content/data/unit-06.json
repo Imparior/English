@@ -1126,6 +1126,198 @@
    ],
    "topic": "daily",
    "difficulty": 5
+  },
+  {
+   "id": "be-supposed-to.08",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "You're supposed to take this medicine with food, not on an empty stomach.",
+   "ru": "Это лекарство нужно принимать с едой, а не натощак.",
+   "altEn": [
+    "You are supposed to take this medicine with food, not on an empty stomach."
+   ],
+   "blocks": [
+    {
+     "en": "You're supposed to take this medicine with food,",
+     "ru": "это лекарство нужно принимать с едой"
+    },
+    {
+     "en": "not on an empty stomach.",
+     "ru": "а не натощак"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "be-supposed-to.09",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "I'm supposed to be home by ten.",
+   "ru": "Я должен быть дома к десяти.",
+   "altEn": [
+    "I am supposed to be home by ten."
+   ],
+   "blocks": [
+    {
+     "en": "I'm supposed to be",
+     "ru": "я должен быть"
+    },
+    {
+     "en": "home by ten.",
+     "ru": "дома к десяти"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-going-to.08",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "We're going to visit my grandparents on Sunday.",
+   "ru": "В воскресенье мы поедем навестить моих бабушку и дедушку.",
+   "altEn": [
+    "On Sunday we're going to visit my grandparents."
+   ],
+   "blocks": [
+    {
+     "en": "We're going to visit",
+     "ru": "мы собираемся навестить"
+    },
+    {
+     "en": "my grandparents",
+     "ru": "моих бабушку и дедушку"
+    },
+    {
+     "en": "on Sunday.",
+     "ru": "в воскресенье"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "be-about-to.07",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "The fireworks are about to start, so let's find a good spot on the grass.",
+   "ru": "Фейерверк вот-вот начнётся, так что давай найдём хорошее место на траве.",
+   "altEn": [
+    "The fireworks are about to begin, so let's find a good spot on the grass."
+   ],
+   "blocks": [
+    {
+     "en": "The fireworks are about to start,",
+     "ru": "фейерверк вот-вот начнётся"
+    },
+    {
+     "en": "so let's find a good spot",
+     "ru": "так что давай найдём хорошее место"
+    },
+    {
+     "en": "on the grass.",
+     "ru": "на траве"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "be-about-to.08",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "I'm about to take a shower.",
+   "ru": "Я собираюсь принять душ.",
+   "altEn": [
+    "I am about to take a shower."
+   ],
+   "blocks": [
+    {
+     "en": "I'm about to",
+     "ru": "я вот-вот"
+    },
+    {
+     "en": "take a shower.",
+     "ru": "приму душ"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "be-likely-to.07",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "The client is likely to ask for a discount, so we should prepare an answer.",
+   "ru": "Клиент, скорее всего, попросит скидку, так что нам стоит подготовить ответ.",
+   "altEn": [
+    "The client is likely to ask for a discount, so we should get an answer ready."
+   ],
+   "blocks": [
+    {
+     "en": "The client is likely to ask for a discount,",
+     "ru": "клиент, скорее всего, попросит скидку"
+    },
+    {
+     "en": "so we should prepare an answer.",
+     "ru": "так что нам стоит подготовить ответ"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "be-likely-to.08",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "It's likely to be cloudy tomorrow.",
+   "ru": "Завтра, вероятно, будет облачно.",
+   "altEn": [
+    "It is likely to be cloudy tomorrow."
+   ],
+   "blocks": [
+    {
+     "en": "It's likely",
+     "ru": "вероятно"
+    },
+    {
+     "en": "to be cloudy tomorrow.",
+     "ru": "завтра будет облачно"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "expect-to.09",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "I expect to be home by six.",
+   "ru": "Я рассчитываю быть дома к шести.",
+   "altEn": [
+    "I'm expecting to be home by six."
+   ],
+   "blocks": [
+    {
+     "en": "I expect",
+     "ru": "я рассчитываю"
+    },
+    {
+     "en": "to be home by six.",
+     "ru": "быть дома к шести"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
   }
  ],
  "transforms": [
