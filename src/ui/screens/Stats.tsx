@@ -55,7 +55,7 @@ export function Stats() {
               </div>
               {m.unverified && (
                 <BlockBody tight>
-                  <Hint icon="info"><span data-testid="unverified">{m.unverified.count} из {m.unverified.of} {answersWord(m.unverified.of)} ещё не проверено AI: засчитано шаблоном или твоей оценкой.</span></Hint>
+                  <Hint icon="info"><span data-testid="unverified">{m.unverified.count} {answersWord(m.unverified.count)} ещё не проверено AI (из {m.unverified.of} за период): засчитано шаблоном или твоей оценкой.</span></Hint>
                 </BlockBody>
               )}
             </Block>
