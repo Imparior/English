@@ -96,33 +96,33 @@ export function VoiceLab({ onBack }: { onBack: () => void }) {
   ];
 
   return (
-    <main>
+    <div className="lmain">
       <header><button className="back" onClick={onBack} aria-label="Назад">‹</button><h1>Лаборатория голоса</h1></header>
       <p className="meta">Измерения записи: громкость, паузы, темп, высота голоса. Только числа с единицами, без оценок.</p>
       {err && <p className="err" role="alert">{err}</p>}
       <div className="row">
         {recState === 'idle'
-          ? <button className="tile primary" onClick={start} disabled={busy}>{take ? 'Записать заново' : 'Записать'}</button>
-          : <button className="tile primary" onClick={stop}>Стоп</button>}
-        {take && recState === 'idle' && <button className="tile" onClick={save}>Сохранить запись</button>}
+          ? <button className="ltile primary" onClick={start} disabled={busy}>{take ? 'Записать заново' : 'Записать'}</button>
+          : <button className="ltile primary" onClick={stop}>Стоп</button>}
+        {take && recState === 'idle' && <button className="ltile" onClick={save}>Сохранить запись</button>}
       </div>
       {recState === 'recording' && <p className="meta">Идёт запись…</p>}
-      <label className="field">Запись
+      <label className="lfield">Запись
         <select value={pick} onChange={(e) => setPick(e.target.value)} data-testid="pick">
           <option value="">— выбери —</option>
           {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
       </label>
-      <label className="field">Эталон для сравнения (необязательно)
+      <label className="lfield">Эталон для сравнения (необязательно)
         <select value={refPick} onChange={(e) => setRefPick(e.target.value)} data-testid="ref-pick">
           <option value="">нет</option>
           {options.filter((o) => o.id !== pick).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
       </label>
-      <button className="tile primary" disabled={!pick || busy || recState !== 'idle'} onClick={() => run(pick, refPick)}>Анализировать</button>
+      <button className="ltile primary" disabled={!pick || busy || recState !== 'idle'} onClick={() => run(pick, refPick)}>Анализировать</button>
       {busy && <p className="meta" data-testid="busy">Анализ…</p>}
       {result && <Results r={result} />}
-    </main>
+    </div>
   );
 }
 
@@ -198,7 +198,7 @@ function Plot({ r }: { r: AnalysisResult }) {
   const secs = Array.from({ length: Math.floor(durMs / 1000) + 1 }, (_, i) => i);
   return (
     <svg className="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Высота голоса и громкость по времени" data-testid="plot">
-      {segs.map(([a, b]) => <rect key={a} x={x(a * hopMs)} y={0} width={Math.max(1, x(b * hopMs) - x(a * hopMs))} height={plotH} className="seg" />)}
+      {segs.map(([a, b]) => <rect key={a} x={x(a * hopMs)} y={0} width={Math.max(1, x(b * hopMs) - x(a * hopMs))} height={plotH} className="vseg" />)}
       <path d={area} className="energy" />
       {f0Hz.map((v, i) => (v === null ? null : <circle key={i} cx={x(i * hopMs)} cy={fy(v)} r={1.6} className="f0" />))}
       {r.syllables.map((s) => <line key={s.peakMs} x1={x(s.peakMs)} x2={x(s.peakMs)} y1={plotH} y2={plotH - (s.prominent ? 14 : 7)} className="syl" />)}
