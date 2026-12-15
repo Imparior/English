@@ -22,6 +22,8 @@ export interface Outcome {
   unclearBlocks?: string[];
   promptRu?: string;
   promptEn?: string;
+  /** Voice tasks (F, G, H): the saved recording. */
+  recordingId?: string;
   latencyMs: number;
   durationMs: number;
 }
@@ -44,9 +46,10 @@ export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt 
     difficulty: task.difficulty, attemptNo: c.attemptNo, hintsUsed: o.hintsUsed,
   };
   if (example) { a.exampleId = example.id; a.topic = example.topic; }
-  if (task.mode === 'D' && task.itemId) a.itemId = task.itemId;
+  if (task.itemId && (task.mode === 'D' || task.mode === 'G' || task.mode === 'H')) a.itemId = task.itemId;
   if (o.promptRu !== undefined) a.promptRu = o.promptRu;
   if (o.promptEn !== undefined) a.promptEn = o.promptEn;
+  if (o.recordingId !== undefined) a.recordingId = o.recordingId;
   if (o.answerText !== undefined) a.answerText = o.answerText;
   if (o.acceptedSnapshot) a.acceptedSnapshot = o.acceptedSnapshot;
   if (o.autoVerdict) a.autoVerdict = o.autoVerdict;

@@ -60,7 +60,8 @@ export async function runDiagnostic(page: Page, index: ContentIndex) {
       await page.getByTestId('diag-next').click();
     }
   }
-  await page.getByTestId('diag-voice-next').click();
+  // the voice part: 3 samples, skipped here (the button of each step is `diag-voice-next`)
+  for (let k = 0; k < 3; k++) await page.getByTestId('diag-voice-next').click();
   await page.getByTestId('diag-finish').click();
 }
 

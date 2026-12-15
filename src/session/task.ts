@@ -1,9 +1,9 @@
 // Task view data: what a planned `Task` needs from the content, and the pure helpers of each trainer.
-import type { Construction, Example, TransformSet } from '../content';
+import type { Construction, Example, Question, SpeechTopic, TransformSet } from '../content';
 import { type ContentIndex, type Mode, type Task, mulberry32 } from '../engine';
 
-/** Modes the app can play now. F, G, H (voice) are stage 8: they show a "Скоро" screen and the planner's tasks for them are dropped. */
-export const PLAYABLE_MODES: readonly Mode[] = ['A', 'B', 'C', 'D', 'E'];
+/** Modes the app can play: all eight (voice F, G, H since stage 8). */
+export const PLAYABLE_MODES: readonly Mode[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 export const isPlayable = (m: Mode) => PLAYABLE_MODES.includes(m);
 
 export interface ResolvedTask {
@@ -11,6 +11,10 @@ export interface ResolvedTask {
   construction: Construction;
   example?: Example;
   transform?: TransformSet;
+  /** G quick answer. */
+  question?: Question;
+  /** H free speech. */
+  topic?: SpeechTopic;
 }
 
 export function resolveTask(content: ContentIndex, task: Task): ResolvedTask | null {
@@ -18,8 +22,10 @@ export function resolveTask(content: ContentIndex, task: Task): ResolvedTask | n
   if (!construction) return null;
   const example = task.exampleId ? content.examples.get(task.exampleId) : undefined;
   const transform = task.mode === 'D' && task.itemId ? content.transformsOf.get(task.constructionId)?.find((t) => t.id === task.itemId) : undefined;
-  if ((task.mode === 'D' && !transform) || (task.mode !== 'D' && !example)) return null;
-  return { task, construction, ...(example ? { example } : {}), ...(transform ? { transform } : {}) };
+  const question = task.mode === 'G' && task.itemId ? content.questionsOf.get(task.constructionId)?.find((q) => q.id === task.itemId) : undefined;
+  const topic = task.mode === 'H' && task.itemId ? content.topicsOf.get(task.constructionId)?.find((t) => t.id === task.itemId) : undefined;
+  if ((task.mode === 'D' && !transform) || (task.mode === 'G' && !question) || (task.mode === 'H' && !topic) || (!['D', 'G', 'H'].includes(task.mode) && !example)) return null;
+  return { task, construction, ...(example ? { example } : {}), ...(transform ? { transform } : {}), ...(question ? { question } : {}), ...(topic ? { topic } : {}) };
 }
 
 /** Variants the typed answer is compared to: the main sentence first, then the alternatives. */

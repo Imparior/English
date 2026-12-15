@@ -21,6 +21,8 @@ export interface TrainerProps {
   save(o: Outcome): Promise<SaveInfo>;
   /** Move on to the next task (or the summary). */
   next(): Promise<void>;
+  /** Skip the task without an attempt (voice tasks: no microphone, no place to talk). */
+  skip?(): Promise<void>;
   /** Tell the host the learner has an unchecked answer (Back asks first). */
   setDirty(b: boolean): void;
 }

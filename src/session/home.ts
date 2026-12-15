@@ -27,11 +27,11 @@ export interface HomeModel {
   hasDiagnostic: boolean;
 }
 
-/** Sections shown on the plan; voice sections are not playable yet (stage 8). */
+/** Sections shown on the plan. */
 const PLAN: { section: Section; icon: string; name: string; soon?: boolean }[] = [
   { section: 'review', icon: 'redo', name: 'Повторение' }, { section: 'new', icon: 'plus', name: 'Новое' }, { section: 'listening', icon: 'ear', name: 'Слух' },
-  { section: 'production', icon: 'pen', name: 'Письменно' }, { section: 'shadowing', icon: 'speak', name: 'Шэдоуинг', soon: true },
-  { section: 'freeVoice', icon: 'chat', name: 'Свободная речь', soon: true }, { section: 'wrapup', icon: 'target', name: 'Разбор ошибок' },
+  { section: 'production', icon: 'pen', name: 'Письменно' }, { section: 'shadowing', icon: 'speak', name: 'Шэдоуинг' },
+  { section: 'freeVoice', icon: 'chat', name: 'Свободная речь' }, { section: 'wrapup', icon: 'target', name: 'Разбор ошибок' },
 ];
 
 /** Consecutive days with at least one attempt, counted back from today (or from yesterday while today is still empty). */

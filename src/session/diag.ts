@@ -92,3 +92,12 @@ export function finishDiagnostic(content: ContentIndex, plan: DiagnosticPlan, re
 /** Result screen words per unit: known (3+ stages passed), partly (recognized), new. */
 export type UnitStatus = 'known' | 'partly' | 'new';
 export const unitStatus = (level: number): UnitStatus => (level >= 3 ? 'known' : level >= 1 ? 'partly' : 'new');
+
+/** The three voice samples of the diagnostic (stage 8): fixed prompts, ~20 s each, saved as recordings with mode D. Nothing is graded. */
+export interface DiagVoiceSample { id: 'read' | 'answer' | 'story'; title: string; help: string; en?: string; ru?: string; promptEn?: string; promptRu?: string }
+export const DIAG_VOICE_SAMPLES: DiagVoiceSample[] = [
+  { id: 'read', title: 'Чтение вслух', help: 'Прочитай вслух в обычном темпе', en: 'We ended up ordering pizza because the kitchen was closed.' },
+  { id: 'answer', title: 'Ответ на вопрос', help: 'Ответь 1–2 фразами по-английски', en: 'What do you usually do on weekends?' },
+  { id: 'story', title: 'Рассказ о себе', help: 'Расскажи по-английски о работе и о том, что любишь делать', ru: 'Расскажи о своей работе и о том, чем любишь заниматься в свободное время.' },
+];
+export const DIAG_VOICE_MAX_MS = 30_000;

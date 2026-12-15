@@ -13,10 +13,12 @@ import { TrainerB } from './TrainerB';
 import { TrainerC } from './TrainerC';
 import { TrainerD } from './TrainerD';
 import { TrainerE } from './TrainerE';
+import { TrainerF } from './TrainerF';
+import { TrainerG } from './TrainerG';
+import { TrainerH } from './TrainerH';
 import type { SaveInfo, TrainerProps } from './types';
-import { Soon } from '../Soon';
 
-const TRAINERS: Record<string, (p: TrainerProps) => React.ReactNode> = { A: TrainerA, B: TrainerB, C: TrainerC, D: TrainerD, E: TrainerE };
+const TRAINERS: Record<string, (p: TrainerProps) => React.ReactNode> = { A: TrainerA, B: TrainerB, C: TrainerC, D: TrainerD, E: TrainerE, F: TrainerF, G: TrainerG, H: TrainerH };
 
 export function TaskScreen({ mode }: { mode: string }) {
   const app = useApp();
@@ -96,6 +98,11 @@ export function TaskScreen({ mode }: { mode: string }) {
     await goNext(l.session, l.learner, l.attempts);
   };
 
+  const skip = async () => {
+    const s = recordTask(session, { taskId: task.id, skipped: true, at: Date.now() });
+    await goNext(s, app.learner, app.attempts);
+  };
+
   const left = remainingSeconds(session);
   const Trainer = TRAINERS[task.mode];
   const top = (
@@ -118,10 +125,8 @@ export function TaskScreen({ mode }: { mode: string }) {
   );
   return (
     <AppScreen flow top={top} layers={exit || undefined} state={task.mode} taskId={task.id}>
-      {Trainer ? <Trainer key={task.id} rt={rt} session={session} learner={app.learner} settings={app.settings} queue={queue} save={save} next={next} setDirty={setDirty} /> : <Block><BlockBody>Нет такого задания</BlockBody></Block>}
+      {Trainer ? <Trainer key={task.id} rt={rt} session={session} learner={app.learner} settings={app.settings} queue={queue} save={save} next={next} skip={skip} setDirty={setDirty} /> : <Block><BlockBody>Нет такого задания</BlockBody></Block>}
     </AppScreen>
   );
 }
 
-/** Routes train-f, train-g, train-h: stage 8 builds them. */
-export { Soon };

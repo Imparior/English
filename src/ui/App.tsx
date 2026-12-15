@@ -1,3 +1,4 @@
+import { AiScreen } from './screens/Ai';
 import { AppDataProvider } from './app-data';
 import { ToastProvider } from './components';
 import { useRoute } from './router';
@@ -15,10 +16,7 @@ function Routes() {
     case 'home': return <Home />;
     case 'diag': return <Diagnostic />;
     case 'summary': return <Summary />;
-    case 'train-a': case 'train-b': case 'train-c': case 'train-d': case 'train-e': return <TaskScreen mode={id.slice(6)} />;
-    case 'train-f': return <Soon flow title="F · Шэдоуинг" what="Повторение фразы за диктором и сравнение мелодии. Появится вместе с остальными голосовыми заданиями." />;
-    case 'train-g': return <Soon flow title="G · Быстрый ответ" what="Короткий устный ответ на вопрос. Появится вместе с остальными голосовыми заданиями." />;
-    case 'train-h': return <Soon flow title="H · Свободная речь" what="Рассказ по теме с целевыми конструкциями. Появится вместе с остальными голосовыми заданиями." />;
+    case 'train-a': case 'train-b': case 'train-c': case 'train-d': case 'train-e': case 'train-f': case 'train-g': case 'train-h': return <TaskScreen mode={id.slice(6)} />;
     case 'record': return <RecordTab />;
     case 'lab': return <LabScreen />;
     case 'storage': return <StorageScreen />;
@@ -28,7 +26,7 @@ function Routes() {
     case 'weak': return <Soon title="Слабые места" what="Список конструкций с ошибками и кнопка «Потренировать»." />;
     case 'history': return <Soon title="История" what="Все сессии по месяцам." />;
     case 'construction': return <Soon title="Конструкция" what="Описание, примеры и статистика конструкции." />;
-    case 'ai': return <Soon title="Практика с ChatGPT" what="Промпт для разговора, пакет записей и импорт отчёта." />;
+    case 'ai': return <AiScreen />;
     case 'backup': return <Soon title="Резервная копия" what="Скачать и восстановить все данные одним файлом." />;
     default: return <Home />;
   }

@@ -28,6 +28,7 @@ function learnerAfterDiagnostic(): LearnerState {
 function perfect(rt: ResolvedTask): Outcome {
   const base = { hintsUsed: [], latencyMs: 3000, durationMs: 8000 };
   if (rt.task.mode === 'A' || rt.task.mode === 'E') return evaluateBlocks(rt.example!, [], { ...base, fastMs: 6000, learn: rt.task.phase === 'learn' });
+  if (rt.task.mode === 'F' || rt.task.mode === 'G' || rt.task.mode === 'H') return { ...base, result: 2, graded: 'self', selfGrade: 2, errorTags: [], recordingId: 'rec-test', ...(rt.task.mode === 'H' ? { promptRu: rt.topic!.ru } : { promptEn: rt.question?.en ?? rt.example!.en }) };
   if (rt.task.mode === 'D') {
     const steps = rt.transform!.steps.map((s) => ({
       promptRu: s.instructionRu, answerText: s.answers[0]!, accepted: s.answers, result: 2 as Result, graded: 'auto' as const, errorTags: [], autoVerdict: 'match' as const,
@@ -222,11 +223,12 @@ describe('home model', () => {
     expect(mk({ minutes: 'unlimited' }).state).toBe('unlimited');
   });
 
-  it('plan rows: shares scaled to the picked minutes; voice rows say "скоро"', () => {
+  it('plan rows: shares scaled to the picked minutes; voice rows have minutes (stage 8)', () => {
     const m = mk({ minutes: 30 });
     expect(m.plan.find((r) => r.section === 'review')!.minutes).toBe('4 мин');
     expect(m.plan.find((r) => r.section === 'new')!.minutes).toBe('5 мин');
-    expect(m.plan.find((r) => r.section === 'shadowing')!.soon).toBe(true);
+    expect(m.plan.find((r) => r.section === 'shadowing')!.soon).toBe(false);
+    expect(m.plan.find((r) => r.section === 'shadowing')!.minutes).toBe('4 мин');
     expect(mk({ minutes: 'unlimited' }).plan[0]!.minutes).toBe('');
   });
 

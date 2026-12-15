@@ -1,13 +1,14 @@
-// Диагностика: intro, read, listen, produce, voice (stub: links to the recorder), result. Answers are saved after every probe (resume).
+// Диагностика: intro, read, listen, produce, voice (3 voice samples, DiagVoice.tsx), result. Answers are saved after every probe (resume).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type DiagnosticPlan } from '../../engine';
 import {
-  PART_RU, answerChoice, answerTyped, finishDiagnostic, makePlan, minutesLeft, nextProbe, plural, probeView, startRecord, unitStatus,
+  DIAG_VOICE_SAMPLES, PART_RU, answerChoice, answerTyped, finishDiagnostic, makePlan, minutesLeft, nextProbe, plural, probeView, startRecord, unitStatus,
 } from '../../session';
-import type { DiagnosticAnswer, DiagnosticRecord } from '../../storage';
+import { type DiagnosticAnswer, type DiagnosticRecord, type RecordingRow, listRecordings } from '../../storage';
 import { useApp } from '../app-data';
 import { BigPlay, Block, BlockBody, Board, Button, Field, FactTiles, Foot, ModeHead, Row, Rows, SessionBar, StatusWord, TaskCard, TaskLayout, TopBack } from '../components';
 import { navigate, useNav } from '../router';
+import { DiagVoice } from './DiagVoice';
 import { AppScreen } from './frame';
 import { useSpeech } from './task/shared';
 
@@ -15,7 +16,7 @@ type Stage = 'intro' | 'probe' | 'voice' | 'result';
 
 export function Diagnostic() {
   const app = useApp();
-  const { go, back } = useNav();
+  const { back } = useNav();
   const seed = useRef(app.diagnostic?.seed ?? Date.now() % 2_000_000_000).current;
   const plan = useMemo<DiagnosticPlan>(() => makePlan(app.content, seed), [app.content, seed]);
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>(app.diagnostic?.partial ? app.diagnostic.answers : []);
@@ -38,7 +39,14 @@ export function Diagnostic() {
   if (stage === 'probe' && next) {
     return <ProbeScreen key={next.probe.id} plan={plan} next={next} left={minutesLeft(plan, answers)} onAnswer={answer} onExit={() => navigate('home', { replace: true })} />;
   }
-  if (stage === 'voice') return <Voice onRecord={() => go('record')} onNext={() => setStage('result')} onBack={back} />;
+  if (stage === 'voice') {
+    return (
+      <DiagVoice
+        left={minutesLeft(plan, answers)} onExit={() => navigate('home', { replace: true })} onDone={() => setStage('result')}
+        onSaved={async (id) => { await app.saveDiagnostic({ ...startRecord(seed, app.diagnostic?.at ?? Date.now()), answers, recordingIds: [...(app.diagnostic?.recordingIds ?? []), id] }); }}
+      />
+    );
+  }
   return <Result plan={plan} answers={answers} />;
 }
 
@@ -117,34 +125,13 @@ function ProbeScreen({ plan, next, left, onAnswer, onExit }: { plan: DiagnosticP
   );
 }
 
-function Voice({ onRecord, onNext, onBack }: { onRecord: () => void; onNext: () => void; onBack: () => void }) {
-  return (
-    <AppScreen flow top={<TopBack title="Диагностика" onBack={onBack} />} state="voice">
-      <TaskLayout
-        two reviewSplitOnly
-        head={<ModeHead mode="F" name="Голос" help="Голос · 3 записи" />}
-        a={(
-          <>
-            <Block><BlockBody>
-              <p className="title">Голос</p>
-              <p className="sec">Три короткие записи (чтение, ответ, рассказ о себе) появятся вместе с голосовыми заданиями. Пока можно записать любую фразу в разделе «Голос», а диагностика обойдётся без них.</p>
-            </BlockBody></Block>
-            <Block><Rows><Row lead="mic" title="Открыть запись" sub="Раздел «Голос»" onClick={onRecord} /></Rows></Block>
-          </>
-        )}
-        foot={<Foot><Button kind="p" data-testid="diag-voice-next" onClick={onNext}>Дальше</Button></Foot>}
-      />
-    </AppScreen>
-  );
-}
-
 function Result({ plan, answers }: { plan: DiagnosticPlan; answers: DiagnosticAnswer[] }) {
   const app = useApp();
   const { go } = useNav();
   const [all, setAll] = useState(false);
   const stored = app.diagnostic && !app.diagnostic.partial && !app.diagnostic.skipped ? app.diagnostic : undefined;
   const saved = useRef(!!stored);
-  const base: DiagnosticRecord = stored ?? { ...startRecord(app.diagnostic?.seed ?? 0, Date.now()), answers };
+  const base: DiagnosticRecord = stored ?? { ...startRecord(app.diagnostic?.seed ?? 0, Date.now()), answers, recordingIds: app.diagnostic?.recordingIds ?? [] };
   const done = useMemo(() => finishDiagnostic(app.content, plan, base, app.learner, Date.now()), []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (saved.current) return;
@@ -152,6 +139,8 @@ function Result({ plan, answers }: { plan: DiagnosticPlan; answers: DiagnosticAn
     void app.saveDiagnostic(done.record, done.learner);
   }, [app, done]);
   const rec = stored ?? done.record;
+  const [voice, setVoice] = useState<RecordingRow[]>([]);
+  useEffect(() => { void listRecordings().then((r) => setVoice(r.filter((x) => rec.recordingIds.includes(x.id)).sort((a, b) => a.ts - b.ts))); }, [rec.recordingIds]);
   const levels = rec.startLevels;
   const cs = app.content.constructions;
   const known = cs.filter((c) => (levels[c.id] ?? 0) >= 3).length;
@@ -173,6 +162,11 @@ function Result({ plan, answers }: { plan: DiagnosticPlan; answers: DiagnosticAn
           <Rows>{units.map((u) => { const [k, w] = word(u.level); return <Row key={u.unit} title={`Юнит ${u.unit}`} sub={app.content.byId.get(u.constructionId)?.pattern} right={<StatusWord kind={k}>{w}</StatusWord>} onClick={() => go(`construction?id=${u.constructionId}`)} />; })}</Rows>
           {!all && rec.units.length > 6 && <BlockBody><Button kind="q" size="m" onClick={() => setAll(true)}>Ещё {rec.units.length - 6} {plural(rec.units.length - 6, 'юнит', 'юнита', 'юнитов')}</Button></BlockBody>}
         </Block>
+        {voice.length > 0 && (
+          <Block head={`ГОЛОС · ${voice.length} ${plural(voice.length, 'ЗАПИСЬ', 'ЗАПИСИ', 'ЗАПИСЕЙ')}`}>
+            <Rows>{voice.map((v) => <Row key={v.id} dense lead="mic" title={DIAG_VOICE_SAMPLES.find((x) => `diag-voice-${x.id}` === v.taskId)?.title ?? 'Запись'} sub={`${Math.round(v.durationMs / 1000)} с · сохранено`} />)}</Rows>
+          </Block>
+        )}
       </Board>
       <Foot><Button kind="p" data-testid="diag-finish" onClick={() => navigate('home', { replace: true })}>Начать обучение</Button></Foot>
     </AppScreen>
