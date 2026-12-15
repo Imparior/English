@@ -88,10 +88,10 @@ function counts(p: ConstructionProgress, a: Attempt): boolean {
 const passes = (e: WindowEntry, stage: number) => e.result >= 2 && (e.hints === 0 || HINT_OK_STAGES.has(stage));
 
 /** Same-difficulty rule: only entries with the difficulty of the newest attempt are compared. */
-export function sameDifficultyTail(window: WindowEntry[], n = 2): WindowEntry[] {
-  const last = window[window.length - 1];
+export function sameDifficultyTail(entries: WindowEntry[], n = 2): WindowEntry[] {
+  const last = entries[entries.length - 1];
   if (!last) return [];
-  return window.filter((e) => e.difficulty === last.difficulty).slice(-n);
+  return entries.filter((e) => e.difficulty === last.difficulty).slice(-n);
 }
 
 /** Reducer: one attempt in, new progress + decision out. Pure (returns a new object). */
