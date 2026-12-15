@@ -14,7 +14,7 @@ export const MODES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
 export type Mode = (typeof MODES)[number];
 export const TRACK_OF_MODE: Record<Mode, Track> = { A: 'read', E: 'listen', B: 'produce', C: 'produce', D: 'produce', F: 'speak', G: 'speak', H: 'speak' };
 
-export type Phase = 'learn' | 'practice' | 'check' | 'delayed';
+export type Phase = 'learn' | 'practice' | 'check' | 'delayed' | 'diagnostic';
 export type Graded = 'auto' | 'self' | 'ai';
 /** 0 failed, 1 partly right / needed heavy help, 2 correct, 3 correct and easy. */
 export type Result = 0 | 1 | 2 | 3;

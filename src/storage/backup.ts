@@ -2,11 +2,16 @@
 // Import is defensive: the file is untrusted text. Parse -> size / version check -> deep clean (no __proto__) -> per-store row
 // validation (bad rows are counted and dropped) -> preview (what is new, what would be updated) -> merge or replace.
 // Merge never deletes local data; an item that exists on both sides keeps the newer one (a tie keeps the local one).
+// Merge writes attempts, sessions, seen and meta only; progress and skills are rebuilt from the merged log (`rebuildLearner`) in the same transaction.
 // Replace clears the six progress stores and writes the file; recordings (audio) are never touched.
-import { AI_VERDICTS, type Attempt, type ConstructionProgress, MODES, TRACKS, type SkillState } from '../engine';
+import { type Attempt, type ConstructionProgress, type LearnerState, replayLog } from '../engine';
 import { type Backend, SCHEMA_VERSION, type StoreName } from './backend';
 import type { RecordingMeta } from './db';
-import type { Settings, StoredSession } from './types';
+import { type MetaRow, type Rec, type SeenRow, type SkillRow, attemptRow, isRec, metaRow, progressRow, recordingRow, seenRow, sessionRow, skillRow } from './rows';
+import type { DiagnosticRecord, StoredSession } from './types';
+
+export { cleanSettings } from './rows';
+export type { MetaRow, SeenRow, SkillRow } from './rows';
 
 export const BACKUP_APP = 'english-trainer';
 export const BACKUP_KIND = 'backup';
@@ -15,10 +20,6 @@ export const MAX_BACKUP_CHARS = 120_000_000;
 /** Longest string kept in an imported record. The app itself clips answers far below this; the cap only stops absurd files. */
 const MAX_STRING = 100_000;
 const MAX_DEPTH = 10;
-
-export type SkillRow = SkillState & { key: string };
-export interface MetaRow { key: string; value: unknown }
-export interface SeenRow { id: string; ts: number }
 
 export interface BackupStores {
   attempts: Attempt[];
@@ -112,54 +113,7 @@ export function cleanJson(v: unknown, depth = 0): unknown {
   return undefined;
 }
 
-type Rec = Record<string, unknown>;
-const isRec = (v: unknown): v is Rec => !!v && typeof v === 'object' && !Array.isArray(v);
-const str = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length <= 300;
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-const oneOf = <T extends string>(list: readonly T[], v: unknown): v is T => typeof v === 'string' && (list as readonly string[]).includes(v);
-const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
-
-function attemptRow(r: Rec): Attempt | null {
-  if (!str(r.id) || !num(r.ts) || !str(r.sessionId) || !str(r.constructionId)) return null;
-  if (!oneOf(MODES, r.mode) || !oneOf(TRACKS, r.track) || !oneOf(['learn', 'practice', 'check', 'delayed'], r.phase)) return null;
-  if (!oneOf([0, 1, 2, 3].map(String), String(r.result)) || !oneOf(['auto', 'self', 'ai'], r.graded)) return null;
-  const aiReview = isRec(r.aiReview) && oneOf(AI_VERDICTS, r.aiReview.verdict) && num(r.aiReview.reviewedAt) ? r.aiReview : undefined;
-  const out: Rec = {
-    ...r, hints: num(r.hints) ? r.hints : 0, errorTags: strings(r.errorTags), latencyMs: num(r.latencyMs) ? r.latencyMs : 0,
-    durationMs: num(r.durationMs) ? r.durationMs : 0, difficulty: num(r.difficulty) ? r.difficulty : 1, attemptNo: num(r.attemptNo) ? r.attemptNo : 1,
-  };
-  if (!aiReview) delete out.aiReview;
-  return out as unknown as Attempt;
-}
-const sessionRow = (r: Rec): StoredSession | null =>
-  str(r.id) && oneOf(['active', 'done', 'abandoned'], r.status) && num(r.startedAt) && Array.isArray(r.queue) && num(r.cursor) && Array.isArray(r.results)
-    ? ({ wrapupAdded: false, attemptCounter: 0, ...r } as unknown as StoredSession) : null;
-const progressRow = (r: Rec): ConstructionProgress | null =>
-  str(r.constructionId) && num(r.level) && r.level >= 0 && r.level <= 8 && Array.isArray(r.window) && Array.isArray(r.recent) ? (r as unknown as ConstructionProgress) : null;
-const skillRow = (r: Rec): SkillRow | null =>
-  str(r.key) && str(r.constructionId) && oneOf(TRACKS, r.track) && num(r.due) && num(r.intervalIdx) ? (r as unknown as SkillRow) : null;
-const seenRow = (r: Rec): SeenRow | null => (str(r.id) && num(r.ts) ? { id: r.id, ts: r.ts } : null);
-const recordingRow = (r: Rec): RecordingMeta | null =>
-  str(r.id) && num(r.ts) && num(r.durationMs) && num(r.size) && typeof r.mime === 'string'
-    ? { id: r.id, ts: r.ts, durationMs: r.durationMs, mime: r.mime, size: r.size, label: typeof r.label === 'string' ? r.label : '' } : null;
-
-/** Whitelist of the settings the app knows, each checked for type and range. Unknown keys are dropped. */
-export function cleanSettings(v: unknown): Partial<Settings> {
-  if (!isRec(v)) return {};
-  const out: Partial<Settings> = {};
-  if (oneOf(['auto', 'light', 'dark'], v.theme)) out.theme = v.theme;
-  if (typeof v.reduceMotion === 'boolean') out.reduceMotion = v.reduceMotion;
-  if (num(v.ttsRate) && v.ttsRate >= 0.5 && v.ttsRate <= 2) out.ttsRate = v.ttsRate;
-  if (v.defaultMinutes === 'unlimited' || (typeof v.defaultMinutes === 'number' && [5, 10, 20, 30, 60].includes(v.defaultMinutes))) out.defaultMinutes = v.defaultMinutes as Settings['defaultMinutes'];
-  if (typeof v.showListeningText === 'boolean') out.showListeningText = v.showListeningText;
-  if (oneOf(['neural', 'system'], v.ttsVoice)) out.ttsVoice = v.ttsVoice;
-  return out;
-}
-const metaRow = (r: Rec): MetaRow | null => {
-  if (r.key === 'settings') return { key: 'settings', value: cleanSettings(r.value) };
-  if (r.key === 'diagnostic' && isRec(r.value) && num(r.value.at) && Array.isArray(r.value.answers)) return { key: 'diagnostic', value: r.value };
-  return null;
-};
 
 const ROW: { [K in BackupStore]: (r: Rec) => BackupStores[K][number] | null } = {
   attempts: attemptRow, sessions: sessionRow, progress: progressRow, skills: skillRow, seen: seenRow, meta: metaRow, recordings: recordingRow,
@@ -197,14 +151,19 @@ export function parseBackup(text: string): ParseResult {
 // ---- merge plan + preview ------------------------------------------------------------------------------------------------------------
 
 /** When was this item last touched. The bigger stamp wins a merge; a tie keeps the local item. */
-const STAMP: { [K in Writable]: (r: BackupStores[K][number]) => number } = {
-  attempts: (a) => Math.max(a.ts, a.aiReview?.reviewedAt ?? 0),
-  sessions: (s) => Math.max(s.endedAt ?? 0, s.startedAt, ...s.results.map((r) => r.at)),
-  progress: (p) => p.lastTs,
-  skills: (s) => s.last,
-  seen: (s) => s.ts,
-  meta: (m) => (m.key === 'diagnostic' && isRec(m.value) && num(m.value.at) ? m.value.at : 0),
+const STAMP = {
+  attempts: (a: Attempt) => Math.max(a.ts, a.aiReview?.reviewedAt ?? 0),
+  sessions: (s: StoredSession) => Math.max(s.endedAt ?? 0, s.startedAt, ...s.results.map((r) => r.at)),
+  seen: (s: SeenRow) => s.ts,
+  meta: (m: MetaRow) => (m.key === 'diagnostic' && isRec(m.value) && num(m.value.at) ? m.value.at : 0),
 };
+
+/** The stores a merge copies row by row. Progress and skills are not here on purpose: a row-by-row pick by timestamp can set the ladder back and leave it out of step
+ * with the log (audit H1), so they are rebuilt from the merged log instead. */
+export const MERGED_STORES = ['attempts', 'sessions', 'seen', 'meta'] as const satisfies readonly Writable[];
+/** The stores whose content follows from the log (+ the diagnostic start levels) and are rebuilt after a merge. */
+export const DERIVED_STORES = ['progress', 'skills'] as const;
+type Merged = (typeof MERGED_STORES)[number];
 
 export interface StorePlan<T> {
   /** Items that are not here yet. */
@@ -214,11 +173,11 @@ export interface StorePlan<T> {
   /** Items in the file that are not newer (nothing changes). */
   same: number;
 }
-export type MergePlan = { [K in Writable]: StorePlan<BackupStores[K][number]> };
+export type MergePlan = { [K in Merged]: StorePlan<BackupStores[K][number]> };
 
-export function planMerge(local: BackupStores, incoming: BackupStores): MergePlan {
+export function planMerge(local: Pick<BackupStores, Merged>, incoming: Pick<BackupStores, Merged>): MergePlan {
   const plan = {} as MergePlan;
-  for (const s of WRITABLE_STORES) {
+  for (const s of MERGED_STORES) {
     const keyOf = KEY_OF[s] as (r: unknown) => string;
     const stamp = STAMP[s] as (r: unknown) => number;
     const have = new Map((local[s] as unknown[]).map((r) => [keyOf(r), r]));
@@ -245,8 +204,9 @@ export function previewImport(local: BackupStores, file: BackupFile): ImportPrev
   let added = 0;
   let updated = 0;
   for (const s of BACKUP_STORES) {
-    const p = (plan as Record<string, StorePlan<unknown>>)[s];
+    const p = (plan as Record<string, StorePlan<unknown> | undefined>)[s];
     const inFile = file.stores[s].length;
+    // progress, skills (rebuilt from the log) and recordings (metadata only) are not merged row by row
     out[s] = p
       ? { inFile, added: p.added.length, updated: p.updated.length, same: p.same, local: local[s].length }
       : { inFile, added: 0, updated: 0, same: inFile, local: local[s].length };
@@ -257,11 +217,26 @@ export function previewImport(local: BackupStores, file: BackupFile): ImportPrev
   return out;
 }
 
+// ---- rebuild the learner state from the log ---------------------------------------------------------------------------------------------
+
+/** Start levels of a finished diagnostic (a partial or skipped one gave none) and the time it introduced them. */
+export function diagnosticStart(rec: DiagnosticRecord | undefined): { startLevels: Record<string, number>; at: number } {
+  if (!rec || rec.partial || rec.skipped) return { startLevels: {}, at: 0 };
+  return { startLevels: rec.startLevels ?? {}, at: rec.at };
+}
+
+/** Progress and skills as the log says: `replayLog(attempts, startLevels)`. This is the one source of truth after a merge. */
+export function rebuildLearner(attempts: Attempt[], diagnostic: DiagnosticRecord | undefined): LearnerState {
+  const { startLevels, at } = diagnosticStart(diagnostic);
+  return replayLog(attempts, startLevels, at);
+}
+
 // ---- apply ------------------------------------------------------------------------------------------------------------------------------
 
 export type ImportMode = 'merge' | 'replace';
 
-/** Write the file into the database in ONE transaction (all or nothing). Recordings (audio) are never touched. */
+/** Write the file into the database in ONE transaction (all or nothing). Recordings (audio) are never touched.
+ * Merge: attempts, sessions, seen and meta are merged; then progress and skills are rebuilt from the merged log and the merged diagnostic in the same transaction. */
 export async function applyImport(backend: Backend, file: BackupFile, mode: ImportMode): Promise<{ written: number }> {
   return backend.tx([...WRITABLE_STORES], 'rw', async (tx) => {
     let written = 0;
@@ -272,10 +247,26 @@ export async function applyImport(backend: Backend, file: BackupFile, mode: Impo
       for (const s of WRITABLE_STORES) for (const r of file.stores[s]) { await tx.put(s, r); written++; }
       return { written };
     }
-    const local: BackupStores = { attempts: [], sessions: [], progress: [], skills: [], seen: [], meta: [], recordings: [] };
-    for (const s of WRITABLE_STORES) (local as unknown as Record<string, unknown[]>)[s] = await tx.getAll(s);
+    const local = { attempts: [], sessions: [], seen: [], meta: [] } as unknown as Pick<BackupStores, Merged>;
+    for (const s of MERGED_STORES) (local as unknown as Record<string, unknown[]>)[s] = await tx.getAll(s);
     const plan = planMerge(local, file.stores);
-    for (const s of WRITABLE_STORES) for (const r of [...plan[s].added, ...plan[s].updated]) { await tx.put(s, r); written++; }
+    for (const s of MERGED_STORES) for (const r of [...plan[s].added, ...plan[s].updated]) { await tx.put(s, r); written++; }
+
+    // the merged log and diagnostic -> progress and skills
+    const byId = new Map(local.attempts.map((a) => [a.id as string, a]));
+    for (const a of [...plan.attempts.added, ...plan.attempts.updated]) byId.set(a.id as string, a);
+    const diagRow = [...plan.meta.added, ...plan.meta.updated].find((m) => m.key === 'diagnostic') ?? local.meta.find((m) => m.key === 'diagnostic');
+    const state = rebuildLearner([...byId.values()].sort((a, b) => a.ts - b.ts), diagRow?.value as DiagnosticRecord | undefined);
+    // never delete local data: a local progress row the log does not explain (no attempt, no start level) stays with its skills
+    const oldProgress = await tx.getAll<ConstructionProgress>('progress');
+    const oldSkills = await tx.getAll<SkillRow>('skills');
+    await tx.clear('progress');
+    await tx.clear('skills');
+    for (const p of Object.values(state.progress)) { await tx.put('progress', p); written++; }
+    for (const [key, sk] of Object.entries(state.skills)) { await tx.put('skills', { ...sk, key } satisfies SkillRow); written++; }
+    const orphans = new Set(oldProgress.filter((p) => !state.progress[p.constructionId]).map((p) => p.constructionId));
+    for (const p of oldProgress) if (orphans.has(p.constructionId)) await tx.put('progress', p);
+    for (const k of oldSkills) if (orphans.has(k.constructionId) && !state.skills[k.key]) await tx.put('skills', k);
     return { written };
   });
 }

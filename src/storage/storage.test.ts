@@ -117,3 +117,23 @@ describe('settings and diagnostic', () => {
     expect(Object.keys((await repos.learner.load()).progress)).toEqual(['used-to']);
   });
 });
+
+describe('commitReview (M4)', () => {
+  it('writes the changed attempts and the learner delta in one transaction: a failure leaves both untouched', async () => {
+    const mem = memoryBackend();
+    const repos = createRepos(mem);
+    const a = attempt(0);
+    await repos.attempts.add(a);
+    const prev = emptyLearner();
+    const next: LearnerState = { ...applyAttempt(prev, a).state };
+    await repos.commitReview({ changed: [{ ...a, result: 0, graded: 'ai' }], prev, next });
+    expect((await repos.attempts.all())[0]?.result).toBe(0);
+    expect(Object.keys((await repos.learner.load()).progress)).toEqual(['used-to']);
+
+    // the progress write fails -> the attempt write is rolled back with it
+    const failing = { ...mem, tx: (stores: never, mode: never, fn: never) => mem.tx(stores, mode, async (t) => (fn as (t: unknown) => Promise<unknown>)({ ...t, put: (s: string, v: unknown) => (s === 'progress' ? Promise.reject(new Error('quota')) : t.put(s as never, v)) })) };
+    const bad = createRepos(failing as never);
+    await expect(bad.commitReview({ changed: [{ ...a, result: 2 }], prev: next, next: { ...next, progress: { 'used-to': { ...next.progress['used-to']!, level: 7 } } } })).rejects.toThrow('quota');
+    expect((await repos.attempts.all())[0]?.result).toBe(0);
+  });
+});

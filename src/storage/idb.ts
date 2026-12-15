@@ -22,6 +22,12 @@ function upgradeCtx(db: IDBDatabase, txn: IDBTransaction): UpgradeCtx {
   };
 }
 
+/** Window event the app listens to: the database was closed under this tab (a newer version opened in another tab). */
+export const DB_STALE_EVENT = 'et-db-stale';
+function announceStale() {
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') window.dispatchEvent(new Event(DB_STALE_EVENT));
+}
+
 export function openIdb(name = DB_NAME, migrations: Migration[] = MIGRATIONS): Promise<IDBDatabase> {
   const version = Math.max(...migrations.map((m) => m.to));
   return new Promise((resolve, reject) => {
@@ -29,7 +35,8 @@ export function openIdb(name = DB_NAME, migrations: Migration[] = MIGRATIONS): P
     req.onupgradeneeded = (e) => runMigrations(upgradeCtx(req.result, req.transaction as IDBTransaction), e.oldVersion, migrations);
     req.onsuccess = () => {
       const db = req.result;
-      db.onversionchange = () => db.close();
+      // another tab opened a newer version: let it upgrade, and tell the app this tab has to be reloaded
+      db.onversionchange = () => { db.close(); announceStale(); };
       resolve(db);
     };
     req.onerror = () => reject(req.error);
@@ -42,7 +49,13 @@ const wrap = <T>(r: IDBRequest<T>) => new Promise<T>((res, rej) => { r.onsuccess
 export function idbBackend(open: () => Promise<IDBDatabase>): Backend {
   let conn: Promise<IDBDatabase> | null = null;
   const db = () => {
-    conn ??= open().then((d) => { d.addEventListener('close', () => { conn = null; }); return d; }, (e) => { conn = null; throw e; });
+    // An explicit `close()` (the versionchange handler) fires no `close` event, so the cached connection is dropped on `versionchange` too.
+    conn ??= open().then((d) => {
+      const drop = () => { conn = null; };
+      d.addEventListener('close', drop);
+      d.addEventListener('versionchange', drop);
+      return d;
+    }, (e) => { conn = null; throw e; });
     return conn;
   };
   return {

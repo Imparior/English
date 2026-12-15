@@ -97,6 +97,14 @@ export function createRepos(backend: Backend) {
     });
   }
 
-  return { attempts, sessions, learner, settings, diagnostic, commitTask, backend };
+  /** Apply an AI review (or undo it): the changed attempts and the learner delta in ONE transaction, so a crash cannot leave reviewed attempts with the old progress. */
+  async function commitReview(o: { changed: Attempt[]; prev: LearnerState; next: LearnerState }) {
+    await backend.tx(['attempts', 'progress', 'skills', 'seen'], 'rw', async (tx) => {
+      for (const a of o.changed) await tx.put('attempts', a);
+      await writeLearner(tx, o.prev, o.next);
+    });
+  }
+
+  return { attempts, sessions, learner, settings, diagnostic, commitTask, commitReview, backend };
 }
 export type Repos = ReturnType<typeof createRepos>;

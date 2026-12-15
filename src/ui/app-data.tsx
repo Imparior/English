@@ -100,8 +100,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       setDiagnostic(rec);
     },
     async replaceLog({ changed, attempts: all, learner: next }) {
-      await repos.attempts.putMany(changed);
-      await repos.learner.save(live.current.learner, next);
+      await repos.commitReview({ changed, prev: live.current.learner, next });
       live.current = { ...live.current, learner: next };
       setLearner(next); setAttempts(all);
     },

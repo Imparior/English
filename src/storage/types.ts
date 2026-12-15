@@ -51,6 +51,8 @@ export interface DiagnosticAnswer extends ProbeResult {
   promptEn?: string;
   acceptedSnapshot?: string[];
   correct?: boolean;
+  /** Id of the attempt (phase `diagnostic`) written for a typed answer, so the AI review queue sees it. */
+  attemptId?: string;
 }
 
 export interface DiagnosticRecord {
