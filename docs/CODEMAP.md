@@ -28,6 +28,10 @@
 | Screens: home, diagnostic, summary, settings, Soon stub | `src/ui/screens/` (`Home.tsx`, `Diagnostic.tsx`, `Summary.tsx`, `Settings.tsx`, `Soon.tsx`, `frame.tsx`) |
 | Trainings A-E (ask / review, hints, self grade, error tags, TTS for E), one file per mode; `TaskScreen` picks by `TRAINERS` | `src/ui/screens/task/` (`TaskScreen.tsx`, `TrainerA..E.tsx`, `shared.tsx`) |
 | e2e: full flow (diagnostic, session, B wrong/right, reload, attempt log), shell (Back guard, theme, update banner, Soon), screenshots light + dark at 412 x 915 into `e2e-shots/` | `e2e/trainer.spec.ts`, `shell.spec.ts`, `shots.spec.ts`, `helpers.ts` |
+| Stage 9: screens stats, weak, history, library, construction, backup, storage, settings (lazy chunks via `lazyScreen`; content pack is its own chunk) | `src/ui/screens/` (`Stats`, `Weak`, `History`, `Library`, `Construction`, `ConstructionDetail`, `Backup`, `StoragePage`, `Settings`), `src/ui/lazy.tsx`, charts `src/ui/components/charts.tsx` |
+| Stage 9 pure screen models (stats indicators as counts, activity, weak, history, library filter/search, construction detail) | `src/models/` (`models.test.ts`) |
+| Backup: export (no audio), parse + whitelist clean + validate, preview, merge (newer wins, never deletes) / replace | `src/storage/backup.ts`, `backup.test.ts` |
+| e2e stage 9 (seed helper, screens, backup round trip, shots at 412 light/dark); `PW_PORT` picks the preview port | `e2e/stage9.spec.ts`, `shots9.spec.ts`, `seed.ts` |
 | PWA, base path, worker format | `vite.config.ts` (BASE_PATH, default `/English/`) |
 | Pages deploy (on push to main) | `.github/workflows/pages.yml` |
 | e2e with fake mic | `e2e/record.spec.ts`, `e2e/voicelab.spec.ts` (fake mic from a generated WAV), `playwright.config.ts` (set `PW_CHROMIUM` to a local Chromium) |

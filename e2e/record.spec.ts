@@ -23,7 +23,7 @@ test('back is one step', async ({ page }) => {
   await page.goto('/');
   await page.locator('.top').getByRole('button', { name: 'Настройки' }).click();
   await page.locator('.page').getByText('Хранилище', { exact: true }).click();
-  await expect(page.getByText('Защита от очистки браузером')).toBeVisible();
+  await expect(page.getByText('ЗАЩИТА ОТ ОЧИСТКИ')).toBeVisible();
   await page.goBack();
   await expect(page.getByText('Версия')).toBeVisible();
   await page.goBack();

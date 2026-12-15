@@ -1,7 +1,6 @@
 // App data: content index, settings, learner state, attempt log, sessions, diagnostic. Loaded once from IndexedDB; every change is
 // written first (one transaction) and then mirrored in memory.
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { pack } from '../content/data';
 import { type Attempt, type ContentIndex, type LearnerState, emptyLearner, indexContent, mulberry32 } from '../engine';
 import { type DiagnosticRecord, type Settings, type StoredSession, DEFAULT_SETTINGS, repos } from '../storage';
 import { abandon as abandonSession, startSession } from '../session';
@@ -34,10 +33,12 @@ export const useApp = (): AppData => {
   return v;
 };
 
-const content = indexContent(pack);
+// The authored pack is a big JSON: loaded as its own chunk (dynamic import) together with the stores, so the app shell stays small.
+const EMPTY = indexContent({ constructions: [], examples: [], transforms: [], questions: [], topics: [] });
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [content, setContent] = useState<ContentIndex>(EMPTY);
   const [error, setError] = useState('');
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [learner, setLearner] = useState<LearnerState>(emptyLearner());
@@ -52,8 +53,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     let off = false;
     (async () => {
       try {
-        const [s, l, a, ss, d] = await Promise.all([repos.settings.get(), repos.learner.load(), repos.attempts.all(), repos.sessions.all(), repos.diagnostic.get()]);
+        const [s, l, a, ss, d, data] = await Promise.all([repos.settings.get(), repos.learner.load(), repos.attempts.all(), repos.sessions.all(), repos.diagnostic.get(), import('../content/data')]);
         if (off) return;
+        setContent(indexContent(data.pack));
         setSettings(s); setLearner(l); setAttempts(a); setSessions(ss); setDiagnostic(d);
         applyTheme(s.theme); applyMotion(s.reduceMotion);
         void navigator.storage?.persist?.();
@@ -109,7 +111,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const a = abandonSession(old, Date.now());
       await repos.sessions.put(a); upsertSession(a);
     },
-  }), [settings, learner, attempts, sessions, diagnostic, upsertSession]);
+  }), [content, settings, learner, attempts, sessions, diagnostic, upsertSession]);
 
   if (error) return <div className="boot" role="alert">Не удалось открыть хранилище: {error}</div>;
   if (!ready) return <div className="boot">Загрузка…</div>;
