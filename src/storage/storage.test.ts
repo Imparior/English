@@ -111,7 +111,7 @@ describe('settings and diagnostic', () => {
     const repos = createRepos(memoryBackend());
     expect(await repos.diagnostic.get()).toBeUndefined();
     const next = applyAttempt(emptyLearner(), attempt(1)).state;
-    const rec = { at: T0, skipped: false, answers: [{ probeId: 'dx-1-read', result: 2 as const, hints: 0, at: T0, answerText: 'Я бы лучше остался дома.', correct: true }], startLevels: { 'used-to': 2 }, units: [], recordingIds: [] };
+    const rec = { at: T0, seed: 7, skipped: false, answers: [{ probeId: 'dx-1-read', result: 2 as const, hints: 0, at: T0, answerText: 'Я бы лучше остался дома.', correct: true }], startLevels: { 'used-to': 2 }, units: [], recordingIds: [] };
     await repos.diagnostic.save(rec, emptyLearner(), next);
     expect(await repos.diagnostic.get()).toEqual(rec);
     expect(Object.keys((await repos.learner.load()).progress)).toEqual(['used-to']);

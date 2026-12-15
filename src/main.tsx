@@ -1,7 +1,9 @@
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import { App } from './ui/App';
-import './ui/styles.css';
+import { initTheme } from './ui/theme';
+import './ui/tokens.css';
+import './ui/app.css';
+import './ui/legacy.css';
 
-registerSW({ immediate: true });
+initTheme();
 createRoot(document.getElementById('root')!).render(<App />);

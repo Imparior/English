@@ -53,6 +53,10 @@ export interface DiagnosticAnswer extends ProbeResult {
 
 export interface DiagnosticRecord {
   at: number;
+  /** Seed of the probe selection: the same plan can be rebuilt after a reload. */
+  seed: number;
+  /** Not finished yet (answers so far are kept). */
+  partial?: boolean;
   /** The learner chose to skip it: no start levels. */
   skipped: boolean;
   answers: DiagnosticAnswer[];

@@ -97,6 +97,8 @@ export interface Attempt {
   /** The accepted variants the answer was compared to, as they were at that time. */
   acceptedSnapshot?: string[];
   autoVerdict?: AutoVerdict;
+  /** Comprehension (A, E): the meaning blocks (English text) the learner tapped as not understood. Empty = understood everything. */
+  unclearBlocks?: string[];
   /** Result the learner gave after seeing the variants (0..3). Stays when an AI review replaces `result`. */
   selfGrade?: Result;
   hintsUsed?: HintUse[];
