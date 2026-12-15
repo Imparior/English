@@ -1,0 +1,1284 @@
+{
+ "constructions": [
+  {
+   "id": "present-perfect",
+   "pattern": "have/has + V3",
+   "meaningRu": "результат к настоящему моменту, жизненный опыт",
+   "explainRu": "Строится так: have/has + третья форма глагола (done, seen, been, finished). Мы говорим, что действие уже произошло и важно сейчас: результат (I've lost my keys) или опыт. Нельзя использовать с точным временем в прошлом (yesterday, last week, in 2019): там нужен Past Simple.",
+   "ruPitfall": "По-русски «я потерял ключи» не говорит, было это вчера или только что, и одно и то же прошедшее подходит ко всему. Поэтому говорят \"I have lost my keys yesterday\". С yesterday нужен Past Simple: \"I lost my keys yesterday\". Ещё путают формы: \"I have saw\" вместо \"I have seen\", \"He have finished\" вместо \"He has finished\".",
+   "confusedWith": [
+    "past-simple-vs-continuous"
+   ],
+   "unit": 2,
+   "prereq": [],
+   "tags": [
+    "perfect",
+    "result"
+   ]
+  },
+  {
+   "id": "have-been-to",
+   "pattern": "have been to / have gone to",
+   "meaningRu": "был и вернулся / уехал и ещё там",
+   "explainRu": "Have been to + место: человек там побывал и уже вернулся (или бывал вообще). Have gone to + место: человек уехал и сейчас там или в пути. Сравните: She's been to Chicago (бывала) и She's gone to Chicago (она сейчас там). Для опыта часто спрашивают: Have you been to ...?",
+   "ruPitfall": "Русское «он ездил / он уехал» не показывает, вернулся ли человек. Поэтому говорят \"She has gone to the store\", когда она уже вернулась. Нужно \"She has been to the store\". Ещё ошибка: \"I have been in Paris\" про разовую поездку звучит неестественно: «побывал» это \"I have been to Paris\".",
+   "confusedWith": [
+    "present-perfect",
+    "ever-never"
+   ],
+   "unit": 2,
+   "prereq": [
+    "present-perfect"
+   ],
+   "tags": [
+    "perfect",
+    "places"
+   ]
+  },
+  {
+   "id": "already-yet-just",
+   "pattern": "already / yet / just + present perfect",
+   "meaningRu": "уже, ещё не, только что",
+   "explainRu": "Already значит «уже» и стоит между have и V3: I've already eaten. Yet значит «ещё не» или «уже ли» и стоит в конце вопроса или отрицания: Have you eaten yet? I haven't eaten yet. Just значит «только что»: I've just arrived. В американском английском допустим и Past Simple: I already ate.",
+   "ruPitfall": "Путают already и yet и ставят их не туда: \"I haven't already finished\" (нужно yet: \"I haven't finished yet\"), \"Have you already finished yet?\". Для русского «уже» в вопросе нейтральнее yet: Have you called yet? Have you already called? звучит как удивление, что так быстро.",
+   "confusedWith": [
+    "present-perfect"
+   ],
+   "unit": 2,
+   "prereq": [
+    "present-perfect"
+   ],
+   "tags": [
+    "perfect",
+    "adverbs"
+   ]
+  },
+  {
+   "id": "for-since",
+   "pattern": "for / since + present perfect",
+   "meaningRu": "как долго длится что-то до сегодняшнего дня",
+   "explainRu": "For + длительность: for two years, for a long time. Since + точка отсчёта: since 2019, since Monday, since I moved here. С обоими используется present perfect: I've lived here for five years. Для русского «живу здесь пять лет» английский берёт have lived, а не live.",
+   "ruPitfall": "По-русски говорят настоящим временем: «Я живу здесь пять лет». Поэтому пишут \"I live here for five years\" или \"I am living here since 2020\". Нужно \"I've lived here for five years\" и \"I've lived here since 2020\". Ещё путают for и since: \"since three years\", \"for 2020\".",
+   "confusedWith": [
+    "present-perfect"
+   ],
+   "unit": 2,
+   "prereq": [
+    "present-perfect"
+   ],
+   "tags": [
+    "perfect",
+    "duration"
+   ]
+  },
+  {
+   "id": "ever-never",
+   "pattern": "ever / never + present perfect",
+   "meaningRu": "когда-либо, никогда: жизненный опыт",
+   "explainRu": "Have you ever + V3...? спрашивает про опыт за всю жизнь: Have you ever tried sushi? Ответ: Yes, I have. / No, I've never tried it. Never уже содержит отрицание, поэтому второго not нет. Часто используют в оценках: It's the best coffee I've ever had.",
+   "ruPitfall": "По-русски двойное отрицание: «Я никогда не был». Поэтому говорят \"I haven't never been\" или \"I have never not been\". Нужно \"I've never been\". Ещё: ever и never нельзя использовать с точным временем: \"Have you ever been there yesterday?\" неверно.",
+   "confusedWith": [
+    "have-been-to",
+    "present-perfect"
+   ],
+   "unit": 2,
+   "prereq": [
+    "present-perfect"
+   ],
+   "tags": [
+    "perfect",
+    "experience"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "present-perfect.01",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I've lost my phone.",
+   "ru": "Я потерял телефон.",
+   "altEn": [
+    "I have lost my cell phone.",
+    "I've lost my cell phone."
+   ],
+   "blocks": [
+    {
+     "en": "I've lost",
+     "ru": "я потерял"
+    },
+    {
+     "en": "my phone.",
+     "ru": "свой телефон"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "present-perfect.02",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "My sister has moved to Denver.",
+   "ru": "Моя сестра переехала в Денвер.",
+   "altEn": [
+    "My sister has relocated to Denver."
+   ],
+   "blocks": [
+    {
+     "en": "My sister",
+     "ru": "моя сестра"
+    },
+    {
+     "en": "has moved",
+     "ru": "переехала"
+    },
+    {
+     "en": "to Denver.",
+     "ru": "в Денвер"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "present-perfect.03",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I've seen that movie three times.",
+   "ru": "Я смотрел этот фильм три раза.",
+   "altEn": [
+    "I have seen that movie three times.",
+    "I've watched that movie three times."
+   ],
+   "blocks": [
+    {
+     "en": "I've seen",
+     "ru": "я смотрел"
+    },
+    {
+     "en": "that movie",
+     "ru": "этот фильм"
+    },
+    {
+     "en": "three times.",
+     "ru": "три раза"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "present-perfect.04",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I've sent you the report, so please check your email.",
+   "ru": "Я отправил вам отчёт, так что проверьте, пожалуйста, почту.",
+   "altEn": [
+    "I have sent you the report, so please check your inbox.",
+    "I've emailed you the report, so please check your email."
+   ],
+   "blocks": [
+    {
+     "en": "I've sent you",
+     "ru": "я отправил вам"
+    },
+    {
+     "en": "the report,",
+     "ru": "отчёт"
+    },
+    {
+     "en": "so please check",
+     "ru": "так что проверьте, пожалуйста"
+    },
+    {
+     "en": "your email.",
+     "ru": "почту"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "present-perfect.05",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I've finally gotten my driver's license, so now I can drive to work.",
+   "ru": "Наконец-то я получил водительские права, так что теперь могу ездить на работу на машине.",
+   "altEn": [
+    "I have finally gotten my driver's license, so now I can drive to work.",
+    "I've finally gotten my license, so now I can drive to work."
+   ],
+   "blocks": [
+    {
+     "en": "I've finally gotten",
+     "ru": "наконец-то я получил"
+    },
+    {
+     "en": "my driver's license,",
+     "ru": "водительские права"
+    },
+    {
+     "en": "so now I can drive",
+     "ru": "так что теперь могу ездить"
+    },
+    {
+     "en": "to work.",
+     "ru": "на работу"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "present-perfect.06",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "I think social media has made people lonelier, not more connected.",
+   "ru": "Мне кажется, соцсети сделали людей более одинокими, а не более близкими друг к другу.",
+   "altEn": [
+    "I think social media has made people lonelier instead of more connected.",
+    "I think social media has made people feel lonelier, not more connected."
+   ],
+   "blocks": [
+    {
+     "en": "I think",
+     "ru": "мне кажется"
+    },
+    {
+     "en": "social media has made people lonelier,",
+     "ru": "соцсети сделали людей более одинокими"
+    },
+    {
+     "en": "not more connected.",
+     "ru": "а не более близкими друг к другу"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "present-perfect.07",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "en": "Our company has grown a lot this year, and we've hired ten new people.",
+   "ru": "В этом году наша компания сильно выросла, и мы наняли десять новых сотрудников.",
+   "altEn": [
+    "Our company has grown a lot this year, and we have hired ten new employees.",
+    "This year our company has grown a lot, and we've hired ten new people."
+   ],
+   "blocks": [
+    {
+     "en": "Our company has grown a lot",
+     "ru": "наша компания сильно выросла"
+    },
+    {
+     "en": "this year,",
+     "ru": "в этом году"
+    },
+    {
+     "en": "and we've hired",
+     "ru": "и мы наняли"
+    },
+    {
+     "en": "ten new people.",
+     "ru": "десять новых сотрудников"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "have-been-to.01",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "I've been to the dentist.",
+   "ru": "Я был у стоматолога.",
+   "altEn": [
+    "I have been to the dentist's office.",
+    "I've been to see the dentist."
+   ],
+   "blocks": [
+    {
+     "en": "I've been to",
+     "ru": "я был у"
+    },
+    {
+     "en": "the dentist.",
+     "ru": "стоматолога"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "have-been-to.02",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "Where's Tom? He's gone to the store.",
+   "ru": "Где Том? Он ушёл в магазин.",
+   "altEn": [
+    "Where is Tom? He has gone to the store."
+   ],
+   "blocks": [
+    {
+     "en": "Where's Tom?",
+     "ru": "где Том"
+    },
+    {
+     "en": "He's gone",
+     "ru": "он ушёл"
+    },
+    {
+     "en": "to the store.",
+     "ru": "в магазин"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "have-been-to.03",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "We've been to the beach three times this summer.",
+   "ru": "Этим летом мы три раза ездили на пляж.",
+   "altEn": [
+    "This summer we've been to the beach three times.",
+    "We have been to the beach three times this summer."
+   ],
+   "blocks": [
+    {
+     "en": "We've been to the beach",
+     "ru": "мы ездили на пляж"
+    },
+    {
+     "en": "three times",
+     "ru": "три раза"
+    },
+    {
+     "en": "this summer.",
+     "ru": "этим летом"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "have-been-to.04",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "I've been to our Austin office twice.",
+   "ru": "Я дважды был в нашем офисе в Остине.",
+   "altEn": [
+    "I have been to our office in Austin twice.",
+    "I've been to the Austin office twice."
+   ],
+   "blocks": [
+    {
+     "en": "I've been to",
+     "ru": "я был в"
+    },
+    {
+     "en": "our Austin office",
+     "ru": "нашем офисе в Остине"
+    },
+    {
+     "en": "twice.",
+     "ru": "дважды"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "have-been-to.05",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "My uncle has been to every national park in the country.",
+   "ru": "Мой дядя побывал в каждом национальном парке страны.",
+   "altEn": [
+    "My uncle has been to all of the national parks in the country.",
+    "My uncle has visited every national park in the country."
+   ],
+   "blocks": [
+    {
+     "en": "My uncle",
+     "ru": "мой дядя"
+    },
+    {
+     "en": "has been to",
+     "ru": "побывал в"
+    },
+    {
+     "en": "every national park",
+     "ru": "каждом национальном парке"
+    },
+    {
+     "en": "in the country.",
+     "ru": "страны"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "have-been-to.06",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "I've been to that climbing gym a few times, and it's great.",
+   "ru": "Я несколько раз был в том скалодроме, и там здорово.",
+   "altEn": [
+    "I've been to that climbing gym a couple of times, and it's great."
+   ],
+   "blocks": [
+    {
+     "en": "I've been to",
+     "ru": "я бывал в"
+    },
+    {
+     "en": "that climbing gym",
+     "ru": "том скалодроме"
+    },
+    {
+     "en": "a few times,",
+     "ru": "несколько раз"
+    },
+    {
+     "en": "and it's great.",
+     "ru": "и там здорово"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "have-been-to.07",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "en": "Mark has gone to Boston for a client meeting and won't be back until Thursday.",
+   "ru": "Марк уехал в Бостон на встречу с клиентом и вернётся только в четверг.",
+   "altEn": [
+    "Mark has gone to Boston for a meeting with a client and won't be back until Thursday.",
+    "Mark has gone to Boston for a client meeting and will not be back until Thursday."
+   ],
+   "blocks": [
+    {
+     "en": "Mark has gone to Boston",
+     "ru": "Марк уехал в Бостон"
+    },
+    {
+     "en": "for a client meeting",
+     "ru": "на встречу с клиентом"
+    },
+    {
+     "en": "and won't be back",
+     "ru": "и вернётся"
+    },
+    {
+     "en": "until Thursday.",
+     "ru": "только в четверг"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "already-yet-just.01",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "I've just woken up.",
+   "ru": "Я только что проснулся.",
+   "altEn": [
+    "I have just woken up.",
+    "I just woke up."
+   ],
+   "blocks": [
+    {
+     "en": "I've just",
+     "ru": "я только что"
+    },
+    {
+     "en": "woken up.",
+     "ru": "проснулся"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "already-yet-just.02",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "Have you called your mom yet?",
+   "ru": "Ты уже позвонил маме?",
+   "altEn": [
+    "Have you phoned your mom yet?",
+    "Did you call your mom yet?"
+   ],
+   "blocks": [
+    {
+     "en": "Have you called",
+     "ru": "ты позвонил"
+    },
+    {
+     "en": "your mom",
+     "ru": "маме"
+    },
+    {
+     "en": "yet?",
+     "ru": "уже"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "already-yet-just.03",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "I haven't answered his email yet.",
+   "ru": "Я ещё не ответил на его письмо.",
+   "altEn": [
+    "I haven't replied to his email yet.",
+    "I still haven't answered his email."
+   ],
+   "blocks": [
+    {
+     "en": "I haven't answered",
+     "ru": "я не ответил"
+    },
+    {
+     "en": "his email",
+     "ru": "на его письмо"
+    },
+    {
+     "en": "yet.",
+     "ru": "ещё"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "already-yet-just.04",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "Don't turn on the TV, the baby has just fallen asleep.",
+   "ru": "Не включай телевизор, ребёнок только что уснул.",
+   "altEn": [
+    "Don't turn on the TV, the baby just fell asleep.",
+    "Don't turn the TV on, the baby has just fallen asleep."
+   ],
+   "blocks": [
+    {
+     "en": "Don't turn on the TV,",
+     "ru": "не включай телевизор"
+    },
+    {
+     "en": "the baby",
+     "ru": "ребёнок"
+    },
+    {
+     "en": "has just fallen asleep.",
+     "ru": "только что уснул"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "already-yet-just.05",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "Have you filed your taxes yet? The deadline is April 15.",
+   "ru": "Ты уже подал налоговую декларацию? Крайний срок — 15 апреля.",
+   "altEn": [
+    "Have you already filed your taxes? The deadline is April 15.",
+    "Have you filed your tax return yet? The deadline is April 15."
+   ],
+   "blocks": [
+    {
+     "en": "Have you filed",
+     "ru": "ты подал"
+    },
+    {
+     "en": "your taxes yet?",
+     "ru": "налоговую декларацию уже"
+    },
+    {
+     "en": "The deadline",
+     "ru": "крайний срок"
+    },
+    {
+     "en": "is April 15.",
+     "ru": "15 апреля"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "already-yet-just.06",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "We've already finished the first phase, but we haven't started testing yet.",
+   "ru": "Мы уже закончили первый этап, но тестирование ещё не начали.",
+   "altEn": [
+    "We have already finished the first phase, but we haven't started testing yet.",
+    "We've finished the first phase already, but we haven't started testing yet."
+   ],
+   "blocks": [
+    {
+     "en": "We've already finished",
+     "ru": "мы уже закончили"
+    },
+    {
+     "en": "the first phase,",
+     "ru": "первый этап"
+    },
+    {
+     "en": "but we haven't started",
+     "ru": "но мы не начали"
+    },
+    {
+     "en": "testing yet.",
+     "ru": "тестирование ещё"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "already-yet-just.07",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "en": "I think electric cars have already become normal, but not in every town yet.",
+   "ru": "Мне кажется, электромобили уже стали обычным делом, но пока не в каждом городе.",
+   "altEn": [
+    "I think electric cars have already become common, but not in every town yet.",
+    "I think electric cars have already become normal, but they haven't reached every town yet."
+   ],
+   "blocks": [
+    {
+     "en": "I think",
+     "ru": "мне кажется"
+    },
+    {
+     "en": "electric cars have already become normal,",
+     "ru": "электромобили уже стали обычным делом"
+    },
+    {
+     "en": "but not in every town yet.",
+     "ru": "но пока не в каждом городе"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "for-since.01",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "I've lived here for five years.",
+   "ru": "Я живу здесь пять лет.",
+   "altEn": [
+    "I have lived here for five years.",
+    "I have been living here for five years."
+   ],
+   "blocks": [
+    {
+     "en": "I've lived here",
+     "ru": "я живу здесь"
+    },
+    {
+     "en": "for five years.",
+     "ru": "пять лет"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "for-since.02",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "We've been friends since college.",
+   "ru": "Мы дружим со времён колледжа.",
+   "altEn": [
+    "We have been friends since we were in college.",
+    "We've been friends since our college days."
+   ],
+   "blocks": [
+    {
+     "en": "We've been friends",
+     "ru": "мы друзья"
+    },
+    {
+     "en": "since college.",
+     "ru": "со времён колледжа"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "for-since.03",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "I haven't seen my grandparents for almost a year.",
+   "ru": "Я не видел бабушку с дедушкой почти год.",
+   "altEn": [
+    "I haven't seen my grandma and grandpa for almost a year."
+   ],
+   "blocks": [
+    {
+     "en": "I haven't seen",
+     "ru": "я не видел"
+    },
+    {
+     "en": "my grandparents",
+     "ru": "бабушку с дедушкой"
+    },
+    {
+     "en": "for almost a year.",
+     "ru": "почти год"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "for-since.04",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "I've worked at this company since 2021.",
+   "ru": "Я работаю в этой компании с 2021 года.",
+   "altEn": [
+    "I've been working at this company since 2021.",
+    "I have worked for this company since 2021."
+   ],
+   "blocks": [
+    {
+     "en": "I've worked",
+     "ru": "я работаю"
+    },
+    {
+     "en": "at this company",
+     "ru": "в этой компании"
+    },
+    {
+     "en": "since 2021.",
+     "ru": "с 2021 года"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "for-since.05",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "Since I moved to Seattle, I've been drinking a lot more coffee.",
+   "ru": "С тех пор как я переехал в Сиэтл, я пью гораздо больше кофе.",
+   "altEn": [
+    "I've been drinking a lot more coffee since I moved to Seattle.",
+    "Since I moved to Seattle, I have been drinking much more coffee."
+   ],
+   "blocks": [
+    {
+     "en": "Since I moved to Seattle,",
+     "ru": "с тех пор как я переехал в Сиэтл"
+    },
+    {
+     "en": "I've been drinking",
+     "ru": "я пью"
+    },
+    {
+     "en": "a lot more coffee.",
+     "ru": "гораздо больше кофе"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "for-since.06",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "We haven't had a single delay since Maria became our project manager.",
+   "ru": "У нас не было ни одной задержки с тех пор, как Мария стала нашим руководителем проекта.",
+   "altEn": [
+    "We haven't had any delays since Maria became our project manager.",
+    "There haven't been any delays since Maria became our project manager."
+   ],
+   "blocks": [
+    {
+     "en": "We haven't had",
+     "ru": "у нас не было"
+    },
+    {
+     "en": "a single delay",
+     "ru": "ни одной задержки"
+    },
+    {
+     "en": "since Maria became",
+     "ru": "с тех пор как Мария стала"
+    },
+    {
+     "en": "our project manager.",
+     "ru": "нашим руководителем проекта"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "for-since.07",
+   "constructionIds": [
+    "for-since"
+   ],
+   "en": "I think people have worked too hard for years, and nothing has changed since the pandemic.",
+   "ru": "Мне кажется, люди годами слишком много работают, и со времён пандемии ничего не изменилось.",
+   "altEn": [
+    "I think people have been working too hard for years, and nothing has changed since the pandemic."
+   ],
+   "blocks": [
+    {
+     "en": "I think",
+     "ru": "мне кажется"
+    },
+    {
+     "en": "people have worked too hard for years,",
+     "ru": "люди годами слишком много работают"
+    },
+    {
+     "en": "and nothing has changed",
+     "ru": "и ничего не изменилось"
+    },
+    {
+     "en": "since the pandemic.",
+     "ru": "со времён пандемии"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "ever-never.01",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "I've never tried sushi.",
+   "ru": "Я никогда не пробовал суши.",
+   "altEn": [
+    "I have never tried sushi.",
+    "I've never had sushi."
+   ],
+   "blocks": [
+    {
+     "en": "I've never tried",
+     "ru": "я никогда не пробовал"
+    },
+    {
+     "en": "sushi.",
+     "ru": "суши"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "ever-never.02",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "She has never driven in snow.",
+   "ru": "Она никогда не водила машину по снегу.",
+   "altEn": [
+    "She has never driven in the snow.",
+    "She has never driven a car in snow."
+   ],
+   "blocks": [
+    {
+     "en": "She has never driven",
+     "ru": "она никогда не водила машину"
+    },
+    {
+     "en": "in snow.",
+     "ru": "по снегу"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "ever-never.03",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "It's the best coffee I've ever had.",
+   "ru": "Это лучший кофе, который я когда-либо пил.",
+   "altEn": [
+    "This is the best coffee I've ever had.",
+    "That's the best coffee I have ever had."
+   ],
+   "blocks": [
+    {
+     "en": "It's the best coffee",
+     "ru": "это лучший кофе"
+    },
+    {
+     "en": "I've ever had.",
+     "ru": "который я когда-либо пил"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "ever-never.04",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "Have you ever worked with this client before?",
+   "ru": "Вы когда-нибудь раньше работали с этим клиентом?",
+   "altEn": [
+    "Have you ever done business with this client?"
+   ],
+   "blocks": [
+    {
+     "en": "Have you ever worked",
+     "ru": "вы когда-нибудь работали"
+    },
+    {
+     "en": "with this client",
+     "ru": "с этим клиентом"
+    },
+    {
+     "en": "before?",
+     "ru": "раньше"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "ever-never.05",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "Have you ever tried a deep-fried Oreo at a state fair?",
+   "ru": "Ты когда-нибудь пробовал жареное во фритюре печенье Орео на ярмарке штата?",
+   "altEn": [
+    "Have you ever had a deep-fried Oreo at a state fair?",
+    "Have you ever tried deep-fried Oreos at a state fair?"
+   ],
+   "blocks": [
+    {
+     "en": "Have you ever tried",
+     "ru": "ты когда-нибудь пробовал"
+    },
+    {
+     "en": "a deep-fried Oreo",
+     "ru": "жареное во фритюре печенье Орео"
+    },
+    {
+     "en": "at a state fair?",
+     "ru": "на ярмарке штата"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "ever-never.06",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "I've never missed a deadline in all my years at this company.",
+   "ru": "За все мои годы в этой компании я ни разу не сорвал срок.",
+   "altEn": [
+    "In all my years at this company I've never missed a deadline.",
+    "I have never missed a deadline in all my years with this company."
+   ],
+   "blocks": [
+    {
+     "en": "I've never missed",
+     "ru": "я ни разу не сорвал"
+    },
+    {
+     "en": "a deadline",
+     "ru": "срок"
+    },
+    {
+     "en": "in all my years",
+     "ru": "за все мои годы"
+    },
+    {
+     "en": "at this company.",
+     "ru": "в этой компании"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "ever-never.07",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "en": "I've never beaten my brother at chess, but I've come close a couple of times.",
+   "ru": "Я ни разу не обыграл брата в шахматы, но пару раз был близок к этому.",
+   "altEn": [
+    "I've never beaten my brother at chess, but I've come close a few times."
+   ],
+   "blocks": [
+    {
+     "en": "I've never beaten",
+     "ru": "я ни разу не обыграл"
+    },
+    {
+     "en": "my brother at chess,",
+     "ru": "брата в шахматы"
+    },
+    {
+     "en": "but I've come close",
+     "ru": "но я был близок к этому"
+    },
+    {
+     "en": "a couple of times.",
+     "ru": "пару раз"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "present-perfect.t1",
+   "constructionIds": [
+    "present-perfect"
+   ],
+   "base": "I have finished the report.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте отрицание (я не закончил отчёт).",
+     "answers": [
+      "I haven't finished the report.",
+      "I have not finished the report."
+     ],
+     "explainRu": "Отрицание: have not / haven't + V3."
+    },
+    {
+     "instructionRu": "Задайте вопрос собеседнику (Ты закончил отчёт?).",
+     "answers": [
+      "Have you finished the report?"
+     ],
+     "explainRu": "В вопросе have выходит вперёд: Have you finished...?"
+    },
+    {
+     "instructionRu": "Скажите то же про него (he).",
+     "answers": [
+      "He has finished the report.",
+      "He's finished the report."
+     ],
+     "explainRu": "С he/she/it нужна форма has."
+    },
+    {
+     "instructionRu": "Задайте вопрос к отчёту: что ты закончил?",
+     "answers": [
+      "What have you finished?"
+     ],
+     "explainRu": "Вопросительное слово идёт первым, дальше have и подлежащее: What have you finished?"
+    }
+   ]
+  },
+  {
+   "id": "already-yet-just.t1",
+   "constructionIds": [
+    "already-yet-just"
+   ],
+   "base": "I have eaten lunch.",
+   "steps": [
+    {
+     "instructionRu": "Добавьте already (я уже пообедал).",
+     "answers": [
+      "I have already eaten lunch.",
+      "I've already eaten lunch.",
+      "I have eaten lunch already."
+     ],
+     "explainRu": "Already ставится между have и V3, иногда в конце предложения."
+    },
+    {
+     "instructionRu": "Добавьте just (я только что пообедал).",
+     "answers": [
+      "I have just eaten lunch.",
+      "I've just eaten lunch."
+     ],
+     "explainRu": "Just ставится между have и V3 и значит «только что»."
+    },
+    {
+     "instructionRu": "Сделайте отрицание с yet (я ещё не пообедал).",
+     "answers": [
+      "I haven't eaten lunch yet.",
+      "I have not eaten lunch yet."
+     ],
+     "explainRu": "В отрицании yet стоит в конце и значит «ещё не»."
+    },
+    {
+     "instructionRu": "Задайте вопрос собеседнику с yet (Ты уже пообедал?).",
+     "answers": [
+      "Have you eaten lunch yet?",
+      "Have you had lunch yet?"
+     ],
+     "explainRu": "В вопросе yet тоже в конце: Have you ... yet?"
+    }
+   ]
+  },
+  {
+   "id": "for-since.t1",
+   "constructionIds": [
+    "for-since"
+   ],
+   "base": "I have lived here for five years.",
+   "steps": [
+    {
+     "instructionRu": "Замените for five years на since 2021.",
+     "answers": [
+      "I have lived here since 2021.",
+      "I've lived here since 2021."
+     ],
+     "explainRu": "Since называет момент начала, for называет длительность."
+    },
+    {
+     "instructionRu": "Сделайте вопрос (Как долго ты здесь живёшь?).",
+     "answers": [
+      "How long have you lived here?",
+      "How long have you been living here?"
+     ],
+     "explainRu": "How long + have + подлежащее + V3: How long have you lived here?"
+    },
+    {
+     "instructionRu": "Сделайте отрицание: я не был здесь пять лет.",
+     "answers": [
+      "I haven't been here for five years.",
+      "I have not been here for five years."
+     ],
+     "explainRu": "В отрицании for тоже остаётся: I haven't been here for five years."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "present-perfect.q1",
+   "en": "What have you done today?",
+   "sampleAnswers": [
+    "I've answered some emails and gone for a walk.",
+    "I've had two coffees, and I've finished most of my work."
+   ],
+   "targets": [
+    "present-perfect"
+   ]
+  },
+  {
+   "id": "have-been-to.q1",
+   "en": "Which cities have you been to in the last two years?",
+   "sampleAnswers": [
+    "I've been to Berlin and Prague.",
+    "I've only been to two cities, but I've been to both of them twice."
+   ],
+   "targets": [
+    "have-been-to"
+   ]
+  },
+  {
+   "id": "already-yet-just.q1",
+   "en": "Have you eaten lunch yet?",
+   "sampleAnswers": [
+    "Yes, I've already eaten. I had a sandwich.",
+    "Not yet. I've just finished a meeting, so I'm going to eat now."
+   ],
+   "targets": [
+    "already-yet-just"
+   ]
+  },
+  {
+   "id": "for-since.q1",
+   "en": "How long have you lived in your city?",
+   "sampleAnswers": [
+    "I've lived here for ten years.",
+    "I've lived here since I was a kid, so almost my whole life."
+   ],
+   "targets": [
+    "for-since"
+   ]
+  },
+  {
+   "id": "ever-never.q1",
+   "en": "What's the strangest food you've ever tried?",
+   "sampleAnswers": [
+    "The strangest food I've ever tried is fried grasshoppers.",
+    "I've never tried anything really strange, but I've eaten octopus once."
+   ],
+   "targets": [
+    "ever-never"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "present-perfect.s1",
+   "ru": "Расскажите, что вы уже успели сделать на этой неделе и чего ещё не сделали. Что из этого вам важно закончить в ближайшее время?",
+   "targets": [
+    "present-perfect",
+    "already-yet-just"
+   ]
+  },
+  {
+   "id": "have-been-to.s1",
+   "ru": "Расскажите о местах, где вы побывали, и о том, что вы никогда не пробовали и не делали. Куда бы вы хотели съездить в следующий раз?",
+   "targets": [
+    "have-been-to",
+    "ever-never"
+   ]
+  },
+  {
+   "id": "for-since.s1",
+   "ru": "Расскажите, как давно вы живёте в своём городе, работаете на своей работе или занимаетесь любимым делом, и что изменилось за это время.",
+   "targets": [
+    "for-since",
+    "present-perfect"
+   ]
+  }
+ ]
+}

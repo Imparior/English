@@ -1,0 +1,1317 @@
+{
+ "constructions": [
+  {
+   "id": "passive-simple",
+   "pattern": "is / was + V3",
+   "meaningRu": "действие важнее исполнителя: исполнитель неизвестен, неважен или очевиден",
+   "explainRu": "Форма: be (is / are / was / were) + V3. Используем, когда не знаем, кто это сделал, или это неважно: The store was robbed. Если исполнителя нужно назвать, добавляем by: The book was written by Hemingway. Время показывает глагол be: is — сейчас, was — в прошлом.",
+   "ruPitfall": "Опускают be или берут не ту форму: \"My car stolen yesterday\", \"The car was stole\". Нужно was stolen (V3). Ещё переносят русскую безличную фразу: \"Here speak English\" — нужно English is spoken here.",
+   "confusedWith": [
+    "get-something-done",
+    "it-is-said-that"
+   ],
+   "prereq": [],
+   "tags": [
+    "passive"
+   ],
+   "unit": 11
+  },
+  {
+   "id": "passive-perfect-modal",
+   "pattern": "has been V3 / can be V3",
+   "meaningRu": "пассив с результатом и с модальными глаголами: уже сделано, можно сделать, нужно сделать",
+   "explainRu": "Present perfect passive: has / have been + V3 — результат уже есть: The room has been cleaned. С модальными: can / must / should / will + be + V3: The form can be downloaded. После модального глагола всегда стоит be, а не is. Исполнителя обычно не называют.",
+   "ruPitfall": "Пропускают be: \"The form can downloaded\" или ставят is: \"can is downloaded\". Правильно: can be downloaded. Ещё путают пассив с продолжительным временем: \"The room has been cleaning\" — для пассива нужно V3: has been cleaned.",
+   "confusedWith": [
+    "passive-simple",
+    "present-perfect"
+   ],
+   "prereq": [
+    "passive-simple",
+    "present-perfect"
+   ],
+   "tags": [
+    "passive",
+    "perfect",
+    "modals"
+   ],
+   "unit": 11
+  },
+  {
+   "id": "get-something-done",
+   "pattern": "have / get + object + V3",
+   "meaningRu": "мы заказываем услугу: кто-то делает что-то для нас; также неприятные события",
+   "explainRu": "have / get + предмет + V3 — мы не делаем это сами, это делает мастер или специалист: I had my hair cut. Get звучит разговорнее, чем have. Исполнителя обычно не называют. Так же говорят о неприятностях: He had his wallet stolen.",
+   "ruPitfall": "Говорят \"I cut my hair at the barber\" — это значит, что вы стригли себя сами. Или забывают V3: \"I had my car repair\". Правильно: I had my car repaired.",
+   "confusedWith": [
+    "have-sb-do",
+    "passive-simple"
+   ],
+   "prereq": [
+    "passive-simple"
+   ],
+   "tags": [
+    "causative",
+    "passive"
+   ],
+   "unit": 11
+  },
+  {
+   "id": "have-sb-do",
+   "pattern": "have / make / let + person + V",
+   "meaningRu": "поручить, заставить или разрешить кому-то что-то сделать",
+   "explainRu": "После have, make и let идут человек и глагол без to. Have — поручить: My boss had me rewrite the report. Make — заставить: The movie made me cry. Let — разрешить: My mom let me stay up late. В пассиве после make to нужен: I was made to wait.",
+   "ruPitfall": "Добавляют to: \"She made me to wait\", \"My boss let me to leave early\". Правильно без to: made me wait, let me leave.",
+   "confusedWith": [
+    "get-something-done"
+   ],
+   "prereq": [],
+   "tags": [
+    "causative",
+    "verbs"
+   ],
+   "unit": 11
+  },
+  {
+   "id": "it-is-said-that",
+   "pattern": "it is said / known that, be said to V",
+   "meaningRu": "общеизвестные или неподтверждённые сведения: говорят, считается, известно",
+   "explainRu": "Две формы: It is said that + предложение или подлежащее + is said to + V. It is said that she is rich = She is said to be rich. Так же с known, believed, thought, expected. О прошлом: is said to have + V3. Звучит нейтрально-официально, как в новостях и статьях.",
+   "ruPitfall": "Дословно переводят «говорят, что...» как \"Say that she is rich\" (без подлежащего) или смешивают две формы: \"She is said that she is rich\". Нужно либо It is said that she is rich, либо She is said to be rich.",
+   "confusedWith": [
+    "passive-simple",
+    "reporting-verbs"
+   ],
+   "prereq": [
+    "passive-simple"
+   ],
+   "tags": [
+    "passive",
+    "reported-speech"
+   ],
+   "unit": 11
+  }
+ ],
+ "examples": [
+  {
+   "id": "passive-simple.01",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "English is spoken here.",
+   "ru": "Здесь говорят по-английски.",
+   "altEn": [
+    "People speak English here.",
+    "We speak English here."
+   ],
+   "blocks": [
+    {
+     "en": "English",
+     "ru": "по-английски"
+    },
+    {
+     "en": "is spoken",
+     "ru": "говорят"
+    },
+    {
+     "en": "here.",
+     "ru": "здесь"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "passive-simple.02",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "My car was stolen last night.",
+   "ru": "Мою машину угнали прошлой ночью.",
+   "altEn": [
+    "Someone stole my car last night.",
+    "My car got stolen last night."
+   ],
+   "blocks": [
+    {
+     "en": "My car",
+     "ru": "Мою машину"
+    },
+    {
+     "en": "was stolen",
+     "ru": "угнали"
+    },
+    {
+     "en": "last night.",
+     "ru": "прошлой ночью."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "passive-simple.03",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "The report was sent to the client yesterday.",
+   "ru": "Отчёт отправили клиенту вчера.",
+   "altEn": [
+    "Yesterday the report was sent to the client.",
+    "The client was sent the report yesterday."
+   ],
+   "blocks": [
+    {
+     "en": "The report",
+     "ru": "Отчёт"
+    },
+    {
+     "en": "was sent",
+     "ru": "отправили"
+    },
+    {
+     "en": "to the client",
+     "ru": "клиенту"
+    },
+    {
+     "en": "yesterday.",
+     "ru": "вчера."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "passive-simple.04",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "The photos were taken at sunrise and edited on my phone.",
+   "ru": "Фото сделаны на рассвете и обработаны на телефоне.",
+   "altEn": [
+    "The photos were taken at sunrise and were edited on my phone.",
+    "The pictures were taken at sunrise and edited on my phone."
+   ],
+   "blocks": [
+    {
+     "en": "The photos",
+     "ru": "Фото"
+    },
+    {
+     "en": "were taken",
+     "ru": "сделаны"
+    },
+    {
+     "en": "at sunrise",
+     "ru": "на рассвете"
+    },
+    {
+     "en": "and edited",
+     "ru": "и обработаны"
+    },
+    {
+     "en": "on my phone.",
+     "ru": "на телефоне."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "passive-simple.05",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "Thanksgiving is celebrated on the fourth Thursday of November.",
+   "ru": "День благодарения отмечают в четвёртый четверг ноября.",
+   "altEn": [
+    "Thanksgiving is celebrated on the fourth Thursday in November.",
+    "Americans celebrate Thanksgiving on the fourth Thursday of November."
+   ],
+   "blocks": [
+    {
+     "en": "Thanksgiving",
+     "ru": "День благодарения"
+    },
+    {
+     "en": "is celebrated",
+     "ru": "отмечают"
+    },
+    {
+     "en": "on the fourth Thursday",
+     "ru": "в четвёртый четверг"
+    },
+    {
+     "en": "of November.",
+     "ru": "ноября."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "passive-simple.06",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "All new employees are given a laptop on their first day.",
+   "ru": "Всем новым сотрудникам выдают ноутбук в первый рабочий день.",
+   "altEn": [
+    "All new employees get a laptop on their first day.",
+    "A laptop is given to all new employees on their first day.",
+    "New employees are given a laptop on their first day."
+   ],
+   "blocks": [
+    {
+     "en": "All new employees",
+     "ru": "Всем новым сотрудникам"
+    },
+    {
+     "en": "are given",
+     "ru": "выдают"
+    },
+    {
+     "en": "a laptop",
+     "ru": "ноутбук"
+    },
+    {
+     "en": "on their first day.",
+     "ru": "в первый рабочий день."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "passive-simple.07",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "Too many decisions are made by people who never use the product.",
+   "ru": "Слишком много решений принимают люди, которые сами никогда не пользуются продуктом.",
+   "altEn": [
+    "Too many decisions are made by people who have never used the product.",
+    "Too many decisions get made by people who never use the product."
+   ],
+   "blocks": [
+    {
+     "en": "Too many decisions",
+     "ru": "Слишком много решений"
+    },
+    {
+     "en": "are made",
+     "ru": "принимают"
+    },
+    {
+     "en": "by people",
+     "ru": "люди,"
+    },
+    {
+     "en": "who never use the product.",
+     "ru": "которые сами никогда не пользуются продуктом."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "passive-perfect-modal.01",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The room has been cleaned.",
+   "ru": "Комнату уже убрали.",
+   "altEn": [
+    "Someone has cleaned the room.",
+    "The room has been cleaned already."
+   ],
+   "blocks": [
+    {
+     "en": "The room",
+     "ru": "Комнату"
+    },
+    {
+     "en": "has been cleaned.",
+     "ru": "уже убрали."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "passive-perfect-modal.02",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The form can be downloaded online.",
+   "ru": "Форму можно скачать в интернете.",
+   "altEn": [
+    "You can download the form online.",
+    "The form can be downloaded from the website."
+   ],
+   "blocks": [
+    {
+     "en": "The form",
+     "ru": "Форму"
+    },
+    {
+     "en": "can be downloaded",
+     "ru": "можно скачать"
+    },
+    {
+     "en": "online.",
+     "ru": "в интернете."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "passive-perfect-modal.03",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The files have been moved to a new folder.",
+   "ru": "Файлы перенесли в новую папку.",
+   "altEn": [
+    "Someone has moved the files to a new folder.",
+    "The files have been transferred to a new folder."
+   ],
+   "blocks": [
+    {
+     "en": "The files",
+     "ru": "Файлы"
+    },
+    {
+     "en": "have been moved",
+     "ru": "перенесли"
+    },
+    {
+     "en": "to a new folder.",
+     "ru": "в новую папку."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "passive-perfect-modal.04",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The trail has been closed because of the storm.",
+   "ru": "Тропу закрыли из-за бури.",
+   "altEn": [
+    "They have closed the trail because of the storm.",
+    "The trail has been closed due to the storm."
+   ],
+   "blocks": [
+    {
+     "en": "The trail",
+     "ru": "Тропу"
+    },
+    {
+     "en": "has been closed",
+     "ru": "закрыли"
+    },
+    {
+     "en": "because of the storm.",
+     "ru": "из-за бури."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "passive-perfect-modal.05",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "Your tax return must be filed by April 15th.",
+   "ru": "Налоговую декларацию нужно подать до 15 апреля.",
+   "altEn": [
+    "Your tax return has to be filed by April 15th.",
+    "You must file your tax return by April 15th."
+   ],
+   "blocks": [
+    {
+     "en": "Your tax return",
+     "ru": "Налоговую декларацию"
+    },
+    {
+     "en": "must be filed",
+     "ru": "нужно подать"
+    },
+    {
+     "en": "by April 15th.",
+     "ru": "до 15 апреля."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "passive-perfect-modal.06",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The contract should be signed before the project can be started.",
+   "ru": "Договор нужно подписать, прежде чем можно будет начинать проект.",
+   "altEn": [
+    "The contract should be signed before the project can start.",
+    "The contract has to be signed before the project can be started."
+   ],
+   "blocks": [
+    {
+     "en": "The contract",
+     "ru": "Договор"
+    },
+    {
+     "en": "should be signed",
+     "ru": "нужно подписать,"
+    },
+    {
+     "en": "before the project",
+     "ru": "прежде чем"
+    },
+    {
+     "en": "can be started.",
+     "ru": "можно будет начинать проект."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "passive-perfect-modal.07",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "A lot of progress has been made, but a lot more still has to be done.",
+   "ru": "Многого уже удалось добиться, но ещё больше предстоит сделать.",
+   "altEn": [
+    "Much progress has been made, but a lot more still has to be done.",
+    "A lot of progress has been made, but there is still a lot more to do."
+   ],
+   "blocks": [
+    {
+     "en": "A lot of progress",
+     "ru": "Многого"
+    },
+    {
+     "en": "has been made,",
+     "ru": "уже удалось добиться,"
+    },
+    {
+     "en": "but a lot more",
+     "ru": "но ещё больше"
+    },
+    {
+     "en": "still has to be done.",
+     "ru": "предстоит сделать."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "get-something-done.01",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "I need to get my hair cut.",
+   "ru": "Мне нужно подстричься.",
+   "altEn": [
+    "I need to have my hair cut.",
+    "I need to get a haircut."
+   ],
+   "blocks": [
+    {
+     "en": "I need to get",
+     "ru": "Мне нужно"
+    },
+    {
+     "en": "my hair cut.",
+     "ru": "подстричься."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "get-something-done.02",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "I'm getting my laptop fixed tomorrow.",
+   "ru": "Я отдаю ноутбук в ремонт завтра.",
+   "altEn": [
+    "I'm having my laptop fixed tomorrow.",
+    "Tomorrow I'm getting my laptop fixed.",
+    "I'm going to get my laptop fixed tomorrow."
+   ],
+   "blocks": [
+    {
+     "en": "I'm getting",
+     "ru": "Я отдаю"
+    },
+    {
+     "en": "my laptop",
+     "ru": "ноутбук"
+    },
+    {
+     "en": "fixed",
+     "ru": "в ремонт"
+    },
+    {
+     "en": "tomorrow.",
+     "ru": "завтра."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "get-something-done.03",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "He had his guitar repaired at a music shop downtown.",
+   "ru": "Он отдал гитару в ремонт в музыкальном магазине в центре.",
+   "altEn": [
+    "He got his guitar repaired at a music shop downtown.",
+    "He had his guitar fixed at a music shop downtown."
+   ],
+   "blocks": [
+    {
+     "en": "He had his guitar",
+     "ru": "Он отдал гитару"
+    },
+    {
+     "en": "repaired",
+     "ru": "в ремонт"
+    },
+    {
+     "en": "at a music shop downtown.",
+     "ru": "в музыкальном магазине в центре."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "get-something-done.04",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "The company had its website redesigned last year.",
+   "ru": "Компания заказала редизайн сайта в прошлом году.",
+   "altEn": [
+    "The company got its website redesigned last year.",
+    "Last year the company had its website redesigned."
+   ],
+   "blocks": [
+    {
+     "en": "The company",
+     "ru": "Компания"
+    },
+    {
+     "en": "had its website redesigned",
+     "ru": "заказала редизайн сайта"
+    },
+    {
+     "en": "last year.",
+     "ru": "в прошлом году."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "get-something-done.05",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "This year I had my taxes done by an accountant.",
+   "ru": "В этом году налоги мне делал бухгалтер.",
+   "altEn": [
+    "This year I got my taxes done by an accountant.",
+    "I had my taxes done by an accountant this year.",
+    "This year an accountant did my taxes."
+   ],
+   "blocks": [
+    {
+     "en": "This year",
+     "ru": "В этом году"
+    },
+    {
+     "en": "I had my taxes done",
+     "ru": "налоги мне делал"
+    },
+    {
+     "en": "by an accountant.",
+     "ru": "бухгалтер."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "get-something-done.06",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "Last week I had my phone stolen on the subway.",
+   "ru": "На прошлой неделе у меня украли телефон в метро.",
+   "altEn": [
+    "I had my phone stolen on the subway last week.",
+    "Last week I got my phone stolen on the subway.",
+    "My phone was stolen on the subway last week."
+   ],
+   "blocks": [
+    {
+     "en": "Last week",
+     "ru": "На прошлой неделе"
+    },
+    {
+     "en": "I had my phone stolen",
+     "ru": "у меня украли телефон"
+    },
+    {
+     "en": "on the subway.",
+     "ru": "в метро."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 4
+  },
+  {
+   "id": "get-something-done.07",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "We're thinking about getting the whole house repainted before we put it on the market.",
+   "ru": "Мы думаем заказать покраску всего дома, прежде чем выставлять его на продажу.",
+   "altEn": [
+    "We're thinking of having the whole house repainted before we put it on the market.",
+    "We're thinking about having the whole house repainted before we sell it."
+   ],
+   "blocks": [
+    {
+     "en": "We're thinking about",
+     "ru": "Мы думаем"
+    },
+    {
+     "en": "getting the whole house repainted",
+     "ru": "заказать покраску всего дома,"
+    },
+    {
+     "en": "before",
+     "ru": "прежде чем"
+    },
+    {
+     "en": "we put it on the market.",
+     "ru": "выставлять его на продажу."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "have-sb-do.01",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "My mom let me stay up late.",
+   "ru": "Мама разрешала мне не ложиться допоздна.",
+   "altEn": [
+    "My mom allowed me to stay up late.",
+    "My mother let me stay up late."
+   ],
+   "blocks": [
+    {
+     "en": "My mom",
+     "ru": "Мама"
+    },
+    {
+     "en": "let me",
+     "ru": "разрешала мне"
+    },
+    {
+     "en": "stay up late.",
+     "ru": "не ложиться допоздна."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "have-sb-do.02",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "The movie made me cry.",
+   "ru": "Этот фильм заставил меня плакать.",
+   "altEn": [
+    "That movie made me cry.",
+    "This movie made me cry."
+   ],
+   "blocks": [
+    {
+     "en": "The movie",
+     "ru": "Этот фильм"
+    },
+    {
+     "en": "made me",
+     "ru": "заставил меня"
+    },
+    {
+     "en": "cry.",
+     "ru": "плакать."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "have-sb-do.03",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "My boss had me rewrite the report.",
+   "ru": "Начальник велел мне переписать отчёт.",
+   "altEn": [
+    "My boss made me rewrite the report.",
+    "My boss told me to rewrite the report."
+   ],
+   "blocks": [
+    {
+     "en": "My boss",
+     "ru": "Начальник"
+    },
+    {
+     "en": "had me",
+     "ru": "велел мне"
+    },
+    {
+     "en": "rewrite the report.",
+     "ru": "переписать отчёт."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "have-sb-do.04",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "Let me know if you need anything.",
+   "ru": "Дай мне знать, если тебе что-нибудь понадобится.",
+   "altEn": [
+    "Let me know if there's anything you need.",
+    "Let me know if you need something."
+   ],
+   "blocks": [
+    {
+     "en": "Let me know",
+     "ru": "Дай мне знать,"
+    },
+    {
+     "en": "if you",
+     "ru": "если тебе"
+    },
+    {
+     "en": "need anything.",
+     "ru": "что-нибудь понадобится."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "have-sb-do.05",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "The flight attendant made us turn off our phones.",
+   "ru": "Бортпроводница заставила нас выключить телефоны.",
+   "altEn": [
+    "The flight attendant had us turn off our phones.",
+    "The flight attendant made us turn off our cell phones."
+   ],
+   "blocks": [
+    {
+     "en": "The flight attendant",
+     "ru": "Бортпроводница"
+    },
+    {
+     "en": "made us",
+     "ru": "заставила нас"
+    },
+    {
+     "en": "turn off our phones.",
+     "ru": "выключить телефоны."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "have-sb-do.06",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "Our manager doesn't let anyone leave before the meeting ends.",
+   "ru": "Наш менеджер никого не отпускает, пока совещание не закончится.",
+   "altEn": [
+    "Our manager doesn't let anybody leave before the meeting is over.",
+    "Our manager won't let anyone leave until the meeting is over."
+   ],
+   "blocks": [
+    {
+     "en": "Our manager",
+     "ru": "Наш менеджер"
+    },
+    {
+     "en": "doesn't let anyone",
+     "ru": "никого не отпускает,"
+    },
+    {
+     "en": "leave before",
+     "ru": "пока"
+    },
+    {
+     "en": "the meeting ends.",
+     "ru": "совещание не закончится."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "have-sb-do.07",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "Good teachers make students think for themselves instead of just memorizing facts.",
+   "ru": "Хорошие учителя заставляют учеников думать самостоятельно, а не просто зубрить факты.",
+   "altEn": [
+    "Good teachers make their students think for themselves instead of just memorizing facts.",
+    "Good teachers make students think on their own instead of just memorizing facts."
+   ],
+   "blocks": [
+    {
+     "en": "Good teachers",
+     "ru": "Хорошие учителя"
+    },
+    {
+     "en": "make students",
+     "ru": "заставляют учеников"
+    },
+    {
+     "en": "think for themselves",
+     "ru": "думать самостоятельно,"
+    },
+    {
+     "en": "instead of just memorizing facts.",
+     "ru": "а не просто зубрить факты."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "it-is-said-that.01",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "It is said that laughter is the best medicine.",
+   "ru": "Говорят, что смех — лучшее лекарство.",
+   "altEn": [
+    "Laughter is said to be the best medicine.",
+    "They say that laughter is the best medicine."
+   ],
+   "blocks": [
+    {
+     "en": "It is said",
+     "ru": "Говорят,"
+    },
+    {
+     "en": "that laughter",
+     "ru": "что смех —"
+    },
+    {
+     "en": "is the best medicine.",
+     "ru": "лучшее лекарство."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "it-is-said-that.02",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "Our new manager is said to be very strict.",
+   "ru": "Наш новый менеджер, говорят, очень строгий.",
+   "altEn": [
+    "It is said that our new manager is very strict.",
+    "They say our new manager is very strict."
+   ],
+   "blocks": [
+    {
+     "en": "Our new manager",
+     "ru": "Наш новый менеджер,"
+    },
+    {
+     "en": "is said",
+     "ru": "говорят,"
+    },
+    {
+     "en": "to be very strict.",
+     "ru": "очень строгий."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "it-is-said-that.03",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "New York is said to be the city that never sleeps.",
+   "ru": "Нью-Йорк, говорят, это город, который никогда не спит.",
+   "altEn": [
+    "It is said that New York is the city that never sleeps.",
+    "They say New York is the city that never sleeps."
+   ],
+   "blocks": [
+    {
+     "en": "New York is said",
+     "ru": "Нью-Йорк, говорят,"
+    },
+    {
+     "en": "to be",
+     "ru": "это"
+    },
+    {
+     "en": "the city that never sleeps.",
+     "ru": "город, который никогда не спит."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "it-is-said-that.04",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "The company is said to be hiring dozens of engineers this year.",
+   "ru": "Компания, говорят, нанимает десятки инженеров в этом году.",
+   "altEn": [
+    "It is said that the company is hiring dozens of engineers this year.",
+    "They say the company is hiring dozens of engineers this year."
+   ],
+   "blocks": [
+    {
+     "en": "The company",
+     "ru": "Компания,"
+    },
+    {
+     "en": "is said to be hiring",
+     "ru": "говорят, нанимает"
+    },
+    {
+     "en": "dozens of engineers",
+     "ru": "десятки инженеров"
+    },
+    {
+     "en": "this year.",
+     "ru": "в этом году."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "it-is-said-that.05",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "It is believed that regular walks improve your mood.",
+   "ru": "Считается, что регулярные прогулки улучшают настроение.",
+   "altEn": [
+    "Regular walks are believed to improve your mood.",
+    "It is believed that regular walks improve mood."
+   ],
+   "blocks": [
+    {
+     "en": "It is believed",
+     "ru": "Считается,"
+    },
+    {
+     "en": "that regular walks",
+     "ru": "что регулярные прогулки"
+    },
+    {
+     "en": "improve your mood.",
+     "ru": "улучшают настроение."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "it-is-said-that.06",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "This old trail is said to have been used by early settlers.",
+   "ru": "Эта старая тропа, говорят, использовалась первыми поселенцами.",
+   "altEn": [
+    "It is said that this old trail was used by early settlers.",
+    "It is said that early settlers used this old trail."
+   ],
+   "blocks": [
+    {
+     "en": "This old trail",
+     "ru": "Эта старая тропа,"
+    },
+    {
+     "en": "is said",
+     "ru": "говорят,"
+    },
+    {
+     "en": "to have been used",
+     "ru": "использовалась"
+    },
+    {
+     "en": "by early settlers.",
+     "ru": "первыми поселенцами."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "it-is-said-that.07",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "It is widely known that sleep affects memory, yet many people still sacrifice it for work.",
+   "ru": "Широко известно, что сон влияет на память, но многие люди всё равно жертвуют им ради работы.",
+   "altEn": [
+    "Sleep is widely known to affect memory, yet many people still sacrifice it for work.",
+    "It is widely known that sleep affects memory, but many people still sacrifice it for work."
+   ],
+   "blocks": [
+    {
+     "en": "It is widely known",
+     "ru": "Широко известно,"
+    },
+    {
+     "en": "that sleep affects memory,",
+     "ru": "что сон влияет на память,"
+    },
+    {
+     "en": "yet many people",
+     "ru": "но многие люди"
+    },
+    {
+     "en": "still sacrifice it for work.",
+     "ru": "всё равно жертвуют им ради работы."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "passive-simple.t1",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "base": "A ball broke the window yesterday.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение пассивным и сохраните исполнителя через by.",
+     "answers": [
+      "The window was broken by a ball yesterday.",
+      "Yesterday the window was broken by a ball."
+     ],
+     "explainRu": "Объект становится подлежащим, глагол — was + V3 (broken), исполнитель вводится через by."
+    },
+    {
+     "instructionRu": "Теперь уберите исполнителя: он неважен.",
+     "answers": [
+      "The window was broken yesterday.",
+      "Yesterday the window was broken."
+     ],
+     "explainRu": "Если исполнитель неважен, часть с by просто опускаем."
+    },
+    {
+     "instructionRu": "Настоящее время: «Someone cleans the windows every week.» Сделайте пассив.",
+     "answers": [
+      "The windows are cleaned every week.",
+      "The windows get cleaned every week.",
+      "Every week the windows are cleaned."
+     ],
+     "explainRu": "Для настоящего времени be в форме is / are: windows — множественное число, значит are cleaned."
+    },
+    {
+     "instructionRu": "Сделайте это предложение отрицательным: окна не моют каждую неделю.",
+     "answers": [
+      "The windows aren't cleaned every week.",
+      "The windows are not cleaned every week.",
+      "The windows don't get cleaned every week.",
+      "The windows do not get cleaned every week."
+     ],
+     "explainRu": "Not ставим после be: aren't cleaned."
+    }
+   ]
+  },
+  {
+   "id": "get-something-done.t1",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "base": "A mechanic fixed my car.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что вы заказали ремонт: I had... (my car — fixed).",
+     "answers": [
+      "I had my car fixed.",
+      "I got my car fixed.",
+      "I had my car fixed by a mechanic.",
+      "I got my car fixed by a mechanic."
+     ],
+     "explainRu": "had + предмет + V3: вы не чинили сами, это сделал мастер."
+    },
+    {
+     "instructionRu": "Теперь будущее: завтра вы отдаёте машину в ремонт.",
+     "answers": [
+      "I'm getting my car fixed tomorrow.",
+      "I'm having my car fixed tomorrow.",
+      "I will have my car fixed tomorrow.",
+      "I'm going to get my car fixed tomorrow.",
+      "I'm going to have my car fixed tomorrow.",
+      "Tomorrow I'm getting my car fixed."
+     ],
+     "explainRu": "Запланированное: be getting / having + предмет + V3."
+    },
+    {
+     "instructionRu": "Задайте вопрос: вы уже отдали машину в ремонт? (Have you...)",
+     "answers": [
+      "Have you had your car fixed yet?",
+      "Have you gotten your car fixed yet?",
+      "Have you had your car fixed?",
+      "Have you gotten your car fixed?"
+     ],
+     "explainRu": "Present perfect: have you had / gotten + предмет + V3."
+    },
+    {
+     "instructionRu": "Отрицание: «Я не стригся уже год» (hair cut).",
+     "answers": [
+      "I haven't had my hair cut for a year.",
+      "I haven't had my hair cut in a year.",
+      "I haven't gotten my hair cut in a year.",
+      "I haven't gotten my hair cut for a year."
+     ],
+     "explainRu": "Haven't had my hair cut — полная конструкция в present perfect с for / in."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "passive-simple.q1",
+   "en": "What is your hometown known for?",
+   "sampleAnswers": [
+    "My hometown is known for its old churches and a big river.",
+    "It was founded in the 1700s, and it is visited by many tourists every summer."
+   ],
+   "targets": [
+    "passive-simple"
+   ]
+  },
+  {
+   "id": "passive-perfect-modal.q1",
+   "en": "Has anything been fixed or changed in your home lately?",
+   "sampleAnswers": [
+    "The bathroom sink has been fixed, but the windows still have to be replaced.",
+    "The old carpet has been removed, and the floor can be painted now."
+   ],
+   "targets": [
+    "passive-perfect-modal"
+   ]
+  },
+  {
+   "id": "get-something-done.q1",
+   "en": "What do you pay other people to do for you?",
+   "sampleAnswers": [
+    "I get my car washed every two weeks.",
+    "I usually have my hair cut by the same barber."
+   ],
+   "targets": [
+    "get-something-done"
+   ]
+  },
+  {
+   "id": "have-sb-do.q1",
+   "en": "Did your parents let you do whatever you wanted when you were a kid?",
+   "sampleAnswers": [
+    "No, my parents didn't let me stay out late.",
+    "They made me finish my homework before I could play."
+   ],
+   "targets": [
+    "have-sb-do"
+   ]
+  },
+  {
+   "id": "it-is-said-that.q1",
+   "en": "What do people say about the winters in your city?",
+   "sampleAnswers": [
+    "Winters in my city are said to be the coldest in the region.",
+    "It is known that the river freezes every January."
+   ],
+   "targets": [
+    "it-is-said-that"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "passive-simple.s1",
+   "ru": "Расскажите о достопримечательности или здании в вашем городе: когда его построили, кто им пользуется, что там проводят. Используйте пассив: was built, is visited, is used.",
+   "targets": [
+    "passive-simple"
+   ]
+  },
+  {
+   "id": "get-something-done.s1",
+   "ru": "Расскажите, что вы обычно заказываете у мастеров и специалистов вместо того, чтобы делать самому: стрижка, ремонт, уборка, налоги. Используйте have / get + предмет + V3.",
+   "targets": [
+    "get-something-done"
+   ]
+  },
+  {
+   "id": "have-sb-do.s1",
+   "ru": "Расскажите о строгом начальнике, учителе или тренере: что он заставлял вас делать и что разрешал. Используйте made me, let me, had me.",
+   "targets": [
+    "have-sb-do"
+   ]
+  },
+  {
+   "id": "it-is-said-that.s1",
+   "ru": "Расскажите о легенде, примете или слухе, который известен в вашем городе или стране. Используйте It is said that... или ... is said to be.",
+   "targets": [
+    "it-is-said-that"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1288 @@
+{
+ "constructions": [
+  {
+   "id": "although-despite",
+   "pattern": "although / despite / in spite of",
+   "meaningRu": "уступка: несмотря на что-то, всё же",
+   "explainRu": "Although (even though) + целое предложение: Although it was raining, we went out. Despite / in spite of + существительное или V-ing: Despite the rain, we went out. Если нужно предложение, добавляем the fact that: Despite the fact that it was raining. Либо although, либо but, вместе они не употребляются.",
+   "ruPitfall": "Калькируют «хотя..., но...»: \"Although it was cold, but we went out\" — лишнее but. Говорят \"despite of\" (of нужен только в in spite of). Ставят после despite целое предложение: \"Despite it was cold\" — нужно Despite the cold или Although it was cold.",
+   "confusedWith": [],
+   "prereq": [],
+   "tags": [
+    "linking",
+    "contrast"
+   ],
+   "unit": 12
+  },
+  {
+   "id": "in-order-to",
+   "pattern": "in order to / so as to / so that",
+   "meaningRu": "цель действия: чтобы, для того чтобы",
+   "explainRu": "In order to / so as to + V (без подлежащего): I left early in order to avoid traffic. Отрицание: in order not to / so as not to. So that + подлежащее и глагол (часто can, could, would): I left early so that I could avoid traffic. В разговоре чаще просто to + V.",
+   "ruPitfall": "Переводят «чтобы» как for: \"I use an app for to learn words\", \"for learning\". Нужно to learn или in order to learn. После so that обязательно подлежащее: so that I can learn, а не \"so that to learn\".",
+   "confusedWith": [
+    "so-such-enough"
+   ],
+   "prereq": [],
+   "tags": [
+    "linking",
+    "purpose"
+   ],
+   "unit": 12
+  },
+  {
+   "id": "the-more-the-more",
+   "pattern": "the + comparative, the + comparative",
+   "meaningRu": "«чем больше..., тем больше...»: две вещи меняются вместе",
+   "explainRu": "В обеих частях стоит the + сравнительная степень: The more you practice, the better you get. После каждого the идёт обычный порядок слов: подлежащее и глагол. Можно коротко, без глаголов: The sooner, the better. Слова then и than здесь не нужны.",
+   "ruPitfall": "Забывают the и ставят then: \"More you practice, then better you get\". Нужно The more you practice, the better you get. Ещё путают сравнительную степень с превосходной: \"the most you practice\".",
+   "confusedWith": [],
+   "prereq": [],
+   "tags": [
+    "comparison",
+    "linking"
+   ],
+   "unit": 12
+  },
+  {
+   "id": "opinion-phrases",
+   "pattern": "I'd say / as far as I'm concerned / it seems to me",
+   "meaningRu": "мягко высказать мнение, не звуча слишком резко",
+   "explainRu": "Фразы I'd say, it seems to me, as far as I'm concerned (и in my opinion) смягчают мнение и звучат естественнее, чем голое I think. После них идёт обычное предложение: I'd say it's too expensive. As far as I'm concerned значит «по моему мнению, для меня». Фраза стоит в начале или в конце предложения.",
+   "ruPitfall": "Переводят «по-моему» дословно: \"by my opinion\", \"according to me\" — нужно in my opinion или I'd say. Теряют глагол: \"As far as I concerned\" вместо As far as I'm concerned.",
+   "confusedWith": [],
+   "prereq": [],
+   "tags": [
+    "opinion",
+    "speech"
+   ],
+   "unit": 12
+  },
+  {
+   "id": "so-such-enough",
+   "pattern": "so / such / enough / too",
+   "meaningRu": "степень качества: так, такой, достаточно, слишком",
+   "explainRu": "So + прилагательное или наречие: so tired. Such + a / an + (прилагательное) + существительное: such a long day. Enough стоит после прилагательного (warm enough), но перед существительным (enough time). Too + прилагательное = слишком (плохо): too expensive; too ... to + V.",
+   "ruPitfall": "Путают so и such: \"It was so a long day\" — нужно such a long day или so long. Ставят enough перед прилагательным: \"enough warm\" вместо warm enough. Говорят \"too much tired\" — нужно too tired.",
+   "confusedWith": [
+    "in-order-to"
+   ],
+   "prereq": [],
+   "tags": [
+    "degree",
+    "linking"
+   ],
+   "unit": 12
+  }
+ ],
+ "examples": [
+  {
+   "id": "although-despite.01",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Although it was cold, we went for a walk.",
+   "ru": "Хотя было холодно, мы пошли погулять.",
+   "altEn": [
+    "We went for a walk although it was cold.",
+    "Even though it was cold, we went for a walk.",
+    "Despite the cold, we went for a walk."
+   ],
+   "blocks": [
+    {
+     "en": "Although it was cold,",
+     "ru": "Хотя было холодно,"
+    },
+    {
+     "en": "we went",
+     "ru": "мы пошли"
+    },
+    {
+     "en": "for a walk.",
+     "ru": "погулять."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "although-despite.02",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Despite the rain, we had a great time.",
+   "ru": "Несмотря на дождь, мы отлично провели время.",
+   "altEn": [
+    "In spite of the rain, we had a great time.",
+    "We had a great time despite the rain.",
+    "Although it was raining, we had a great time."
+   ],
+   "blocks": [
+    {
+     "en": "Despite",
+     "ru": "Несмотря на"
+    },
+    {
+     "en": "the rain,",
+     "ru": "дождь,"
+    },
+    {
+     "en": "we had a great time.",
+     "ru": "мы отлично провели время."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "although-despite.03",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Although he was sick, he came to work.",
+   "ru": "Хотя он болел, он пришёл на работу.",
+   "altEn": [
+    "He came to work although he was sick.",
+    "Even though he was sick, he came to work.",
+    "Despite being sick, he came to work."
+   ],
+   "blocks": [
+    {
+     "en": "Although he was sick,",
+     "ru": "Хотя он болел,"
+    },
+    {
+     "en": "he came",
+     "ru": "он пришёл"
+    },
+    {
+     "en": "to work.",
+     "ru": "на работу."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "although-despite.04",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Despite the long line, we got into the museum in ten minutes.",
+   "ru": "Несмотря на длинную очередь, мы попали в музей за десять минут.",
+   "altEn": [
+    "In spite of the long line, we got into the museum in ten minutes.",
+    "Although the line was long, we got into the museum in ten minutes."
+   ],
+   "blocks": [
+    {
+     "en": "Despite the long line,",
+     "ru": "Несмотря на длинную очередь,"
+    },
+    {
+     "en": "we got into the museum",
+     "ru": "мы попали в музей"
+    },
+    {
+     "en": "in ten minutes.",
+     "ru": "за десять минут."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "although-despite.05",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "She kept running despite the pain in her knee.",
+   "ru": "Она продолжала бежать, несмотря на боль в колене.",
+   "altEn": [
+    "In spite of the pain in her knee, she kept running.",
+    "Despite the pain in her knee, she kept running.",
+    "She kept running although her knee hurt."
+   ],
+   "blocks": [
+    {
+     "en": "She kept running",
+     "ru": "Она продолжала бежать,"
+    },
+    {
+     "en": "despite",
+     "ru": "несмотря на"
+    },
+    {
+     "en": "the pain in her knee.",
+     "ru": "боль в колене."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "although-despite.06",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Although tipping feels strange to many visitors, it is expected in American restaurants.",
+   "ru": "Хотя чаевые кажутся странными многим приезжим, их принято оставлять в американских ресторанах.",
+   "altEn": [
+    "Tipping is expected in American restaurants, although it feels strange to many visitors.",
+    "Even though tipping feels strange to many visitors, it is expected in American restaurants."
+   ],
+   "blocks": [
+    {
+     "en": "Although tipping feels strange",
+     "ru": "Хотя чаевые кажутся странными"
+    },
+    {
+     "en": "to many visitors,",
+     "ru": "многим приезжим,"
+    },
+    {
+     "en": "it is expected",
+     "ru": "их принято оставлять"
+    },
+    {
+     "en": "in American restaurants.",
+     "ru": "в американских ресторанах."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "although-despite.07",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Although remote work saves time and money, I still believe that teams work better in person.",
+   "ru": "Хотя удалённая работа экономит время и деньги, я всё же считаю, что команды лучше работают вживую.",
+   "altEn": [
+    "I still believe teams work better in person, although remote work saves time and money.",
+    "Even though remote work saves time and money, I still believe teams work better in person."
+   ],
+   "blocks": [
+    {
+     "en": "Although remote work saves time and money,",
+     "ru": "Хотя удалённая работа экономит время и деньги,"
+    },
+    {
+     "en": "I still believe",
+     "ru": "я всё же считаю,"
+    },
+    {
+     "en": "that teams work better",
+     "ru": "что команды лучше работают"
+    },
+    {
+     "en": "in person.",
+     "ru": "вживую."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "in-order-to.01",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "I set an alarm in order to wake up early.",
+   "ru": "Я завожу будильник, чтобы рано проснуться.",
+   "altEn": [
+    "I set an alarm to wake up early.",
+    "I set an alarm so as to wake up early.",
+    "I set an alarm so that I can wake up early."
+   ],
+   "blocks": [
+    {
+     "en": "I set an alarm",
+     "ru": "Я завожу будильник,"
+    },
+    {
+     "en": "in order to",
+     "ru": "чтобы"
+    },
+    {
+     "en": "wake up early.",
+     "ru": "рано проснуться."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "in-order-to.02",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "I'm calling in order to confirm the meeting.",
+   "ru": "Я звоню, чтобы подтвердить встречу.",
+   "altEn": [
+    "I'm calling to confirm the meeting.",
+    "I am calling so as to confirm the meeting.",
+    "I'm calling so that I can confirm the meeting."
+   ],
+   "blocks": [
+    {
+     "en": "I'm calling",
+     "ru": "Я звоню,"
+    },
+    {
+     "en": "in order to",
+     "ru": "чтобы"
+    },
+    {
+     "en": "confirm the meeting.",
+     "ru": "подтвердить встречу."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "in-order-to.03",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "We left early so that we wouldn't miss the train.",
+   "ru": "Мы вышли пораньше, чтобы не опоздать на поезд.",
+   "altEn": [
+    "We left early in order not to miss the train.",
+    "We left early so as not to miss the train.",
+    "We left early so we wouldn't miss the train.",
+    "We left early to avoid missing the train."
+   ],
+   "blocks": [
+    {
+     "en": "We left early",
+     "ru": "Мы вышли пораньше,"
+    },
+    {
+     "en": "so that",
+     "ru": "чтобы"
+    },
+    {
+     "en": "we wouldn't miss the train.",
+     "ru": "не опоздать на поезд."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "in-order-to.04",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "Many Americans take a second job in order to pay off their student loans.",
+   "ru": "Многие американцы берут вторую работу, чтобы выплатить студенческие кредиты.",
+   "altEn": [
+    "Many Americans take a second job so that they can pay off their student loans.",
+    "Many Americans take a second job so as to pay off their student loans.",
+    "Many Americans work a second job to pay off their student loans."
+   ],
+   "blocks": [
+    {
+     "en": "Many Americans take a second job",
+     "ru": "Многие американцы берут вторую работу,"
+    },
+    {
+     "en": "in order to",
+     "ru": "чтобы"
+    },
+    {
+     "en": "pay off their student loans.",
+     "ru": "выплатить студенческие кредиты."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "in-order-to.05",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "We use a shared calendar so that everyone knows the schedule.",
+   "ru": "Мы пользуемся общим календарём, чтобы все знали расписание.",
+   "altEn": [
+    "We use a shared calendar so everyone knows the schedule.",
+    "We use a shared calendar so that everybody knows the schedule.",
+    "We use a shared calendar in order for everyone to know the schedule."
+   ],
+   "blocks": [
+    {
+     "en": "We use a shared calendar",
+     "ru": "Мы пользуемся общим календарём,"
+    },
+    {
+     "en": "so that everyone",
+     "ru": "чтобы все"
+    },
+    {
+     "en": "knows the schedule.",
+     "ru": "знали расписание."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "in-order-to.06",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "He practices every day in order to improve his technique before the competition.",
+   "ru": "Он тренируется каждый день, чтобы улучшить технику к соревнованиям.",
+   "altEn": [
+    "He practices every day to improve his technique before the competition.",
+    "He practices every day so as to improve his technique before the competition.",
+    "He practices every day so that he can improve his technique before the competition."
+   ],
+   "blocks": [
+    {
+     "en": "He practices every day",
+     "ru": "Он тренируется каждый день,"
+    },
+    {
+     "en": "in order to",
+     "ru": "чтобы"
+    },
+    {
+     "en": "improve his technique",
+     "ru": "улучшить технику"
+    },
+    {
+     "en": "before the competition.",
+     "ru": "к соревнованиям."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "in-order-to.07",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "She spoke quietly so as not to wake the baby, who had finally fallen asleep.",
+   "ru": "Она говорила тихо, чтобы не разбудить ребёнка, который наконец уснул.",
+   "altEn": [
+    "She spoke quietly in order not to wake the baby, who had finally fallen asleep.",
+    "She spoke quietly so that she wouldn't wake the baby, who had finally fallen asleep.",
+    "She spoke quietly so she wouldn't wake the baby, who had finally fallen asleep."
+   ],
+   "blocks": [
+    {
+     "en": "She spoke quietly",
+     "ru": "Она говорила тихо,"
+    },
+    {
+     "en": "so as not to",
+     "ru": "чтобы не"
+    },
+    {
+     "en": "wake the baby,",
+     "ru": "разбудить ребёнка,"
+    },
+    {
+     "en": "who had finally fallen asleep.",
+     "ru": "который наконец уснул."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  },
+  {
+   "id": "the-more-the-more.01",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The sooner, the better.",
+   "ru": "Чем скорее, тем лучше.",
+   "altEn": [
+    "The earlier, the better.",
+    "The quicker, the better."
+   ],
+   "blocks": [
+    {
+     "en": "The sooner,",
+     "ru": "Чем скорее,"
+    },
+    {
+     "en": "the better.",
+     "ru": "тем лучше."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "the-more-the-more.02",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The more I practice, the better I get.",
+   "ru": "Чем больше я практикуюсь, тем лучше у меня получается.",
+   "altEn": [
+    "The more I practice, the better I become."
+   ],
+   "blocks": [
+    {
+     "en": "The more I practice,",
+     "ru": "Чем больше я практикуюсь,"
+    },
+    {
+     "en": "the better",
+     "ru": "тем лучше"
+    },
+    {
+     "en": "I get.",
+     "ru": "у меня получается."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "the-more-the-more.03",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The longer I wait, the more nervous I feel.",
+   "ru": "Чем дольше я жду, тем сильнее я нервничаю.",
+   "altEn": [
+    "The longer I wait, the more nervous I get.",
+    "The longer I wait, the more nervous I become."
+   ],
+   "blocks": [
+    {
+     "en": "The longer I wait,",
+     "ru": "Чем дольше я жду,"
+    },
+    {
+     "en": "the more nervous",
+     "ru": "тем сильнее"
+    },
+    {
+     "en": "I feel.",
+     "ru": "я нервничаю."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "the-more-the-more.04",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The more I run, the more energy I have.",
+   "ru": "Чем больше я бегаю, тем больше у меня энергии.",
+   "altEn": [
+    "The more I run, the more energy I seem to have.",
+    "The more I run, the more energetic I feel."
+   ],
+   "blocks": [
+    {
+     "en": "The more I run,",
+     "ru": "Чем больше я бегаю,"
+    },
+    {
+     "en": "the more energy",
+     "ru": "тем больше"
+    },
+    {
+     "en": "I have.",
+     "ru": "у меня энергии."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "the-more-the-more.05",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The better you prepare, the less nervous you'll feel during the presentation.",
+   "ru": "Чем лучше вы подготовитесь, тем меньше будете волноваться на презентации.",
+   "altEn": [
+    "The more you prepare, the less nervous you'll feel during the presentation.",
+    "The more you prepare, the less stressed you will feel during the presentation."
+   ],
+   "blocks": [
+    {
+     "en": "The better you prepare,",
+     "ru": "Чем лучше вы подготовитесь,"
+    },
+    {
+     "en": "the less nervous",
+     "ru": "тем меньше"
+    },
+    {
+     "en": "you'll feel",
+     "ru": "будете волноваться"
+    },
+    {
+     "en": "during the presentation.",
+     "ru": "на презентации."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "the-more-the-more.06",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The higher the rent gets, the fewer people can afford to live downtown.",
+   "ru": "Чем выше арендная плата, тем меньше людей могут себе позволить жить в центре.",
+   "altEn": [
+    "The higher the rent goes, the fewer people can afford to live downtown.",
+    "The higher the rent is, the fewer people can afford to live downtown."
+   ],
+   "blocks": [
+    {
+     "en": "The higher the rent gets,",
+     "ru": "Чем выше арендная плата,"
+    },
+    {
+     "en": "the fewer people",
+     "ru": "тем меньше людей"
+    },
+    {
+     "en": "can afford",
+     "ru": "могут себе позволить"
+    },
+    {
+     "en": "to live downtown.",
+     "ru": "жить в центре."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "the-more-the-more.07",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The more I think about it, the less I believe that social media brings us closer.",
+   "ru": "Чем больше я об этом думаю, тем меньше верю, что соцсети сближают нас.",
+   "altEn": [
+    "The more I think about it, the less I believe social media brings us closer.",
+    "The more I think about it, the less I believe that social media makes us closer."
+   ],
+   "blocks": [
+    {
+     "en": "The more I think about it,",
+     "ru": "Чем больше я об этом думаю,"
+    },
+    {
+     "en": "the less I believe",
+     "ru": "тем меньше верю,"
+    },
+    {
+     "en": "that social media",
+     "ru": "что соцсети"
+    },
+    {
+     "en": "brings us closer.",
+     "ru": "сближают нас."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "opinion-phrases.01",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "I'd say it's too expensive.",
+   "ru": "Я бы сказал, что это слишком дорого.",
+   "altEn": [
+    "I'd say that it's too expensive.",
+    "It's too expensive, I'd say.",
+    "I would say that it's too expensive."
+   ],
+   "blocks": [
+    {
+     "en": "I'd say",
+     "ru": "Я бы сказал,"
+    },
+    {
+     "en": "it's too expensive.",
+     "ru": "что это слишком дорого."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "opinion-phrases.02",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "It seems to me that you're working too hard.",
+   "ru": "Мне кажется, что ты работаешь слишком много.",
+   "altEn": [
+    "It seems to me you are working too hard.",
+    "It seems to me that you work too hard.",
+    "I'd say you're working too hard."
+   ],
+   "blocks": [
+    {
+     "en": "It seems to me",
+     "ru": "Мне кажется,"
+    },
+    {
+     "en": "that you're working",
+     "ru": "что ты работаешь"
+    },
+    {
+     "en": "too hard.",
+     "ru": "слишком много."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "opinion-phrases.03",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "As far as I'm concerned, the project is on track.",
+   "ru": "С моей точки зрения, проект идёт по плану.",
+   "altEn": [
+    "As far as I am concerned, the project is on schedule.",
+    "The project is on track as far as I'm concerned.",
+    "As far as I'm concerned, the project is on schedule."
+   ],
+   "blocks": [
+    {
+     "en": "As far as I'm concerned,",
+     "ru": "С моей точки зрения,"
+    },
+    {
+     "en": "the project",
+     "ru": "проект"
+    },
+    {
+     "en": "is on track.",
+     "ru": "идёт по плану."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "opinion-phrases.04",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "I'd say the new menu is better than the old one.",
+   "ru": "По-моему, новое меню лучше, чем старое.",
+   "altEn": [
+    "It seems to me the new menu is better than the old one.",
+    "In my opinion, the new menu is better than the old one."
+   ],
+   "blocks": [
+    {
+     "en": "I'd say",
+     "ru": "По-моему,"
+    },
+    {
+     "en": "the new menu",
+     "ru": "новое меню"
+    },
+    {
+     "en": "is better",
+     "ru": "лучше,"
+    },
+    {
+     "en": "than the old one.",
+     "ru": "чем старое."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "opinion-phrases.05",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "It seems to me that we need more time for testing.",
+   "ru": "Мне кажется, нам нужно больше времени на тестирование.",
+   "altEn": [
+    "I'd say we need more time for testing.",
+    "It seems to me we need more time for testing."
+   ],
+   "blocks": [
+    {
+     "en": "It seems to me",
+     "ru": "Мне кажется,"
+    },
+    {
+     "en": "that we need",
+     "ru": "нам нужно"
+    },
+    {
+     "en": "more time",
+     "ru": "больше времени"
+    },
+    {
+     "en": "for testing.",
+     "ru": "на тестирование."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "opinion-phrases.06",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "I'd say a car is a necessity in most American suburbs, not a luxury.",
+   "ru": "Я бы сказал, что машина — необходимость в большинстве американских пригородов, а не роскошь.",
+   "altEn": [
+    "It seems to me a car is a necessity in most American suburbs, not a luxury.",
+    "As far as I'm concerned, a car is a necessity in most American suburbs, not a luxury."
+   ],
+   "blocks": [
+    {
+     "en": "I'd say",
+     "ru": "Я бы сказал,"
+    },
+    {
+     "en": "a car is a necessity",
+     "ru": "что машина — необходимость"
+    },
+    {
+     "en": "in most American suburbs,",
+     "ru": "в большинстве американских пригородов,"
+    },
+    {
+     "en": "not a luxury.",
+     "ru": "а не роскошь."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "opinion-phrases.07",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "It seems to me that people feel lonelier today, even though we can connect so easily.",
+   "ru": "Мне кажется, что люди сегодня чувствуют себя более одинокими, хотя связаться так легко.",
+   "altEn": [
+    "I'd say people feel lonelier today, even though it's so easy to connect.",
+    "As far as I can tell, people feel lonelier today, even though we can connect so easily."
+   ],
+   "blocks": [
+    {
+     "en": "It seems to me",
+     "ru": "Мне кажется,"
+    },
+    {
+     "en": "that people feel lonelier today,",
+     "ru": "что люди сегодня чувствуют себя более одинокими,"
+    },
+    {
+     "en": "even though",
+     "ru": "хотя"
+    },
+    {
+     "en": "we can connect so easily.",
+     "ru": "связаться так легко."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "so-such-enough.01",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "I'm so tired today.",
+   "ru": "Я так устал сегодня.",
+   "altEn": [
+    "I am so tired today.",
+    "Today I'm so tired."
+   ],
+   "blocks": [
+    {
+     "en": "I'm so tired",
+     "ru": "Я так устал"
+    },
+    {
+     "en": "today.",
+     "ru": "сегодня."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "so-such-enough.02",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "That was such a good movie!",
+   "ru": "Это был такой хороший фильм!",
+   "altEn": [
+    "That movie was so good!",
+    "That was such a great movie!"
+   ],
+   "blocks": [
+    {
+     "en": "That was",
+     "ru": "Это был"
+    },
+    {
+     "en": "such a good",
+     "ru": "такой хороший"
+    },
+    {
+     "en": "movie!",
+     "ru": "фильм!"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "so-such-enough.03",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "It's too cold to go swimming.",
+   "ru": "Слишком холодно, чтобы плавать.",
+   "altEn": [
+    "It's too cold for swimming.",
+    "It is too cold to swim."
+   ],
+   "blocks": [
+    {
+     "en": "It's too cold",
+     "ru": "Слишком холодно,"
+    },
+    {
+     "en": "to go swimming.",
+     "ru": "чтобы плавать."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "so-such-enough.04",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "Do we have enough time to finish before noon?",
+   "ru": "У нас есть достаточно времени, чтобы закончить до полудня?",
+   "altEn": [
+    "Do we have enough time to finish by noon?",
+    "Is there enough time to finish before noon?"
+   ],
+   "blocks": [
+    {
+     "en": "Do we have",
+     "ru": "У нас есть"
+    },
+    {
+     "en": "enough time",
+     "ru": "достаточно времени,"
+    },
+    {
+     "en": "to finish",
+     "ru": "чтобы закончить"
+    },
+    {
+     "en": "before noon?",
+     "ru": "до полудня?"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "so-such-enough.05",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "The conference room isn't big enough for the whole team.",
+   "ru": "Конференц-зал недостаточно большой для всей команды.",
+   "altEn": [
+    "The conference room is not large enough for the whole team.",
+    "The conference room isn't big enough to fit the whole team."
+   ],
+   "blocks": [
+    {
+     "en": "The conference room",
+     "ru": "Конференц-зал"
+    },
+    {
+     "en": "isn't big enough",
+     "ru": "недостаточно большой"
+    },
+    {
+     "en": "for the whole team.",
+     "ru": "для всей команды."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "so-such-enough.06",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "Rent in San Francisco is so high that many people can't afford to live there.",
+   "ru": "Аренда в Сан-Франциско такая высокая, что многие не могут себе позволить жить там.",
+   "altEn": [
+    "Rent in San Francisco is so expensive that many people can't afford to live there.",
+    "Rent in San Francisco is so high that many people can't afford to live in the city."
+   ],
+   "blocks": [
+    {
+     "en": "Rent in San Francisco is so high",
+     "ru": "Аренда в Сан-Франциско такая высокая,"
+    },
+    {
+     "en": "that many people",
+     "ru": "что многие"
+    },
+    {
+     "en": "can't afford",
+     "ru": "не могут себе позволить"
+    },
+    {
+     "en": "to live there.",
+     "ru": "жить там."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "so-such-enough.07",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "Phones are such a big part of life that it's hard to imagine living without them.",
+   "ru": "Телефоны стали такой важной частью жизни, что трудно представить жизнь без них.",
+   "altEn": [
+    "Phones are so important in our lives that it's hard to imagine living without them.",
+    "Phones are such a big part of our lives that it's hard to imagine living without them."
+   ],
+   "blocks": [
+    {
+     "en": "Phones are such a big part of life",
+     "ru": "Телефоны стали такой важной частью жизни,"
+    },
+    {
+     "en": "that it's hard",
+     "ru": "что трудно"
+    },
+    {
+     "en": "to imagine",
+     "ru": "представить"
+    },
+    {
+     "en": "living without them.",
+     "ru": "жизнь без них."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "although-despite.t1",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "base": "It was raining. We went to the park.",
+   "steps": [
+    {
+     "instructionRu": "Соедините предложения через although.",
+     "answers": [
+      "Although it was raining, we went to the park.",
+      "We went to the park although it was raining.",
+      "Even though it was raining, we went to the park.",
+      "We went to the park even though it was raining."
+     ],
+     "explainRu": "Although + целое предложение; but после него не нужен."
+    },
+    {
+     "instructionRu": "Теперь замените although на despite (the rain).",
+     "answers": [
+      "Despite the rain, we went to the park.",
+      "We went to the park despite the rain.",
+      "In spite of the rain, we went to the park.",
+      "We went to the park in spite of the rain."
+     ],
+     "explainRu": "Despite / in spite of + существительное, а не целое предложение."
+    },
+    {
+     "instructionRu": "Новая пара: He was tired. He worked all night. Соедините через despite + being.",
+     "answers": [
+      "Despite being tired, he worked all night.",
+      "He worked all night despite being tired.",
+      "In spite of being tired, he worked all night.",
+      "He worked all night in spite of being tired."
+     ],
+     "explainRu": "После despite может стоять V-ing: despite being tired."
+    },
+    {
+     "instructionRu": "Ту же пару соедините через despite the fact that.",
+     "answers": [
+      "Despite the fact that he was tired, he worked all night.",
+      "He worked all night despite the fact that he was tired.",
+      "In spite of the fact that he was tired, he worked all night.",
+      "He worked all night in spite of the fact that he was tired."
+     ],
+     "explainRu": "Если после despite нужно целое предложение, добавляем the fact that."
+    }
+   ]
+  },
+  {
+   "id": "so-such-enough.t1",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "base": "The soup is hot. I can't eat it.",
+   "steps": [
+    {
+     "instructionRu": "Соедините через too ... to.",
+     "answers": [
+      "The soup is too hot to eat.",
+      "The soup is too hot for me to eat."
+     ],
+     "explainRu": "Too + прилагательное + to V: «слишком..., чтобы...»."
+    },
+    {
+     "instructionRu": "Суп остыл: скажите, что он достаточно прохладный, чтобы его есть (cool).",
+     "answers": [
+      "The soup is cool enough to eat.",
+      "The soup is cool enough for me to eat."
+     ],
+     "explainRu": "Enough ставим после прилагательного: cool enough."
+    },
+    {
+     "instructionRu": "Через so ... that: «Было так жарко, что мы остались дома».",
+     "answers": [
+      "It was so hot that we stayed home.",
+      "It was so hot we stayed home.",
+      "It was so hot that we stayed at home."
+     ],
+     "explainRu": "So + прилагательное + that + результат."
+    },
+    {
+     "instructionRu": "Через such: «Это был такой жаркий день, что мы остались дома».",
+     "answers": [
+      "It was such a hot day that we stayed home.",
+      "It was such a hot day we stayed home.",
+      "It was such a hot day that we stayed at home."
+     ],
+     "explainRu": "Such + a + прилагательное + существительное (a hot day)."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "although-despite.q1",
+   "en": "Tell me about a time when you did something even though it was hard.",
+   "sampleAnswers": [
+    "Although I was very tired, I finished my work last night.",
+    "Despite the bad weather, we went hiking last weekend."
+   ],
+   "targets": [
+    "although-despite"
+   ]
+  },
+  {
+   "id": "in-order-to.q1",
+   "en": "Why are you learning English?",
+   "sampleAnswers": [
+    "I'm learning English in order to get a better job.",
+    "I study every day so that I can talk to my colleagues in English."
+   ],
+   "targets": [
+    "in-order-to"
+   ]
+  },
+  {
+   "id": "the-more-the-more.q1",
+   "en": "What gets easier or better the more you do it?",
+   "sampleAnswers": [
+    "The more I speak English, the easier it gets.",
+    "The more I cook, the better my dinners are."
+   ],
+   "targets": [
+    "the-more-the-more"
+   ]
+  },
+  {
+   "id": "opinion-phrases.q1",
+   "en": "What do you think about working from home?",
+   "sampleAnswers": [
+    "I'd say it's great for focus, but it can feel lonely.",
+    "As far as I'm concerned, it saves a lot of time."
+   ],
+   "targets": [
+    "opinion-phrases"
+   ]
+  },
+  {
+   "id": "so-such-enough.q1",
+   "en": "How was your day yesterday?",
+   "sampleAnswers": [
+    "It was such a busy day that I forgot to eat lunch.",
+    "I was so tired that I fell asleep at nine."
+   ],
+   "targets": [
+    "so-such-enough"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "although-despite.s1",
+   "ru": "Расскажите о случае, когда вы сделали что-то, несмотря на трудности: погоду, усталость, страх. Используйте although и despite.",
+   "targets": [
+    "although-despite"
+   ]
+  },
+  {
+   "id": "in-order-to.s1",
+   "ru": "Расскажите, что вы делаете, чтобы улучшить свой английский или другие навыки, и зачем. Используйте in order to, so that.",
+   "targets": [
+    "in-order-to"
+   ]
+  },
+  {
+   "id": "opinion-phrases.s1",
+   "ru": "Выскажите мнение: где лучше жить, в большом городе или в небольшом городке. Используйте I'd say, it seems to me, as far as I'm concerned.",
+   "targets": [
+    "opinion-phrases"
+   ]
+  }
+ ]
+}

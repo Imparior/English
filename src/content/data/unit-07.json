@@ -1,0 +1,1207 @@
+{
+ "constructions": [
+  {
+   "id": "zero-conditional",
+   "pattern": "if + present simple, present simple",
+   "meaningRu": "общие факты и привычные результаты: всегда, когда случается А, происходит Б",
+   "explainRu": "В обеих частях стоит настоящее простое. Так говорят о законах природы, правилах и привычках. Здесь if можно заменить на when, смысл не изменится. Если if-часть стоит первой, после неё ставится запятая.",
+   "ruPitfall": "Ставят will, потому что по-русски «если будет дождь» звучит как будущее: «If it will rain, we stay home». После if будущего времени нет, нужно «If it rains, we stay home».",
+   "confusedWith": [
+    "first-conditional"
+   ],
+   "unit": 7,
+   "prereq": [],
+   "tags": [
+    "conditionals"
+   ]
+  },
+  {
+   "id": "first-conditional",
+   "pattern": "if + present simple, will + V",
+   "meaningRu": "реальное условие в будущем: если случится А, то будет Б",
+   "explainRu": "В if-части стоит настоящее простое, в главной части will + глагол. Это реальная ситуация, которая вполне может произойти. Вместо will можно сказать be going to или can. Будущее время после if не ставится.",
+   "ruPitfall": "Ставят will и в if-часть: «If it will rain tomorrow, I will stay home». По-русски «если будет дождь» — будущее, а в английском после if нужно настоящее: «If it rains tomorrow, I will stay home».",
+   "confusedWith": [
+    "zero-conditional",
+    "second-conditional"
+   ],
+   "unit": 7,
+   "prereq": [
+    "zero-conditional"
+   ],
+   "tags": [
+    "conditionals"
+   ]
+  },
+  {
+   "id": "second-conditional",
+   "pattern": "if + past simple, would + V",
+   "meaningRu": "нереальная или маловероятная ситуация сейчас или в будущем: что было бы, если бы...",
+   "explainRu": "В if-части стоит прошедшее простое, но оно здесь не про прошлое, а про нереальность. В главной части would + глагол. С be обычно говорят were для всех лиц: If I were you. Так мы даём советы и фантазируем.",
+   "ruPitfall": "Ставят would в обе части, потому что по-русски «бы» стоит дважды: «If I would have time, I would go». В if-части нужно прошедшее: «If I had time, I would go».",
+   "confusedWith": [
+    "first-conditional",
+    "third-conditional",
+    "wish-past"
+   ],
+   "unit": 7,
+   "prereq": [
+    "first-conditional"
+   ],
+   "tags": [
+    "conditionals"
+   ]
+  },
+  {
+   "id": "third-conditional",
+   "pattern": "if + had V3, would have V3",
+   "meaningRu": "нереальная ситуация в прошлом: что было бы, если бы тогда случилось иначе",
+   "explainRu": "В if-части стоит had + V3, в главной части would have + V3. Так мы говорим о прошлом, которое уже нельзя изменить: сожаления, упрёки, догадки. Часто звучит как «но я не сделал, поэтому результата нет».",
+   "ruPitfall": "Говорят «If I would have known, I would have called». Русское «бы» тянет would в обе части, но в if-части нужен past perfect: «If I had known, I would have called».",
+   "confusedWith": [
+    "second-conditional",
+    "past-perfect",
+    "modal-perfect"
+   ],
+   "unit": 7,
+   "prereq": [
+    "second-conditional"
+   ],
+   "tags": [
+    "conditionals"
+   ]
+  },
+  {
+   "id": "unless-as-long-as",
+   "pattern": "unless / as long as / provided (that) + present simple",
+   "meaningRu": "unless — «если не», as long as и provided — «при условии, что»",
+   "explainRu": "Unless значит if ... not: после него глагол стоит в утвердительной форме. As long as и provided (that) значат «при условии, что» и работают как if. После всех трёх слов о будущем говорим в настоящем времени, без will.",
+   "ruPitfall": "Добавляют ещё одно отрицание: «Unless you don't hurry, we'll be late». Русское «если ты не поторопишься» тянет за собой not, но unless уже означает «если не»: «Unless you hurry, we'll be late».",
+   "confusedWith": [
+    "first-conditional",
+    "zero-conditional"
+   ],
+   "unit": 7,
+   "prereq": [
+    "first-conditional"
+   ],
+   "tags": [
+    "conditionals"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "zero-conditional.01",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If it rains, we stay home.",
+   "ru": "Если идёт дождь, мы сидим дома.",
+   "altEn": [
+    "We stay home if it rains.",
+    "When it rains, we stay home."
+   ],
+   "blocks": [
+    {
+     "en": "If it rains,",
+     "ru": "если идёт дождь"
+    },
+    {
+     "en": "we stay",
+     "ru": "мы остаёмся"
+    },
+    {
+     "en": "home.",
+     "ru": "дома"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "zero-conditional.02",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If I drink coffee late, I can't sleep.",
+   "ru": "Если я пью кофе поздно, я не могу уснуть.",
+   "altEn": [
+    "I can't sleep if I drink coffee late.",
+    "When I drink coffee late, I can't sleep."
+   ],
+   "blocks": [
+    {
+     "en": "If I drink coffee",
+     "ru": "если я пью кофе"
+    },
+    {
+     "en": "late,",
+     "ru": "поздно"
+    },
+    {
+     "en": "I can't sleep.",
+     "ru": "я не могу уснуть"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "zero-conditional.03",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If people feel respected, they work harder.",
+   "ru": "Если люди чувствуют уважение, они работают усерднее.",
+   "altEn": [
+    "People work harder if they feel respected.",
+    "When people feel respected, they work harder."
+   ],
+   "blocks": [
+    {
+     "en": "If people",
+     "ru": "если люди"
+    },
+    {
+     "en": "feel respected,",
+     "ru": "чувствуют уважение"
+    },
+    {
+     "en": "they work harder.",
+     "ru": "они работают усерднее"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "zero-conditional.04",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If a customer calls after five, the call goes to voicemail.",
+   "ru": "Если клиент звонит после пяти, звонок переходит на голосовую почту.",
+   "altEn": [
+    "The call goes to voicemail if a customer calls after five.",
+    "When a customer calls after five, the call goes to voicemail."
+   ],
+   "blocks": [
+    {
+     "en": "If a customer calls",
+     "ru": "если клиент звонит"
+    },
+    {
+     "en": "after five,",
+     "ru": "после пяти"
+    },
+    {
+     "en": "the call goes",
+     "ru": "звонок переходит"
+    },
+    {
+     "en": "to voicemail.",
+     "ru": "на голосовую почту"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "zero-conditional.05",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If you don't tip at a restaurant in the U.S., the server usually gets upset.",
+   "ru": "Если в США не оставить чаевые в ресторане, официант обычно расстраивается.",
+   "altEn": [
+    "In the U.S., if you don't tip at a restaurant, the server usually gets upset.",
+    "The server usually gets upset if you don't tip at a restaurant in the U.S."
+   ],
+   "blocks": [
+    {
+     "en": "If you don't tip",
+     "ru": "если вы не оставляете чаевые"
+    },
+    {
+     "en": "at a restaurant",
+     "ru": "в ресторане"
+    },
+    {
+     "en": "in the U.S.,",
+     "ru": "в США"
+    },
+    {
+     "en": "the server",
+     "ru": "официант"
+    },
+    {
+     "en": "usually gets upset.",
+     "ru": "обычно расстраивается"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "zero-conditional.06",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "en": "If my back hurts after a long day, I stretch before I make dinner.",
+   "ru": "Если после долгого дня у меня болит спина, я делаю растяжку, прежде чем готовить ужин.",
+   "altEn": [
+    "I stretch before I make dinner if my back hurts after a long day.",
+    "When my back hurts after a long day, I stretch before I make dinner."
+   ],
+   "blocks": [
+    {
+     "en": "If my back hurts",
+     "ru": "если у меня болит спина"
+    },
+    {
+     "en": "after a long day,",
+     "ru": "после долгого дня"
+    },
+    {
+     "en": "I stretch",
+     "ru": "я делаю растяжку"
+    },
+    {
+     "en": "before I make dinner.",
+     "ru": "прежде чем готовить ужин"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  },
+  {
+   "id": "first-conditional.01",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If it's cold, I'll wear a jacket.",
+   "ru": "Если будет холодно, я надену куртку.",
+   "altEn": [
+    "I'll wear a jacket if it's cold.",
+    "If it gets cold, I'll wear a jacket."
+   ],
+   "blocks": [
+    {
+     "en": "If it's cold,",
+     "ru": "если будет холодно"
+    },
+    {
+     "en": "I'll wear",
+     "ru": "я надену"
+    },
+    {
+     "en": "a jacket.",
+     "ru": "куртку"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "first-conditional.02",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If you send it now, I'll check it.",
+   "ru": "Если ты отправишь это сейчас, я проверю.",
+   "altEn": [
+    "I'll check it if you send it now.",
+    "If you send it now, I'll take a look at it."
+   ],
+   "blocks": [
+    {
+     "en": "If you",
+     "ru": "если ты"
+    },
+    {
+     "en": "send it now,",
+     "ru": "отправишь это сейчас"
+    },
+    {
+     "en": "I'll check it.",
+     "ru": "я проверю"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "first-conditional.03",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If we leave now, we'll miss the traffic.",
+   "ru": "Если мы выедем сейчас, то не попадём в пробку.",
+   "altEn": [
+    "We'll miss the traffic if we leave now.",
+    "If we leave now, we'll avoid the traffic."
+   ],
+   "blocks": [
+    {
+     "en": "If we leave now,",
+     "ru": "если мы выедем сейчас"
+    },
+    {
+     "en": "we'll miss",
+     "ru": "мы не попадём в"
+    },
+    {
+     "en": "the traffic.",
+     "ru": "пробку"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "first-conditional.04",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If the weather is nice on Saturday, we'll go hiking.",
+   "ru": "Если в субботу будет хорошая погода, мы пойдём в поход.",
+   "altEn": [
+    "We'll go hiking on Saturday if the weather is nice.",
+    "If it's nice out on Saturday, we'll go hiking."
+   ],
+   "blocks": [
+    {
+     "en": "If the weather",
+     "ru": "если погода"
+    },
+    {
+     "en": "is nice on Saturday,",
+     "ru": "будет хорошей в субботу"
+    },
+    {
+     "en": "we'll go",
+     "ru": "мы пойдём"
+    },
+    {
+     "en": "hiking.",
+     "ru": "в поход"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "first-conditional.05",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If I finish the slides tonight, I'll send them to you before the meeting.",
+   "ru": "Если я закончу слайды сегодня вечером, я отправлю их тебе до встречи.",
+   "altEn": [
+    "I'll send you the slides before the meeting if I finish them tonight.",
+    "If I finish the slides tonight, I'll send them to you before the meeting."
+   ],
+   "blocks": [
+    {
+     "en": "If I finish the slides",
+     "ru": "если я закончу слайды"
+    },
+    {
+     "en": "tonight,",
+     "ru": "сегодня вечером"
+    },
+    {
+     "en": "I'll send them to you",
+     "ru": "я отправлю их тебе"
+    },
+    {
+     "en": "before the meeting.",
+     "ru": "до встречи"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "first-conditional.06",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "en": "If you don't return the rental car with a full tank, they'll charge you for gas.",
+   "ru": "Если вы вернёте арендованную машину не с полным баком, с вас возьмут деньги за бензин.",
+   "altEn": [
+    "They'll charge you for gas if you don't return the rental car with a full tank.",
+    "If you don't bring the rental car back with a full tank, they will charge you for the gas."
+   ],
+   "blocks": [
+    {
+     "en": "If you don't return",
+     "ru": "если вы не вернёте"
+    },
+    {
+     "en": "the rental car",
+     "ru": "арендованную машину"
+    },
+    {
+     "en": "with a full tank,",
+     "ru": "с полным баком"
+    },
+    {
+     "en": "they'll charge you",
+     "ru": "с вас возьмут деньги"
+    },
+    {
+     "en": "for gas.",
+     "ru": "за бензин"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "second-conditional.01",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If I had more time, I'd cook more.",
+   "ru": "Если бы у меня было больше времени, я бы больше готовил.",
+   "altEn": [
+    "I'd cook more if I had more time.",
+    "I would cook more if I had more time."
+   ],
+   "blocks": [
+    {
+     "en": "If I had more time,",
+     "ru": "если бы у меня было больше времени"
+    },
+    {
+     "en": "I'd cook",
+     "ru": "я бы готовил"
+    },
+    {
+     "en": "more.",
+     "ru": "больше"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "second-conditional.02",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If it were warmer, we'd eat outside.",
+   "ru": "Если бы было теплее, мы бы ели на улице.",
+   "altEn": [
+    "We'd eat outside if it were warmer.",
+    "If it was warmer, we'd eat outside."
+   ],
+   "blocks": [
+    {
+     "en": "If it were warmer,",
+     "ru": "если бы было теплее"
+    },
+    {
+     "en": "we'd eat",
+     "ru": "мы бы ели"
+    },
+    {
+     "en": "outside.",
+     "ru": "на улице"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "second-conditional.03",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If I were you, I'd talk to your manager.",
+   "ru": "На твоём месте я бы поговорил со своим руководителем.",
+   "altEn": [
+    "I'd talk to your manager if I were you.",
+    "If I was you, I'd talk to your manager."
+   ],
+   "blocks": [
+    {
+     "en": "If I were you,",
+     "ru": "на твоём месте"
+    },
+    {
+     "en": "I'd talk",
+     "ru": "я бы поговорил"
+    },
+    {
+     "en": "to your manager.",
+     "ru": "со своим руководителем"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "second-conditional.04",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If everyone worked four days a week, people would be happier.",
+   "ru": "Если бы все работали по четыре дня в неделю, люди были бы счастливее.",
+   "altEn": [
+    "People would be happier if everyone worked four days a week.",
+    "If everybody worked four days a week, people would be happier."
+   ],
+   "blocks": [
+    {
+     "en": "If everyone",
+     "ru": "если бы все"
+    },
+    {
+     "en": "worked four days a week,",
+     "ru": "работали по четыре дня в неделю"
+    },
+    {
+     "en": "people would be",
+     "ru": "люди были бы"
+    },
+    {
+     "en": "happier.",
+     "ru": "счастливее"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 3
+  },
+  {
+   "id": "second-conditional.05",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If I had a piano at home, I would practice every single day.",
+   "ru": "Если бы у меня дома было пианино, я бы занимался каждый день.",
+   "altEn": [
+    "I would practice every day if I had a piano at home.",
+    "If I had a piano at home, I'd practice every day."
+   ],
+   "blocks": [
+    {
+     "en": "If I had a piano",
+     "ru": "если бы у меня было пианино"
+    },
+    {
+     "en": "at home,",
+     "ru": "дома"
+    },
+    {
+     "en": "I would practice",
+     "ru": "я бы занимался"
+    },
+    {
+     "en": "every single day.",
+     "ru": "каждый день"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "second-conditional.06",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "en": "If we hired two more developers, we could finish the project before the holidays.",
+   "ru": "Если бы мы наняли ещё двух разработчиков, мы могли бы закончить проект до праздников.",
+   "altEn": [
+    "We could finish the project before the holidays if we hired two more developers.",
+    "If we brought on two more developers, we could finish the project before the holidays."
+   ],
+   "blocks": [
+    {
+     "en": "If we hired",
+     "ru": "если бы мы наняли"
+    },
+    {
+     "en": "two more developers,",
+     "ru": "ещё двух разработчиков"
+    },
+    {
+     "en": "we could finish",
+     "ru": "мы могли бы закончить"
+    },
+    {
+     "en": "the project",
+     "ru": "проект"
+    },
+    {
+     "en": "before the holidays.",
+     "ru": "до праздников"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "third-conditional.01",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If I had known, I would have called.",
+   "ru": "Если бы я знал, я бы позвонил.",
+   "altEn": [
+    "I would have called if I had known.",
+    "If I'd known, I would have called you."
+   ],
+   "blocks": [
+    {
+     "en": "If I had known,",
+     "ru": "если бы я знал"
+    },
+    {
+     "en": "I would have",
+     "ru": "я бы"
+    },
+    {
+     "en": "called.",
+     "ru": "позвонил"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "third-conditional.02",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If we had left earlier, we wouldn't have missed the bus.",
+   "ru": "Если бы мы вышли пораньше, мы бы не опоздали на автобус.",
+   "altEn": [
+    "We wouldn't have missed the bus if we had left earlier.",
+    "If we'd left earlier, we would not have missed the bus."
+   ],
+   "blocks": [
+    {
+     "en": "If we had left earlier,",
+     "ru": "если бы мы вышли пораньше"
+    },
+    {
+     "en": "we wouldn't have missed",
+     "ru": "мы бы не опоздали на"
+    },
+    {
+     "en": "the bus.",
+     "ru": "автобус"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "third-conditional.03",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If it hadn't rained, we would have played soccer.",
+   "ru": "Если бы не дождь, мы бы сыграли в футбол.",
+   "altEn": [
+    "We would have played soccer if it hadn't rained.",
+    "If it hadn't rained, we would have played a soccer game."
+   ],
+   "blocks": [
+    {
+     "en": "If it hadn't rained,",
+     "ru": "если бы не было дождя"
+    },
+    {
+     "en": "we would have played",
+     "ru": "мы бы сыграли"
+    },
+    {
+     "en": "soccer.",
+     "ru": "в футбол"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "third-conditional.04",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If I had read the contract carefully, I wouldn't have signed it.",
+   "ru": "Если бы я внимательно прочитал договор, я бы его не подписал.",
+   "altEn": [
+    "I wouldn't have signed the contract if I had read it carefully.",
+    "If I had read the contract more carefully, I wouldn't have signed it."
+   ],
+   "blocks": [
+    {
+     "en": "If I had read",
+     "ru": "если бы я прочитал"
+    },
+    {
+     "en": "the contract carefully,",
+     "ru": "договор внимательно"
+    },
+    {
+     "en": "I wouldn't have signed",
+     "ru": "я бы не подписал"
+    },
+    {
+     "en": "it.",
+     "ru": "его"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "third-conditional.05",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If the company had listened to its customers, it wouldn't have lost so many of them.",
+   "ru": "Если бы компания прислушивалась к клиентам, она не потеряла бы так многих из них.",
+   "altEn": [
+    "The company wouldn't have lost so many customers if it had listened to them.",
+    "If the company had listened to its customers, it would not have lost so many of them."
+   ],
+   "blocks": [
+    {
+     "en": "If the company had listened",
+     "ru": "если бы компания прислушивалась"
+    },
+    {
+     "en": "to its customers,",
+     "ru": "к своим клиентам"
+    },
+    {
+     "en": "it wouldn't have lost",
+     "ru": "она бы не потеряла"
+    },
+    {
+     "en": "so many of them.",
+     "ru": "так многих из них"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "third-conditional.06",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "en": "If we had booked our Thanksgiving flights in September, they wouldn't have cost so much.",
+   "ru": "Если бы мы купили билеты на День благодарения ещё в сентябре, они не стоили бы так дорого.",
+   "altEn": [
+    "The flights wouldn't have cost so much if we had booked them in September.",
+    "If we had booked our Thanksgiving flights in September, they would not have been so expensive."
+   ],
+   "blocks": [
+    {
+     "en": "If we had booked",
+     "ru": "если бы мы купили"
+    },
+    {
+     "en": "our Thanksgiving flights",
+     "ru": "билеты на День благодарения"
+    },
+    {
+     "en": "in September,",
+     "ru": "в сентябре"
+    },
+    {
+     "en": "they wouldn't have cost",
+     "ru": "они не стоили бы"
+    },
+    {
+     "en": "so much.",
+     "ru": "так дорого"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "unless-as-long-as.01",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "Don't call unless it's urgent.",
+   "ru": "Не звони, если это не срочно.",
+   "altEn": [
+    "Don't call me unless it's urgent.",
+    "Only call if it's urgent."
+   ],
+   "blocks": [
+    {
+     "en": "Don't call",
+     "ru": "не звони"
+    },
+    {
+     "en": "unless",
+     "ru": "если только это не"
+    },
+    {
+     "en": "it's urgent.",
+     "ru": "срочно"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "unless-as-long-as.02",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "I won't go unless you come with me.",
+   "ru": "Я не пойду, если ты не пойдёшь со мной.",
+   "altEn": [
+    "Unless you come with me, I won't go.",
+    "I won't go if you don't come with me."
+   ],
+   "blocks": [
+    {
+     "en": "I won't go",
+     "ru": "я не пойду"
+    },
+    {
+     "en": "unless",
+     "ru": "если только"
+    },
+    {
+     "en": "you come with me.",
+     "ru": "ты не пойдёшь со мной"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "unless-as-long-as.03",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "We can't start unless everyone is here.",
+   "ru": "Мы не можем начать, если не все на месте.",
+   "altEn": [
+    "Unless everyone is here, we can't start.",
+    "We can't start until everyone is here."
+   ],
+   "blocks": [
+    {
+     "en": "We can't start",
+     "ru": "мы не можем начать"
+    },
+    {
+     "en": "unless",
+     "ru": "если только"
+    },
+    {
+     "en": "everyone is here.",
+     "ru": "не все на месте"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "unless-as-long-as.04",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "You can borrow my car as long as you bring it back by six.",
+   "ru": "Можешь взять мою машину при условии, что вернёшь её к шести.",
+   "altEn": [
+    "As long as you bring it back by six, you can borrow my car.",
+    "You can borrow my car provided you bring it back by six."
+   ],
+   "blocks": [
+    {
+     "en": "You can borrow",
+     "ru": "можешь взять"
+    },
+    {
+     "en": "my car",
+     "ru": "мою машину"
+    },
+    {
+     "en": "as long as",
+     "ru": "при условии, что"
+    },
+    {
+     "en": "you bring it back by six.",
+     "ru": "вернёшь её к шести"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "unless-as-long-as.05",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "You can work from home as long as you're online during core hours.",
+   "ru": "Можно работать из дома при условии, что вы на связи в основное рабочее время.",
+   "altEn": [
+    "As long as you're online during core hours, you can work from home.",
+    "You can work from home provided that you're online during core hours."
+   ],
+   "blocks": [
+    {
+     "en": "You can work from home",
+     "ru": "можно работать из дома"
+    },
+    {
+     "en": "as long as",
+     "ru": "при условии, что"
+    },
+    {
+     "en": "you're online",
+     "ru": "вы на связи"
+    },
+    {
+     "en": "during core hours.",
+     "ru": "в основное рабочее время"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "unless-as-long-as.06",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "en": "Unless you have a reservation, you'll probably wait an hour for a table on Saturday night.",
+   "ru": "Если у вас нет брони, в субботу вечером вам, скорее всего, придётся ждать столик около часа.",
+   "altEn": [
+    "You'll probably wait an hour for a table on Saturday night unless you have a reservation.",
+    "If you don't have a reservation, you'll probably wait an hour for a table on Saturday night."
+   ],
+   "blocks": [
+    {
+     "en": "Unless you have a reservation,",
+     "ru": "если у вас нет брони"
+    },
+    {
+     "en": "you'll probably wait",
+     "ru": "вам, скорее всего, придётся ждать"
+    },
+    {
+     "en": "an hour",
+     "ru": "около часа"
+    },
+    {
+     "en": "for a table",
+     "ru": "столик"
+    },
+    {
+     "en": "on Saturday night.",
+     "ru": "в субботу вечером"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "first-conditional.t1",
+   "constructionIds": [
+    "first-conditional"
+   ],
+   "base": "If it rains tomorrow, we will cancel the picnic.",
+   "steps": [
+    {
+     "instructionRu": "Поставьте часть с if в конец предложения (запятая не нужна).",
+     "answers": [
+      "We will cancel the picnic if it rains tomorrow.",
+      "We'll cancel the picnic if it rains tomorrow."
+     ],
+     "explainRu": "Если if-часть стоит второй, запятая не ставится; время глаголов то же: if it rains, will cancel."
+    },
+    {
+     "instructionRu": "Задайте вопрос «Мы отменим пикник, если завтра пойдёт дождь?».",
+     "answers": [
+      "Will we cancel the picnic if it rains tomorrow?",
+      "If it rains tomorrow, will we cancel the picnic?"
+     ],
+     "explainRu": "В вопросе will выходит вперёд, а в if-части остаётся настоящее простое."
+    },
+    {
+     "instructionRu": "Задайте вопрос «Что мы будем делать, если завтра пойдёт дождь?».",
+     "answers": [
+      "What will we do if it rains tomorrow?",
+      "If it rains tomorrow, what will we do?"
+     ],
+     "explainRu": "Вопросительное слово + will + подлежащее + глагол. В if-части снова rains, без will."
+    }
+   ]
+  },
+  {
+   "id": "second-conditional.t1",
+   "constructionIds": [
+    "second-conditional"
+   ],
+   "base": "If I had more money, I would buy a house.",
+   "steps": [
+    {
+     "instructionRu": "Задайте вопрос собеседнику: «Ты бы купил дом, если бы у тебя было больше денег?».",
+     "answers": [
+      "Would you buy a house if you had more money?",
+      "If you had more money, would you buy a house?"
+     ],
+     "explainRu": "Would выходит вперёд, if-часть остаётся в прошедшем: you had."
+    },
+    {
+     "instructionRu": "Сделайте результат отрицательным: «я бы не купил дом».",
+     "answers": [
+      "If I had more money, I wouldn't buy a house.",
+      "If I had more money, I would not buy a house.",
+      "I wouldn't buy a house if I had more money."
+     ],
+     "explainRu": "Отрицание ставится в главной части: would not (wouldn't). If-часть не меняется."
+    },
+    {
+     "instructionRu": "Расскажите о ней: «Если бы у неё было больше денег, она бы купила дом».",
+     "answers": [
+      "If she had more money, she would buy a house.",
+      "If she had more money, she'd buy a house.",
+      "She would buy a house if she had more money."
+     ],
+     "explainRu": "В if-части had для всех лиц, would не меняется по лицам."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Что бы ты сделал, если бы у тебя было больше денег?».",
+     "answers": [
+      "What would you do if you had more money?",
+      "If you had more money, what would you do?"
+     ],
+     "explainRu": "Вопросительное слово + would + подлежащее + глагол; в if-части — had."
+    }
+   ]
+  },
+  {
+   "id": "third-conditional.t1",
+   "constructionIds": [
+    "third-conditional"
+   ],
+   "base": "If I had left earlier, I wouldn't have missed the train.",
+   "steps": [
+    {
+     "instructionRu": "Поставьте часть с if в конец предложения.",
+     "answers": [
+      "I wouldn't have missed the train if I had left earlier.",
+      "I would not have missed the train if I had left earlier.",
+      "I wouldn't have missed the train if I'd left earlier."
+     ],
+     "explainRu": "Порядок частей можно менять; формы остаются: had + V3 и would have + V3."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Ты бы опоздал на поезд, если бы вышел раньше?».",
+     "answers": [
+      "Would you have missed the train if you had left earlier?",
+      "If you had left earlier, would you have missed the train?"
+     ],
+     "explainRu": "Would выходит вперёд, дальше have + V3; if-часть остаётся с had left."
+    },
+    {
+     "instructionRu": "Скажите: «Если бы я не вышел так поздно, я бы не опоздал на поезд».",
+     "answers": [
+      "If I hadn't left so late, I wouldn't have missed the train.",
+      "If I had not left so late, I would not have missed the train."
+     ],
+     "explainRu": "Отрицание в if-части — hadn't + V3, в главной части — wouldn't have + V3."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "zero-conditional.q1",
+   "en": "What do you usually do if you can't fall asleep?",
+   "sampleAnswers": [
+    "If I can't fall asleep, I read a book for a while.",
+    "If I can't sleep, I usually get up and drink some water."
+   ],
+   "targets": [
+    "zero-conditional"
+   ]
+  },
+  {
+   "id": "first-conditional.q1",
+   "en": "What are you going to do if the weather is bad this weekend?",
+   "sampleAnswers": [
+    "If the weather is bad, we'll stay home and watch movies.",
+    "If it rains, I'll probably clean the apartment."
+   ],
+   "targets": [
+    "first-conditional"
+   ]
+  },
+  {
+   "id": "second-conditional.q1",
+   "en": "What would you do if you won a million dollars?",
+   "sampleAnswers": [
+    "If I won a million dollars, I would buy an apartment.",
+    "I'd travel around the world if I won that much money."
+   ],
+   "targets": [
+    "second-conditional"
+   ]
+  },
+  {
+   "id": "third-conditional.q1",
+   "en": "Is there anything you would have done differently in your life?",
+   "sampleAnswers": [
+    "If I had studied harder at school, I would have gotten a better job.",
+    "I would have started learning English earlier if someone had told me how useful it is."
+   ],
+   "targets": [
+    "third-conditional"
+   ]
+  },
+  {
+   "id": "unless-as-long-as.q1",
+   "en": "Do you ever work on weekends?",
+   "sampleAnswers": [
+    "I don't work on weekends unless there's an emergency.",
+    "No. As long as everything is on schedule, I keep my weekends free."
+   ],
+   "targets": [
+    "unless-as-long-as"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "first-conditional.s1",
+   "ru": "Расскажите о своих планах на выходные и о том, что вы сделаете, если погода испортится или планы изменятся. Говорите 30-60 секунд.",
+   "targets": [
+    "first-conditional"
+   ]
+  },
+  {
+   "id": "second-conditional.s1",
+   "ru": "Представьте, что вы можете жить в любой стране мира. Расскажите, где бы вы жили и что бы вы делали каждый день. Говорите 30-60 секунд.",
+   "targets": [
+    "second-conditional"
+   ]
+  },
+  {
+   "id": "third-conditional.s1",
+   "ru": "Вспомните ситуацию, когда вы пожалели о своём решении. Расскажите, что случилось и что бы вы сделали иначе. Говорите 30-60 секунд.",
+   "targets": [
+    "third-conditional"
+   ]
+  }
+ ]
+}
