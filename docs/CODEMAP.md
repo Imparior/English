@@ -30,4 +30,6 @@
 | Aggregates (7 indicators), AI export + FIELDS, AI report import | `src/stats/aggregate.ts`, `export.ts`, `report.ts` |
 
 Analyzer conventions: everything except level/clipping is computed at 16 kHz; frames are 10 ms, frame i centred at i*10 ms; every value is `{value, unit}` or null with a `notMeasured` entry (`field`, `code`, English `reason`; the UI translates `code`). No scores. About 1.5 s of worker time per minute of 48 kHz audio.
+| e2e with fake mic | `e2e/record.spec.ts`, `playwright.config.ts` (set `PW_CHROMIUM` to a local Chromium) |
+| Design mockup of every screen (HTML, file://), screen list + components for UI stages | `design/mockup/` (`README.md`, `SCREENS.md`, `shots/`) |
 Layers and contracts: `docs/ARCHITECTURE.md`.
