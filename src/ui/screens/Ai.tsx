@@ -110,12 +110,12 @@ function AiExport() {
     <Board>
       <Block head="ПРОВЕРКА ОТВЕТОВ">
         <BlockBody tight>
-          <FactTiles items={[{ value: queue.length, label: 'ждут проверки', acc: queue.length > 0 }, { value: ver.aiVerified, label: 'проверено ИИ' }, { value: ver.templateOrSelf, label: 'по шаблону или сам' }]} />
+          <FactTiles items={[{ value: queue.length, label: 'ждут проверки', acc: queue.length > 0 }, { value: ver.aiVerified, label: 'проверено ИИ' }, { value: ver.templateOrSelf, label: 'без ИИ' }]} />
           {queue.length === 0
             ? <p className="sec" data-testid="review-empty">Нет сохранённых ответов без проверки. Ответы, которые ты печатаешь в заданиях, попадают сюда сами.</p>
             : (
               <>
-                <p className="sec" data-testid="review-count">Проверяю по {Math.min(REVIEW_BATCH, queue.length)} {plural(Math.min(REVIEW_BATCH, queue.length), 'ответу', 'ответа', 'ответов')} за раз{queue.length > REVIEW_BATCH ? `, всего ${queue.length}` : ''}. Сначала те, что не совпали с шаблоном. Скопируй промпт в ChatGPT или Claude, ответ вставь на вкладке «Импорт отчёта».</p>
+                <p className="sec" data-testid="review-count">В промпте {Math.min(REVIEW_BATCH, queue.length)} {plural(Math.min(REVIEW_BATCH, queue.length), 'ответ', 'ответа', 'ответов')}{queue.length > REVIEW_BATCH ? ` из ${queue.length}: за раз не больше ${REVIEW_BATCH}, остальные в следующий раз` : ''}. Сначала те, что не совпали с шаблоном. Скопируй промпт в ChatGPT или Claude, ответ вставь на вкладке «Импорт отчёта».</p>
                 <CodeBox testId="review-prompt">{reviewPrompt}</CodeBox>
                 <Buttons>
                   <Button icon="share" data-testid="share-review" onClick={() => void share(reviewPrompt, 'Проверка ответов')}>Поделиться</Button>

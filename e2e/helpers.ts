@@ -31,7 +31,7 @@ export async function dumpDb(page: Page, stores = ['attempts', 'sessions', 'prog
 const norm = (s: string) => s.trim();
 
 /** Diagnostic, every probe answered right (the plan is rebuilt from the seed the app saved). */
-export async function runDiagnostic(page: Page, index: ContentIndex) {
+export async function runDiagnostic(page: Page, index: ContentIndex, opts: { voice?: boolean } = {}) {
   await page.getByRole('button', { name: 'Пройти диагностику' }).click();
   await page.getByTestId('diag-start').click();
   let seed: number | null = null;
@@ -61,7 +61,15 @@ export async function runDiagnostic(page: Page, index: ContentIndex) {
     }
   }
   // the voice part: 3 samples, skipped here (the button of each step is `diag-voice-next`)
-  for (let k = 0; k < 3; k++) await page.getByTestId('diag-voice-next').click();
+  for (let k = 0; k < 3; k++) {
+    if (opts.voice) {
+      await page.getByTestId('rec-btn').click();
+      await page.waitForTimeout(2200);
+      await page.getByTestId('rec-stop').click();
+      await page.getByTestId('measures').waitFor({ timeout: 30000 });
+    }
+    await page.getByTestId('diag-voice-next').click();
+  }
   await page.getByTestId('diag-finish').click();
 }
 
@@ -130,6 +138,24 @@ export async function solveTask(page: Page, index: ContentIndex, opts: { wrongB?
       await next.click();
     }
     return { mode, prompt: base };
+  }
+  // voice tasks (stage 8): F and H are recorded with the fake microphone, G is typed; each is graded "Верно" with the 4th button
+  if (mode === 'F' || mode === 'H') {
+    await page.getByTestId('rec-btn').click();
+    await page.waitForTimeout(1500);
+    await page.getByTestId('rec-stop').click();
+    await page.getByTestId('measures').waitFor({ timeout: 30000 });
+    await page.locator('.grade button').nth(3).click();
+    await next.click();
+    return { mode, prompt: '' };
+  }
+  if (mode === 'G') {
+    await page.getByTestId('type-answer').click();
+    await page.getByTestId('answer').fill('I used to play soccer with my friends.');
+    await page.getByTestId('check').click();
+    await page.locator('.grade button').nth(3).click();
+    await next.click();
+    return { mode, prompt: '' };
   }
   throw new Error(`unknown mode ${mode}`);
 }

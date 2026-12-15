@@ -19,7 +19,7 @@
 | Storage: `Backend` (idb / memory), schema version + `MIGRATIONS` (v1 recordings, v2 attempts, sessions, progress, skills, seen, meta) | `src/storage/backend.ts`, `idb.ts`, `memory.ts` |
 | Repos: attempt log (no cap), sessions, learner state, settings, diagnostic, `commitTask` (attempt + learner + session in one tx); `repos` singleton | `src/storage/repos.ts`, `types.ts`, `index.ts`, `storage.test.ts` |
 | Session flow, pure (queue from planner, `recordTask`/`moveNext`, resume, wrap-up, summary, home model, diagnostic flow, answer evaluation -> `Attempt`) | `src/session/` (`runner.ts`, `attempt.ts`, `task.ts`, `summary.ts`, `home.ts`, `diag.ts`, `diff.ts`, `tags.ts`, `format.ts`, `session.test.ts`) |
-| Playable modes switch (A-E now; F/G/H are dropped from queues until stage 8) | `PLAYABLE_MODES` in `src/session/task.ts` |
+| Playable modes switch (all eight since stage 8) | `PLAYABLE_MODES` in `src/session/task.ts` |
 | Design tokens (light `data-pal="light"`, dark `data-pal="graphite"`) and app CSS (ported from the mockup; layout by container query on `#app`: page <600, split 600-1279, wide >=1280) | `src/ui/tokens.css`, `app.css`, `fonts/` |
 | Theme light/dark/auto (settings + localStorage copy), update banner (`vite-plugin-pwa`, `registerType: 'prompt'`, `?update=1` preview) | `src/ui/theme.ts`, `update.ts`, `components/nav.tsx` (`UpdateBanner`) |
 | Router: hash `#/<id>?k=v`, Back = one step, layers `?l=`, back guard (`useBackGuard`), `ROUTES` table | `src/ui/router.tsx` |
@@ -42,6 +42,17 @@
 | 30-day simulation harness (synthetic pack, simulated learners) | `src/engine/simulate.ts`, `simulate.test.ts` |
 | Aggregates (7 indicators + `verification` = AI-verified vs template/self share), AI export + FIELDS + review queue (`buildReviewQueue`, `reviewQueueOnly`), AI report import (`parseAiReport`, `attemptReviews[]`, `previewAttemptReviews`, `toAttemptReviews`) | `src/stats/aggregate.ts`, `export.ts`, `report.ts` |
 | Answer review prompt for ChatGPT / Claude (`buildAnswerReviewPrompt`, schema, batch size), pure | `src/ai/answer-review.ts`, `index.ts`, `answer-review.test.ts` |
+
+| Voice trainings F shadowing (system voice, own earlier take is the only comparison), G quick answer (voice or typed, latency from the analyzer), H free speech (timer, pause, queued for AI) | `src/ui/screens/task/TrainerF.tsx`, `TrainerG.tsx`, `TrainerH.tsx`, `voice-shared.tsx` |
+| Voice take hooks (mic, level meter, analysis in the worker, save to IndexedDB), Russian formats of measurements | `src/ui/voice/use-recorder.ts`, `use-take.ts`, `format.ts`, `files.ts` (download, Web Share, clipboard) |
+| Voice components (Recorder, AudioPlayer, Waveform, PitchChart, MeasureGrid, NotMeasuredList, CodeBox, DropZone) | `src/ui/components/voice.tsx` |
+| Diagnostic voice samples (3 recordings, mode D) | `src/ui/screens/DiagVoice.tsx`, `DIAG_VOICE_SAMPLES` in `src/session/diag.ts` |
+| Recording row fields (task, prompt, analysis summary, queued) | `src/storage/recording-types.ts`, `db.ts` (`patchRecording`, `findRecordingByReference`) |
+| Analysis summary for the row and the pack, contour in semitones | `src/voice/summary.ts` |
+| Zip writer (store, no dependency) + reader, recordings pack (audio, prompts, metadata.json, README prompt) | `src/voice/zip.ts`, `pack.ts` |
+| AiProvider interface + Manual provider, voice practice and recordings review prompts, fix request, `applyReport` (answer reviews + items) | `src/ai/provider.ts`, `voice-practice.ts`, `fix-request.ts`, `review-import.ts`, `stage8.test.ts` |
+| `ai` screen: prompts, recordings pack, stats JSON, report import (check, preview, apply, undo) | `src/ui/screens/Ai.tsx`, `AiImport.tsx` |
+| e2e voice: fake mic, H/F/G flow, pack, diagnostic voice, ai review loop; shots | `e2e/voice.spec.ts`, `voice-helpers.ts`, `shots8.spec.ts` (`PW_PORT` for a second preview server) |
 
 Analyzer conventions: everything except level/clipping is computed at 16 kHz; frames are 10 ms, frame i centred at i*10 ms; every value is `{value, unit}` or null with a `notMeasured` entry (`field`, `code`, English `reason`; the UI translates `code`). No scores. About 1.5 s of worker time per minute of 48 kHz audio.
 | e2e with fake mic | `e2e/record.spec.ts`, `playwright.config.ts` (set `PW_CHROMIUM` to a local Chromium) |

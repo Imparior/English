@@ -49,10 +49,9 @@ test('update banner shows in the design-check mode', async ({ page }) => {
   await expect(page.getByText('Обновить')).toBeVisible();
 });
 
-test('modes F/G/H open the Скоро screen and Back returns', async ({ page }) => {
+test('voice trainings without a session go back to Home (no stub screen any more)', async ({ page }) => {
   await page.goto('/#/home');
   await page.evaluate(() => { location.hash = '#/train-g'; });
-  await expect(page.getByText('Скоро').first()).toBeVisible();
-  await page.goBack();
   await expect(page.locator('main.page[data-screen="home"]')).toBeVisible();
+  await expect(page.getByText('Скоро')).toHaveCount(0);
 });

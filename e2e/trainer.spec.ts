@@ -4,7 +4,7 @@ import { dumpDb, loadContent, playSession, runDiagnostic } from './helpers';
 const { index } = loadContent();
 test.setTimeout(180_000);
 
-test('first run -> diagnostic -> 5 minute session -> B wrong and right -> summary -> reload -> full answers in the log', async ({ page }) => {
+test('first run -> diagnostic -> 10 minute session -> B wrong and right -> summary -> reload -> full answers in the log', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Узнаем, с чего начать')).toBeVisible();
   await runDiagnostic(page, index);
@@ -16,8 +16,16 @@ test('first run -> diagnostic -> 5 minute session -> B wrong and right -> summar
   expect(diag.answers.length).toBeGreaterThan(10);
   expect(diag.answers.find((a: any) => a.probeId.endsWith('produce')).answerText).toBeTruthy();
 
-  await page.getByRole('group', { name: 'Время на сегодня' }).getByRole('button', { name: '5', exact: true }).click();
+  await page.getByRole('group', { name: 'Время на сегодня' }).getByRole('button', { name: '10', exact: true }).click();
   await page.getByTestId('start').click();
+  // the plan is random and voice tasks (stage 8) take part of it: restart until the queue has a B task
+  for (let tries = 0; tries < 8; tries++) {
+    const active = (await dumpDb(page, ['sessions'])).sessions.filter((x: any) => x.status === 'active').sort((a: any, b: any) => b.startedAt - a.startedAt)[0];
+    if (active.queue.some((t: any) => t.mode === 'B')) break;
+    await page.goto('/#/home');
+    await page.getByTestId('start').click();
+    await page.waitForTimeout(50);
+  }
 
   // play: the first B task wrongly (self grade), the next ones rightly
   let wrongDone = false;
@@ -48,7 +56,7 @@ test('first run -> diagnostic -> 5 minute session -> B wrong and right -> summar
   expect(wrong.errorTags).toContain('verb-form');
   const rights = attempts.filter((a) => a.mode === 'B' && a.autoVerdict === 'match');
   for (const r of rights) { expect(r.answerText).toBe(r.acceptedSnapshot[0]); expect(r.graded).toBe('auto'); expect(r.promptEn).toBeTruthy(); }
-  const session = db.sessions[0];
+  const session = db.sessions.find((x: any) => x.status === 'done');
   expect(session.status).toBe('done');
   expect(session.results.length).toBe(log.length);
   expect(db.progress.length).toBeGreaterThan(0);

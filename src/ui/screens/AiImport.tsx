@@ -10,6 +10,14 @@ import { Block, BlockBody, Board, Button, Buttons, CodeBox, DropZone, Field, Fac
 import { copyText } from '../voice/files';
 
 export type ImportPhase = 'import' | 'preview' | 'error' | 'done';
+/** The importer's reasons are English (stable, tested); the learner reads Russian. */
+const ruError = (e: string): string =>
+  /^Not JSON/.test(e) ? 'JSON не найден. Вставь ответ чатбота целиком.'
+    : /^format must be/.test(e) ? 'Это не отчёт English Trainer: поле format не совпадает.'
+      : /^The JSON must be an object/.test(e) ? 'JSON должен быть объектом.'
+        : /^v must be/.test(e) ? 'Версия отчёта (v) не поддерживается.'
+          : /neither items/.test(e) ? 'В отчёте нет ни разбора ответов, ни конструкций: возможно, id не из твоего журнала.'
+            : e;
 const RESULT_RU = ['Неверно', 'С ошибкой', 'Почти', 'Верно'];
 const VERDICT_RU = { correct: 'Верно', acceptable: 'Приемлемо', incorrect: 'Ошибка' } as const;
 
@@ -73,7 +81,7 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
       <Board>
         <Block head="ИМПОРТ ОТЧЁТА">
           <BlockBody tight>
-            <div data-testid="import-error"><Hint icon="warn"><b>Не импортировано:</b> {parsed.errors.join(' ')}</Hint></div>
+            <div data-testid="import-error"><Hint icon="warn"><b>Не импортировано:</b> {parsed.errors.map(ruError).join(' ')}</Hint></div>
             {parsed.warnings.length > 0 && <CodeBox>{parsed.warnings.join('\n')}</CodeBox>}
             <CodeBox>{text.length > 300 ? `${text.slice(0, 300)} …` : text}</CodeBox>
             <div className="btns col">
@@ -91,6 +99,8 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
     const nothing = (pv?.applicable ?? 0) === 0 && rep.items.length === 0;
     const reviewRows = rep.attemptReviews.slice(0, 8).map((r) => ({ r, a: byId.get(r.id) }));
     const dropped = parsed.dropped.length;
+    // an answer review has no per-construction items: that warning is noise there
+    const warnings = parsed.warnings.filter((w) => !(rep.attemptReviews.length && w.startsWith('items missing')));
     return (
       <Board>
         <Block head={`ОТЧЁТ${rep.reviewer ? ` ОТ ${rep.reviewer.toUpperCase()}` : ''} · ПРОВЕРЕН`}>
@@ -99,10 +109,10 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
               <FactTiles items={[{ value: pv?.applicable ?? 0, label: plural(pv?.applicable ?? 0, 'ответ', 'ответа', 'ответов') }, { value: pv?.passToFail ?? 0, label: 'зачтены зря' }, { value: pv?.failToPass ?? 0, label: 'были верны', acc: (pv?.failToPass ?? 0) > 0 }]} />
             </div>
             {rep.summary && <p className="sec">{rep.summary}</p>}
-            {(dropped > 0 || parsed.warnings.length > 0) && (
+            {(dropped > 0 || warnings.length > 0) && (
               <div data-testid="import-warnings">
                 <Hint icon="warn">Часть отчёта пропущена: {dropped} {plural(dropped, 'запись', 'записи', 'записей')}{pv && pv.unknownIds.length ? `, ${pv.unknownIds.length} с неизвестным id` : ''}. Остальное в порядке.</Hint>
-                {parsed.warnings.length > 0 && <CodeBox>{parsed.warnings.slice(0, 8).join('\n')}</CodeBox>}
+                {warnings.length > 0 && <CodeBox>{warnings.slice(0, 8).join('\n')}</CodeBox>}
               </div>
             )}
           </BlockBody>

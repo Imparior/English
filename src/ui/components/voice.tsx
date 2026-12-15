@@ -71,7 +71,7 @@ export function AudioPlayer({ src, durationMs, primary, onPlay }: { src: string;
   return (
     <div className="player" data-testid="player">
       <audio ref={ref} src={src} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); setAt(0); }}
-        onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)} onLoadedMetadata={(e) => { if (Number.isFinite(e.currentTarget.duration)) setDur(e.currentTarget.duration); }} />
+        onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)} onLoadedMetadata={(e) => { if (!durationMs && Number.isFinite(e.currentTarget.duration)) setDur(e.currentTarget.duration); }} />
       <button type="button" className={cx('play', primary && 'p')} aria-label={playing ? 'Пауза' : 'Слушать'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} /></button>
       <div className="scrub"><div className="tr"><i style={{ width: `${dur ? Math.min(100, (at / dur) * 100) : 0}%` }} /></div><div className="tm"><span>{mmss(at)}</span><span>{mmss(dur)}</span></div></div>
     </div>
