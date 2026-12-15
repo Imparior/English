@@ -1,0 +1,1241 @@
+{
+ "constructions": [
+  {
+   "id": "get-adj",
+   "pattern": "get + adjective",
+   "meaningRu": "становиться каким-то, менять состояние",
+   "explainRu": "Get + прилагательное показывает изменение: стало темно, я устал, суп остыл. Меняется только get: gets, got, is getting. Для медленного процесса часто говорят is getting + сравнительная степень: It's getting colder. Это обычный разговорный способ сказать «становиться».",
+   "ruPitfall": "Переводят «становиться» как become: \"It becomes dark early in winter\", \"I become tired after work\". Это звучит книжно, в живой речи говорят get: \"It gets dark early\", \"I get tired\". После get нужно прилагательное, а не наречие: \"I get tiredly\" неверно.",
+   "confusedWith": [
+    "present-continuous"
+   ],
+   "unit": 1,
+   "prereq": [],
+   "tags": [
+    "state",
+    "change"
+   ]
+  },
+  {
+   "id": "there-is-are",
+   "pattern": "there is / there are",
+   "meaningRu": "есть, имеется (что-то где-то)",
+   "explainRu": "There is стоит перед единственным числом и неисчисляемым словом, there are — перед множественным: There is a cat. There are two eggs. Вопрос: Is there...? Are there...? Отрицание: there isn't / there aren't (any...) или there is no.... Так мы говорим, что что-то существует или находится в каком-то месте.",
+   "ruPitfall": "В русском «есть» часто опускают, поэтому «в холодильнике два яйца» переводят без there: \"In the fridge two eggs\" или \"It is two eggs in the fridge\". Нужно: \"There are two eggs in the fridge.\" Ещё ошибка: форма is/are зависит от того, что названо дальше, а не от места: \"There is two eggs\" неверно в письменной речи.",
+   "confusedWith": [
+    "have-got"
+   ],
+   "unit": 1,
+   "prereq": [],
+   "tags": [
+    "existence",
+    "place"
+   ]
+  },
+  {
+   "id": "present-continuous",
+   "pattern": "be + V-ing",
+   "meaningRu": "действие прямо сейчас, временный период, договорённость на ближайшее будущее",
+   "explainRu": "Строится так: am/is/are + глагол с -ing. Так мы говорим о том, что происходит сейчас (I'm cooking), о временной ситуации (I'm working from home this week) и о запланированном на ближайшее время (We're meeting at six). Привычки и факты — это Present Simple (I work in an office).",
+   "ruPitfall": "В русском одна форма «я работаю» подходит ко всему, поэтому говорят \"I work now\" вместо \"I'm working now\" или пропускают be: \"I working from home\". Ещё не ставят -ing у глаголов состояния: \"I am knowing\", \"I'm wanting coffee\" неверно, нужно \"I know\", \"I want\".",
+   "confusedWith": [
+    "past-simple-vs-continuous"
+   ],
+   "unit": 1,
+   "prereq": [],
+   "tags": [
+    "present",
+    "progressive"
+   ]
+  },
+  {
+   "id": "have-got",
+   "pattern": "have got / have",
+   "meaningRu": "иметь, обладать (у меня есть)",
+   "explainRu": "Have got и have означают «иметь»: I've got a car = I have a car. В американском английском чаще говорят просто have: Do you have a car? I don't have a car. Have got звучит разговорно: I've got a headache, She's got two sisters. Для прошлого форма has/have got не используется, там нужно had.",
+   "ruPitfall": "Смешивают две схемы: \"Do you have got a car?\" (нельзя совмещать do и got). Нужно либо \"Have you got a car?\", либо \"Do you have a car?\". В прошедшем have got не используют: \"I had got a dog\" неверно, нужно \"I had a dog\". Ещё строят фразу по-русски: \"At me is a car\".",
+   "confusedWith": [
+    "there-is-are"
+   ],
+   "unit": 1,
+   "prereq": [],
+   "tags": [
+    "possession"
+   ]
+  },
+  {
+   "id": "can-cant",
+   "pattern": "can / can't + V",
+   "meaningRu": "уметь, мочь, можно / нельзя",
+   "explainRu": "Can + глагол без to: умение (I can swim), возможность (We can meet at six) и разрешение (Can I sit here?). Отрицание — can't, на письме также cannot. Форма не меняется: he can, she can, без -s. Для прошлого нужно could или was able to.",
+   "ruPitfall": "Добавляют to и -s по образцу других глаголов: \"I can to speak English\", \"She cans swim\". После can нет to и нет окончания: \"She can swim.\" Ещё пытаются поставить can в прошлое: \"I can't yesterday\" невозможно, нужно \"I couldn't\".",
+   "confusedWith": [
+    "be-good-at"
+   ],
+   "unit": 1,
+   "prereq": [],
+   "tags": [
+    "modal",
+    "ability",
+    "permission"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "get-adj.01",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "It's getting dark outside.",
+   "ru": "На улице темнеет.",
+   "altEn": [
+    "It's getting dark out.",
+    "It is starting to get dark outside."
+   ],
+   "blocks": [
+    {
+     "en": "It's getting",
+     "ru": "становится"
+    },
+    {
+     "en": "dark",
+     "ru": "темно"
+    },
+    {
+     "en": "outside.",
+     "ru": "на улице"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "get-adj.02",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "The soup is getting cold.",
+   "ru": "Суп остывает.",
+   "altEn": [
+    "The soup is cooling down.",
+    "The soup is getting cold now."
+   ],
+   "blocks": [
+    {
+     "en": "The soup",
+     "ru": "суп"
+    },
+    {
+     "en": "is getting",
+     "ru": "становится"
+    },
+    {
+     "en": "cold.",
+     "ru": "холодным"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "get-adj.03",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "We got lost on the hiking trail.",
+   "ru": "Мы заблудились на туристической тропе.",
+   "altEn": [
+    "We got lost on the trail."
+   ],
+   "blocks": [
+    {
+     "en": "We got lost",
+     "ru": "мы заблудились"
+    },
+    {
+     "en": "on the hiking trail.",
+     "ru": "на туристической тропе"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "get-adj.04",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "I always get nervous before a big presentation.",
+   "ru": "Я всегда нервничаю перед важной презентацией.",
+   "altEn": [
+    "Before a big presentation I always get nervous.",
+    "I always get nervous before an important presentation."
+   ],
+   "blocks": [
+    {
+     "en": "I always get nervous",
+     "ru": "я всегда нервничаю"
+    },
+    {
+     "en": "before",
+     "ru": "перед"
+    },
+    {
+     "en": "a big presentation.",
+     "ru": "важной презентацией"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "get-adj.05",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "It gets very cold in Chicago in January, so bring a warm coat.",
+   "ru": "В Чикаго в январе становится очень холодно, так что возьми тёплое пальто.",
+   "altEn": [
+    "In Chicago it gets very cold in January, so bring a warm coat.",
+    "It gets really cold in Chicago in January, so bring a warm coat."
+   ],
+   "blocks": [
+    {
+     "en": "It gets very cold",
+     "ru": "становится очень холодно"
+    },
+    {
+     "en": "in Chicago in January,",
+     "ru": "в Чикаго в январе"
+    },
+    {
+     "en": "so bring",
+     "ru": "так что возьми"
+    },
+    {
+     "en": "a warm coat.",
+     "ru": "тёплое пальто"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "get-adj.06",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "I think people get angry too quickly when they argue online, and then nobody listens.",
+   "ru": "Мне кажется, люди слишком быстро злятся, когда спорят в интернете, и тогда никто не слушает.",
+   "altEn": [
+    "I think people get angry too fast when they argue online, and then nobody listens.",
+    "I think people get mad too quickly when they argue online, and then nobody listens."
+   ],
+   "blocks": [
+    {
+     "en": "I think",
+     "ru": "мне кажется"
+    },
+    {
+     "en": "people get angry too quickly",
+     "ru": "люди слишком быстро злятся"
+    },
+    {
+     "en": "when they argue online,",
+     "ru": "когда спорят в интернете"
+    },
+    {
+     "en": "and then nobody listens.",
+     "ru": "и тогда никто не слушает"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "there-is-are.01",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "There's a cat on the sofa.",
+   "ru": "На диване кошка.",
+   "altEn": [
+    "A cat is on the sofa.",
+    "There is a cat on the couch."
+   ],
+   "blocks": [
+    {
+     "en": "There's a cat",
+     "ru": "есть кошка"
+    },
+    {
+     "en": "on the sofa.",
+     "ru": "на диване"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "there-is-are.02",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "There are two eggs in the fridge.",
+   "ru": "В холодильнике два яйца.",
+   "altEn": [
+    "There are two eggs in the refrigerator.",
+    "Two eggs are in the fridge."
+   ],
+   "blocks": [
+    {
+     "en": "There are two eggs",
+     "ru": "есть два яйца"
+    },
+    {
+     "en": "in the fridge.",
+     "ru": "в холодильнике"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "there-is-are.03",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "Is there any milk left?",
+   "ru": "Молоко ещё осталось?",
+   "altEn": [
+    "Do we have any milk left?",
+    "Is there still some milk left?"
+   ],
+   "blocks": [
+    {
+     "en": "Is there",
+     "ru": "есть ли"
+    },
+    {
+     "en": "any milk",
+     "ru": "хоть немного молока"
+    },
+    {
+     "en": "left?",
+     "ru": "осталось"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "there-is-are.04",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "There aren't any meetings on Friday.",
+   "ru": "В пятницу нет никаких встреч.",
+   "altEn": [
+    "There are no meetings on Friday.",
+    "We don't have any meetings on Friday."
+   ],
+   "blocks": [
+    {
+     "en": "There aren't",
+     "ru": "нет"
+    },
+    {
+     "en": "any meetings",
+     "ru": "никаких встреч"
+    },
+    {
+     "en": "on Friday.",
+     "ru": "в пятницу"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "there-is-are.05",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "There's a CVS pharmacy on almost every corner in this city.",
+   "ru": "Почти на каждом углу в этом городе есть аптека CVS.",
+   "altEn": [
+    "There is a CVS pharmacy on almost every corner in this city.",
+    "In this city, there's a CVS pharmacy on almost every corner."
+   ],
+   "blocks": [
+    {
+     "en": "There's a CVS pharmacy",
+     "ru": "есть аптека CVS"
+    },
+    {
+     "en": "on almost every corner",
+     "ru": "почти на каждом углу"
+    },
+    {
+     "en": "in this city.",
+     "ru": "в этом городе"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "there-is-are.06",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "Unfortunately, there aren't enough people on our team to finish this project by June.",
+   "ru": "К сожалению, в нашей команде не хватает людей, чтобы закончить этот проект к июню.",
+   "altEn": [
+    "Sadly, there aren't enough people on our team to finish this project by June.",
+    "Unfortunately, there are not enough people on our team to finish this project by June."
+   ],
+   "blocks": [
+    {
+     "en": "Unfortunately,",
+     "ru": "к сожалению"
+    },
+    {
+     "en": "there aren't enough people",
+     "ru": "не хватает людей"
+    },
+    {
+     "en": "on our team",
+     "ru": "в нашей команде"
+    },
+    {
+     "en": "to finish this project by June.",
+     "ru": "чтобы закончить этот проект к июню"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "there-is-are.07",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "I don't think there's any reason to buy a new phone every single year.",
+   "ru": "Не думаю, что есть хоть какая-то причина покупать новый телефон каждый год.",
+   "altEn": [
+    "I don't think there is any reason to buy a new phone every year.",
+    "I don't think there's any reason to buy a new phone every year."
+   ],
+   "blocks": [
+    {
+     "en": "I don't think",
+     "ru": "не думаю"
+    },
+    {
+     "en": "there's any reason",
+     "ru": "что есть хоть какая-то причина"
+    },
+    {
+     "en": "to buy a new phone",
+     "ru": "покупать новый телефон"
+    },
+    {
+     "en": "every single year.",
+     "ru": "каждый год"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "present-continuous.01",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "I'm cooking dinner right now.",
+   "ru": "Я сейчас готовлю ужин.",
+   "altEn": [
+    "Right now I'm cooking dinner.",
+    "I'm making dinner right now."
+   ],
+   "blocks": [
+    {
+     "en": "I'm cooking",
+     "ru": "я готовлю"
+    },
+    {
+     "en": "dinner",
+     "ru": "ужин"
+    },
+    {
+     "en": "right now.",
+     "ru": "прямо сейчас"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "present-continuous.02",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "Why are you standing in the rain?",
+   "ru": "Почему ты стоишь под дождём?",
+   "altEn": [
+    "Why are you standing out in the rain?"
+   ],
+   "blocks": [
+    {
+     "en": "Why",
+     "ru": "почему"
+    },
+    {
+     "en": "are you standing",
+     "ru": "ты стоишь"
+    },
+    {
+     "en": "in the rain?",
+     "ru": "под дождём"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "present-continuous.03",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "We're meeting my parents for dinner on Saturday.",
+   "ru": "В субботу мы встречаемся с моими родителями за ужином.",
+   "altEn": [
+    "On Saturday we're meeting my parents for dinner.",
+    "We're having dinner with my parents on Saturday."
+   ],
+   "blocks": [
+    {
+     "en": "We're meeting",
+     "ru": "мы встречаемся"
+    },
+    {
+     "en": "my parents",
+     "ru": "с моими родителями"
+    },
+    {
+     "en": "for dinner",
+     "ru": "за ужином"
+    },
+    {
+     "en": "on Saturday.",
+     "ru": "в субботу"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "present-continuous.04",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "I'm working from home this week.",
+   "ru": "На этой неделе я работаю из дома.",
+   "altEn": [
+    "This week I'm working from home.",
+    "I'm working remotely this week."
+   ],
+   "blocks": [
+    {
+     "en": "I'm working",
+     "ru": "я работаю"
+    },
+    {
+     "en": "from home",
+     "ru": "из дома"
+    },
+    {
+     "en": "this week.",
+     "ru": "на этой неделе"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "present-continuous.05",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "Gas prices are going up again, so a lot of people are driving less.",
+   "ru": "Цены на бензин снова растут, поэтому многие стали меньше ездить на машине.",
+   "altEn": [
+    "Gas prices are rising again, so many people are driving less.",
+    "Gas prices are going up again, so many people are driving less."
+   ],
+   "blocks": [
+    {
+     "en": "Gas prices are going up again,",
+     "ru": "цены на бензин снова растут"
+    },
+    {
+     "en": "so a lot of people",
+     "ru": "поэтому многие"
+    },
+    {
+     "en": "are driving less.",
+     "ru": "стали меньше ездить"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "present-continuous.06",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "I'm learning to play the guitar, but I'm not practicing enough.",
+   "ru": "Я учусь играть на гитаре, но занимаюсь недостаточно.",
+   "altEn": [
+    "I'm learning the guitar, but I'm not practicing enough.",
+    "I'm learning to play guitar, but I'm not practicing enough."
+   ],
+   "blocks": [
+    {
+     "en": "I'm learning to play the guitar,",
+     "ru": "я учусь играть на гитаре"
+    },
+    {
+     "en": "but I'm not practicing",
+     "ru": "но я не занимаюсь"
+    },
+    {
+     "en": "enough.",
+     "ru": "достаточно"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "present-continuous.07",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "We're hiring two engineers this quarter, so I'm interviewing candidates all week.",
+   "ru": "В этом квартале мы нанимаем двух инженеров, поэтому я всю неделю провожу собеседования.",
+   "altEn": [
+    "This quarter we're hiring two engineers, so I'm interviewing candidates all week.",
+    "We're hiring two engineers this quarter, so I'm interviewing candidates the whole week."
+   ],
+   "blocks": [
+    {
+     "en": "We're hiring two engineers",
+     "ru": "мы нанимаем двух инженеров"
+    },
+    {
+     "en": "this quarter,",
+     "ru": "в этом квартале"
+    },
+    {
+     "en": "so I'm interviewing candidates",
+     "ru": "поэтому я провожу собеседования"
+    },
+    {
+     "en": "all week.",
+     "ru": "всю неделю"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "have-got.01",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "I've got a headache.",
+   "ru": "У меня болит голова.",
+   "altEn": [
+    "I have a headache."
+   ],
+   "blocks": [
+    {
+     "en": "I've got",
+     "ru": "у меня"
+    },
+    {
+     "en": "a headache.",
+     "ru": "головная боль"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "have-got.02",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "Do you have any brothers or sisters?",
+   "ru": "У тебя есть братья или сёстры?",
+   "altEn": [
+    "Have you got any brothers or sisters?",
+    "Do you have any siblings?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you have",
+     "ru": "у тебя есть"
+    },
+    {
+     "en": "any brothers",
+     "ru": "какие-нибудь братья"
+    },
+    {
+     "en": "or sisters?",
+     "ru": "или сёстры"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "have-got.03",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "I've got a meeting at three.",
+   "ru": "У меня встреча в три часа.",
+   "altEn": [
+    "I have a meeting at three.",
+    "I have a meeting at three o'clock."
+   ],
+   "blocks": [
+    {
+     "en": "I've got",
+     "ru": "у меня"
+    },
+    {
+     "en": "a meeting",
+     "ru": "встреча"
+    },
+    {
+     "en": "at three.",
+     "ru": "в три часа"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "have-got.04",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "Most families in my town have two cars.",
+   "ru": "В моём городе у большинства семей по две машины.",
+   "altEn": [
+    "In my town most families have two cars.",
+    "Most families in my town have got two cars."
+   ],
+   "blocks": [
+    {
+     "en": "Most families",
+     "ru": "у большинства семей"
+    },
+    {
+     "en": "in my town",
+     "ru": "в моём городе"
+    },
+    {
+     "en": "have two cars.",
+     "ru": "по две машины"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "have-got.05",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "I've got a new camera, but I haven't got a good lens yet.",
+   "ru": "У меня новая камера, но хорошего объектива пока нет.",
+   "altEn": [
+    "I have a new camera, but I don't have a good lens yet.",
+    "I've got a new camera, but I don't have a good lens yet."
+   ],
+   "blocks": [
+    {
+     "en": "I've got a new camera,",
+     "ru": "у меня новая камера"
+    },
+    {
+     "en": "but I haven't got",
+     "ru": "но у меня нет"
+    },
+    {
+     "en": "a good lens",
+     "ru": "хорошего объектива"
+    },
+    {
+     "en": "yet.",
+     "ru": "пока"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "have-got.06",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "I don't think anyone has got the right to tell you how to live.",
+   "ru": "Не думаю, что у кого-то есть право указывать тебе, как жить.",
+   "altEn": [
+    "I don't think anyone has the right to tell you how to live.",
+    "I don't think anybody has the right to tell you how to live."
+   ],
+   "blocks": [
+    {
+     "en": "I don't think",
+     "ru": "не думаю"
+    },
+    {
+     "en": "anyone has got the right",
+     "ru": "что у кого-то есть право"
+    },
+    {
+     "en": "to tell you",
+     "ru": "указывать тебе"
+    },
+    {
+     "en": "how to live.",
+     "ru": "как жить"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "can-cant.01",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "I can't find my keys.",
+   "ru": "Я не могу найти ключи.",
+   "altEn": [
+    "I cannot find my keys."
+   ],
+   "blocks": [
+    {
+     "en": "I can't find",
+     "ru": "я не могу найти"
+    },
+    {
+     "en": "my keys.",
+     "ru": "свои ключи"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "can-cant.02",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "Can I sit here?",
+   "ru": "Можно мне здесь сесть?",
+   "altEn": [
+    "May I sit here?",
+    "Is it okay if I sit here?"
+   ],
+   "blocks": [
+    {
+     "en": "Can I sit",
+     "ru": "можно мне сесть"
+    },
+    {
+     "en": "here?",
+     "ru": "здесь"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "can-cant.03",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "She can play the piano really well.",
+   "ru": "Она умеет очень хорошо играть на пианино.",
+   "altEn": [
+    "She can play the piano very well."
+   ],
+   "blocks": [
+    {
+     "en": "She can play",
+     "ru": "она умеет играть"
+    },
+    {
+     "en": "the piano",
+     "ru": "на пианино"
+    },
+    {
+     "en": "really well.",
+     "ru": "очень хорошо"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "can-cant.04",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "Can you send me the file today?",
+   "ru": "Можешь отправить мне файл сегодня?",
+   "altEn": [
+    "Could you send me the file today?",
+    "Can you email me the file today?"
+   ],
+   "blocks": [
+    {
+     "en": "Can you send",
+     "ru": "можешь отправить"
+    },
+    {
+     "en": "me",
+     "ru": "мне"
+    },
+    {
+     "en": "the file",
+     "ru": "файл"
+    },
+    {
+     "en": "today?",
+     "ru": "сегодня"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "can-cant.05",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "I can't hear you, the music is too loud.",
+   "ru": "Я тебя не слышу, музыка слишком громкая.",
+   "altEn": [
+    "I can't hear you because the music is too loud.",
+    "The music is too loud, I can't hear you."
+   ],
+   "blocks": [
+    {
+     "en": "I can't hear you,",
+     "ru": "я тебя не слышу"
+    },
+    {
+     "en": "the music",
+     "ru": "музыка"
+    },
+    {
+     "en": "is too loud.",
+     "ru": "слишком громкая"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "can-cant.06",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "We can't ship the order until the client approves the design.",
+   "ru": "Мы не можем отправить заказ, пока клиент не утвердит дизайн.",
+   "altEn": [
+    "We can't send the order until the client approves the design.",
+    "We can't ship the order before the client approves the design."
+   ],
+   "blocks": [
+    {
+     "en": "We can't ship",
+     "ru": "мы не можем отправить"
+    },
+    {
+     "en": "the order",
+     "ru": "заказ"
+    },
+    {
+     "en": "until the client approves",
+     "ru": "пока клиент не утвердит"
+    },
+    {
+     "en": "the design.",
+     "ru": "дизайн"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "can-cant.07",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "In most states, you can turn right on a red light after a full stop.",
+   "ru": "В большинстве штатов можно повернуть направо на красный свет после полной остановки.",
+   "altEn": [
+    "In most states, you can turn right at a red light after coming to a full stop.",
+    "In most states you are allowed to turn right on red after a full stop."
+   ],
+   "blocks": [
+    {
+     "en": "In most states,",
+     "ru": "в большинстве штатов"
+    },
+    {
+     "en": "you can turn right",
+     "ru": "можно повернуть направо"
+    },
+    {
+     "en": "on a red light",
+     "ru": "на красный свет"
+    },
+    {
+     "en": "after a full stop.",
+     "ru": "после полной остановки"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "there-is-are.t1",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "base": "There is a park near my house.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте вопрос (Есть ли рядом с моим домом парк?).",
+     "answers": [
+      "Is there a park near my house?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд, there остаётся на месте: Is there ...?"
+    },
+    {
+     "instructionRu": "Поставьте во множественное число (парки).",
+     "answers": [
+      "There are parks near my house.",
+      "There are some parks near my house.",
+      "There are a few parks near my house."
+     ],
+     "explainRu": "Перед множественным числом нужно are: There are parks."
+    },
+    {
+     "instructionRu": "Сделайте отрицание (парка рядом нет).",
+     "answers": [
+      "There isn't a park near my house.",
+      "There is not a park near my house.",
+      "There's no park near my house.",
+      "There is no park near my house.",
+      "There isn't any park near my house."
+     ],
+     "explainRu": "Отрицание: there isn't a... или there is no...; не добавляйте второе отрицание."
+    },
+    {
+     "instructionRu": "Скажите в прошедшем времени (раньше рядом был парк).",
+     "answers": [
+      "There was a park near my house.",
+      "There used to be a park near my house."
+     ],
+     "explainRu": "В прошедшем is меняется на was, there остаётся: There was..."
+    }
+   ]
+  },
+  {
+   "id": "present-continuous.t1",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "base": "She is reading a book.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте отрицание (она не читает книгу).",
+     "answers": [
+      "She isn't reading a book.",
+      "She is not reading a book.",
+      "She's not reading a book."
+     ],
+     "explainRu": "Отрицание: not после be: is not / isn't + V-ing."
+    },
+    {
+     "instructionRu": "Сделайте вопрос (Она читает книгу?).",
+     "answers": [
+      "Is she reading a book?"
+     ],
+     "explainRu": "В вопросе be выходит вперёд: Is she reading...?"
+    },
+    {
+     "instructionRu": "Задайте вопрос о том, что она читает (what).",
+     "answers": [
+      "What is she reading?",
+      "What's she reading?"
+     ],
+     "explainRu": "Вопросительное слово ставим в начало, потом be и подлежащее: What is she reading?"
+    },
+    {
+     "instructionRu": "Скажите то же про себя (я читаю книгу).",
+     "answers": [
+      "I am reading a book.",
+      "I'm reading a book."
+     ],
+     "explainRu": "С I нужна форма am: I'm reading."
+    }
+   ]
+  },
+  {
+   "id": "can-cant.t1",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "base": "I can swim.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте отрицание (я не умею плавать).",
+     "answers": [
+      "I can't swim.",
+      "I cannot swim.",
+      "I can not swim."
+     ],
+     "explainRu": "Отрицание: can't или cannot; to не нужно."
+    },
+    {
+     "instructionRu": "Задайте вопрос собеседнику (Ты умеешь плавать?).",
+     "answers": [
+      "Can you swim?"
+     ],
+     "explainRu": "В вопросе can выходит вперёд: Can you swim?"
+    },
+    {
+     "instructionRu": "Скажите то же про неё (she).",
+     "answers": [
+      "She can swim."
+     ],
+     "explainRu": "Can не меняется и не получает -s: She can swim."
+    },
+    {
+     "instructionRu": "Скажите в прошлом: в детстве я умел плавать.",
+     "answers": [
+      "I could swim.",
+      "I was able to swim."
+     ],
+     "explainRu": "Для умения в прошлом используют could (или was able to)."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "get-adj.q1",
+   "en": "What happens to you when you don't sleep well?",
+   "sampleAnswers": [
+    "I get tired and cranky, and I can't focus.",
+    "I get really grumpy by noon, and my work gets slow."
+   ],
+   "targets": [
+    "get-adj"
+   ]
+  },
+  {
+   "id": "there-is-are.q1",
+   "en": "Is there anything interesting near your home?",
+   "sampleAnswers": [
+    "Yes, there's a big park and a few good cafes.",
+    "Not really. There aren't any interesting places, just a grocery store and a bus stop."
+   ],
+   "targets": [
+    "there-is-are"
+   ]
+  },
+  {
+   "id": "present-continuous.q1",
+   "en": "What are you doing right now?",
+   "sampleAnswers": [
+    "I'm sitting at my desk, and I'm working on a report.",
+    "I'm answering your question and drinking tea."
+   ],
+   "targets": [
+    "present-continuous"
+   ]
+  },
+  {
+   "id": "have-got.q1",
+   "en": "Do you have any pets?",
+   "sampleAnswers": [
+    "Yes, I've got a dog. He's two years old.",
+    "No, I don't have any pets, but I've got a lot of plants."
+   ],
+   "targets": [
+    "have-got"
+   ]
+  },
+  {
+   "id": "can-cant.q1",
+   "en": "What can you cook well?",
+   "sampleAnswers": [
+    "I can cook pasta and a few simple soups.",
+    "I can make a great omelet, but I can't bake at all."
+   ],
+   "targets": [
+    "can-cant"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "get-adj.s1",
+   "ru": "Расскажите, как вы ведёте себя, когда устаёте, нервничаете или злитесь: что с вами происходит и что вам помогает успокоиться.",
+   "targets": [
+    "get-adj"
+   ]
+  },
+  {
+   "id": "there-is-are.s1",
+   "ru": "Опишите свой район или свою комнату: что там есть, чего там нет и чего вам не хватает.",
+   "targets": [
+    "there-is-are",
+    "have-got"
+   ]
+  },
+  {
+   "id": "present-continuous.s1",
+   "ru": "Расскажите, что происходит вокруг вас прямо сейчас и чем вы занимаетесь на этой неделе: чем отличается нынешний период от обычного.",
+   "targets": [
+    "present-continuous",
+    "there-is-are"
+   ]
+  },
+  {
+   "id": "can-cant.s1",
+   "ru": "Расскажите, что вы умеете делать хорошо, чему хотели бы научиться и что у вас пока не получается. О чём вас можно попросить, а о чём лучше не стоит?",
+   "targets": [
+    "can-cant"
+   ]
+  }
+ ]
+}

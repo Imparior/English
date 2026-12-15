@@ -1,0 +1,1259 @@
+{
+ "constructions": [
+  {
+   "id": "would-you-mind",
+   "pattern": "would you mind + V-ing",
+   "meaningRu": "очень вежливая просьба: «вы не могли бы…», «вы не возражаете, если…»",
+   "explainRu": "Would you mind + V-ing просит собеседника что-то сделать: Would you mind closing the window? Если спрашиваем разрешение для себя, после if идёт прошедшее время: Would you mind if I opened the window? Ответ «пожалуйста, нет проблем» звучит как Not at all или Of course not. Ответ Yes значит «да, я против».",
+   "ruPitfall": "Отвечают \"Yes, please\" в смысле «да, конечно», а по-английски на вопрос mind \"Yes\" значит «да, я возражаю». Нужно сказать \"No, not at all\" или \"Sure\". Ещё ошибка: \"Would you mind to close\", после mind идёт -ing: Would you mind closing.",
+   "confusedWith": [
+    "could-would-you",
+    "how-about"
+   ],
+   "unit": 5,
+   "prereq": [],
+   "tags": [
+    "request",
+    "polite",
+    "gerund"
+   ]
+  },
+  {
+   "id": "could-would-you",
+   "pattern": "could / would you + V",
+   "meaningRu": "вежливая просьба: «не могли бы вы…», «не передадите ли вы…»",
+   "explainRu": "Could you + V и Would you + V вежливо просят человека что-то сделать. Could звучит чуть мягче и встречается чаще. Please можно ставить в начало или в конец. Ответ: Sure, Of course, Sorry, I can't.",
+   "ruPitfall": "Строят просьбу как повелительное предложение без вежливых слов (\"Give me the menu\") или вставляют to: \"Could you to help me?\". Верно: Could you help me, please? После could и would глагол идёт без to.",
+   "confusedWith": [
+    "would-you-mind",
+    "can-cant"
+   ],
+   "unit": 5,
+   "prereq": [
+    "can-cant"
+   ],
+   "tags": [
+    "request",
+    "polite",
+    "modal"
+   ]
+  },
+  {
+   "id": "worth-v-ing",
+   "pattern": "it's worth + V-ing",
+   "meaningRu": "«это стоит того, чтобы…», «имеет смысл…»",
+   "explainRu": "Worth + V-ing говорит, что действие окупится, даже если потребует усилий. Подлежащим может быть it или вещь: It's worth trying, This place is worth visiting. Отрицание: It's not worth waiting. Слово worth всегда сочетается с глаголом на -ing, а не с to.",
+   "ruPitfall": "Говорят \"It's worth to visit\" или \"It's worth of visiting\" по аналогии со «стоит съездить». После worth сразу идёт V-ing, без to и без of: It's worth visiting.",
+   "confusedWith": [
+    "should-ought-to",
+    "how-about"
+   ],
+   "unit": 5,
+   "prereq": [],
+   "tags": [
+    "evaluation",
+    "gerund"
+   ]
+  },
+  {
+   "id": "be-good-at",
+   "pattern": "be good at + V-ing",
+   "meaningRu": "«хорошо что-то делать», «быть сильным в чём-то»",
+   "explainRu": "Be good at + V-ing или существительное говорит об умении: She's good at cooking, I'm good at math. Предлог всегда at. Усилить можно словами really, pretty, terrible: I'm terrible at singing. Противоположное значение: be bad at / not be good at.",
+   "ruPitfall": "Говорят \"I'm good in cooking\" или \"good at cook\". Предлог только at, а глагол после него принимает форму -ing: I'm good at cooking. Ещё ошибка: \"I can cooking well\", лучше I'm good at cooking или I cook well.",
+   "confusedWith": [
+    "can-cant",
+    "be-used-to"
+   ],
+   "unit": 5,
+   "prereq": [],
+   "tags": [
+    "ability",
+    "gerund"
+   ]
+  },
+  {
+   "id": "how-about",
+   "pattern": "how about / what about + V-ing",
+   "meaningRu": "«как насчёт…?», мягкое предложение что-то сделать",
+   "explainRu": "How about + V-ing и What about + V-ing предлагают вариант: How about eating out tonight? Перед существительным получается то же: How about pizza? Хорошие ответы: Sounds good, Why not?, I'd rather not. Для возврата вопроса часто говорят How about you?",
+   "ruPitfall": "Говорят \"How about go to the park?\" или \"How about to go\". После about нужна форма -ing: How about going? Ещё ошибка: вставляют вспомогательный глагол, как \"How about do we go?\". Он здесь не нужен.",
+   "confusedWith": [
+    "why-dont-we",
+    "would-you-mind"
+   ],
+   "unit": 5,
+   "prereq": [
+    "why-dont-we"
+   ],
+   "tags": [
+    "suggestion",
+    "gerund"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "would-you-mind.01",
+   "constructionIds": [
+    "would-you-mind"
+   ],
+   "en": "Would you mind closing the door?",
+   "ru": "Вы не могли бы закрыть дверь?",
+   "altEn": [
+    "Would you mind shutting the door?",
+    "Would you mind closing the door, please?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you mind",
+     "ru": "вы не возражаете"
+    },
+    {
+     "en": "closing",
+     "ru": "закрыть"
+    },
+    {
+     "en": "the door?",
+     "ru": "дверь"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "would-you-mind.02",
+   "constructionIds": [
+    "would-you-mind"
+   ],
+   "en": "Would you mind waiting a minute?",
+   "ru": "Вы не подождёте минутку?",
+   "altEn": [
+    "Would you mind waiting a moment?",
+    "Would you mind waiting for a minute?",
+    "Would you mind waiting a second?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you mind",
+     "ru": "вы не против"
+    },
+    {
+     "en": "waiting",
+     "ru": "подождать"
+    },
+    {
+     "en": "a minute?",
+     "ru": "минутку"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "would-you-mind.03",
+   "constructionIds": [
+    "would-you-mind"
+   ],
+   "en": "Would you mind sending me the file again?",
+   "ru": "Вы не могли бы отправить мне файл ещё раз?",
+   "altEn": [
+    "Would you mind sending the file to me again?",
+    "Would you mind sending me that file again?",
+    "Would you mind sending me the file one more time?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you mind sending",
+     "ru": "вы не могли бы отправить"
+    },
+    {
+     "en": "me the file",
+     "ru": "мне файл"
+    },
+    {
+     "en": "again?",
+     "ru": "ещё раз"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "would-you-mind.04",
+   "constructionIds": [
+    "would-you-mind"
+   ],
+   "en": "Would you mind not parking in front of my driveway?",
+   "ru": "Вы не могли бы не парковаться перед моим въездом?",
+   "altEn": [
+    "Would you mind not blocking my driveway?",
+    "Would you mind not parking in front of my driveway, please?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you mind not parking",
+     "ru": "вы не могли бы не парковаться"
+    },
+    {
+     "en": "in front of",
+     "ru": "перед"
+    },
+    {
+     "en": "my driveway?",
+     "ru": "моим въездом"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "would-you-mind.05",
+   "constructionIds": [
+    "would-you-mind"
+   ],
+   "en": "Would you mind taking a picture of us in front of the fountain?",
+   "ru": "Вы не могли бы нас сфотографировать на фоне фонтана?",
+   "altEn": [
+    "Would you mind taking our picture in front of the fountain?",
+    "Would you mind taking a photo of us in front of the fountain?",
+    "Would you mind taking a picture of us by the fountain?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you mind taking",
+     "ru": "вы не могли бы сделать"
+    },
+    {
+     "en": "a picture of us",
+     "ru": "снимок нас"
+    },
+    {
+     "en": "in front of the fountain?",
+     "ru": "на фоне фонтана"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 4
+  },
+  {
+   "id": "would-you-mind.06",
+   "constructionIds": [
+    "would-you-mind"
+   ],
+   "en": "Would you mind reviewing my draft before it goes to the client this afternoon?",
+   "ru": "Вы не могли бы просмотреть мой черновик, прежде чем он сегодня днём уйдёт клиенту?",
+   "altEn": [
+    "Would you mind looking over my draft before it goes to the client this afternoon?",
+    "Would you mind reviewing my draft before we send it to the client this afternoon?",
+    "Would you mind checking my draft before it goes to the client this afternoon?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you mind reviewing",
+     "ru": "вы не могли бы просмотреть"
+    },
+    {
+     "en": "my draft",
+     "ru": "мой черновик"
+    },
+    {
+     "en": "before it goes to the client",
+     "ru": "прежде чем он уйдёт клиенту"
+    },
+    {
+     "en": "this afternoon?",
+     "ru": "сегодня днём"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "could-would-you.01",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Could you help me, please?",
+   "ru": "Не могли бы вы мне помочь?",
+   "altEn": [
+    "Could you please help me?",
+    "Would you help me, please?",
+    "Would you please help me?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you",
+     "ru": "не могли бы вы"
+    },
+    {
+     "en": "help me,",
+     "ru": "помочь мне"
+    },
+    {
+     "en": "please?",
+     "ru": "пожалуйста"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "could-would-you.02",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Would you pass the salt?",
+   "ru": "Передайте, пожалуйста, соль.",
+   "altEn": [
+    "Could you pass the salt?",
+    "Could you pass me the salt?",
+    "Would you pass me the salt, please?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you pass",
+     "ru": "не передадите"
+    },
+    {
+     "en": "the salt?",
+     "ru": "соль"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "could-would-you.03",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Could you call me back after lunch?",
+   "ru": "Не могли бы вы перезвонить мне после обеда?",
+   "altEn": [
+    "Would you call me back after lunch?",
+    "Could you give me a call back after lunch?",
+    "Could you call me back after lunch, please?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you call me back",
+     "ru": "не могли бы вы перезвонить мне"
+    },
+    {
+     "en": "after lunch?",
+     "ru": "после обеда"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "could-would-you.04",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Could you put the cold items in a separate bag?",
+   "ru": "Не могли бы вы положить холодные продукты в отдельный пакет?",
+   "altEn": [
+    "Would you put the cold items in a separate bag?",
+    "Could you put the cold items in their own bag?",
+    "Could you please put the cold items in a separate bag?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you put",
+     "ru": "не могли бы вы положить"
+    },
+    {
+     "en": "the cold items",
+     "ru": "холодные продукты"
+    },
+    {
+     "en": "in a separate bag?",
+     "ru": "в отдельный пакет"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "could-would-you.05",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Could you recommend a good book about jazz?",
+   "ru": "Не могли бы вы посоветовать хорошую книгу о джазе?",
+   "altEn": [
+    "Would you recommend a good book about jazz?",
+    "Could you recommend a good jazz book?",
+    "Could you recommend a good book on jazz?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you recommend",
+     "ru": "не могли бы вы посоветовать"
+    },
+    {
+     "en": "a good book",
+     "ru": "хорошую книгу"
+    },
+    {
+     "en": "about jazz?",
+     "ru": "о джазе"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "could-would-you.06",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Could you send me the updated schedule before the meeting tomorrow morning?",
+   "ru": "Не могли бы вы прислать мне обновлённое расписание до завтрашней утренней встречи?",
+   "altEn": [
+    "Would you send me the updated schedule before tomorrow morning's meeting?",
+    "Could you send me the updated schedule before the meeting tomorrow morning, please?",
+    "Could you please send me the updated schedule before tomorrow morning's meeting?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you send me",
+     "ru": "не могли бы вы прислать мне"
+    },
+    {
+     "en": "the updated schedule",
+     "ru": "обновлённое расписание"
+    },
+    {
+     "en": "before the meeting",
+     "ru": "до встречи"
+    },
+    {
+     "en": "tomorrow morning?",
+     "ru": "завтра утром"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "could-would-you.07",
+   "constructionIds": [
+    "could-would-you"
+   ],
+   "en": "Could you let me know if you can't come, so I can cancel the reservation?",
+   "ru": "Не могли бы вы сообщить, если не сможете прийти, чтобы я отменил бронь?",
+   "altEn": [
+    "Would you let me know if you can't come so I can cancel the reservation?",
+    "Could you tell me if you can't make it, so I can cancel the reservation?",
+    "Could you let me know if you can't make it so I can cancel the reservation?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you let me know",
+     "ru": "не могли бы вы сообщить мне"
+    },
+    {
+     "en": "if you can't come,",
+     "ru": "если не сможете прийти"
+    },
+    {
+     "en": "so I can cancel",
+     "ru": "чтобы я мог отменить"
+    },
+    {
+     "en": "the reservation?",
+     "ru": "бронь"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  },
+  {
+   "id": "worth-v-ing.01",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "en": "This place is worth visiting.",
+   "ru": "Это место стоит посетить.",
+   "altEn": [
+    "It is worth visiting this place.",
+    "It's worth visiting this place.",
+    "This place is really worth visiting."
+   ],
+   "blocks": [
+    {
+     "en": "This place",
+     "ru": "это место"
+    },
+    {
+     "en": "is worth",
+     "ru": "стоит"
+    },
+    {
+     "en": "visiting.",
+     "ru": "посетить"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "worth-v-ing.02",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "en": "It's worth waiting for a table here.",
+   "ru": "Здесь стоит подождать столик.",
+   "altEn": [
+    "It is worth waiting for a table here.",
+    "Here, it's worth waiting for a table."
+   ],
+   "blocks": [
+    {
+     "en": "It's worth waiting",
+     "ru": "стоит подождать"
+    },
+    {
+     "en": "for a table",
+     "ru": "столик"
+    },
+    {
+     "en": "here.",
+     "ru": "здесь"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "worth-v-ing.03",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "en": "That movie is worth watching twice.",
+   "ru": "Этот фильм стоит посмотреть дважды.",
+   "altEn": [
+    "It's worth watching that movie twice.",
+    "That film is worth watching twice.",
+    "That movie is worth seeing twice."
+   ],
+   "blocks": [
+    {
+     "en": "That movie",
+     "ru": "этот фильм"
+    },
+    {
+     "en": "is worth watching",
+     "ru": "стоит смотреть"
+    },
+    {
+     "en": "twice.",
+     "ru": "дважды"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "worth-v-ing.04",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "en": "It's not worth arguing with the client about one small detail.",
+   "ru": "Не стоит спорить с клиентом из-за одной мелкой детали.",
+   "altEn": [
+    "It's not worth arguing with the client over one small detail.",
+    "It isn't worth arguing with the client about a small detail.",
+    "It is not worth arguing with the client about one small detail."
+   ],
+   "blocks": [
+    {
+     "en": "It's not worth arguing",
+     "ru": "не стоит спорить"
+    },
+    {
+     "en": "with the client",
+     "ru": "с клиентом"
+    },
+    {
+     "en": "about one small detail.",
+     "ru": "из-за одной мелкой детали"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "worth-v-ing.05",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "en": "It's worth comparing prices before you sign up for health insurance.",
+   "ru": "Стоит сравнить цены, прежде чем оформлять медицинскую страховку.",
+   "altEn": [
+    "It's worth comparing prices before signing up for health insurance.",
+    "It is worth comparing prices before you sign up for health insurance.",
+    "It's worth comparing plans before you sign up for health insurance."
+   ],
+   "blocks": [
+    {
+     "en": "It's worth comparing",
+     "ru": "стоит сравнить"
+    },
+    {
+     "en": "prices",
+     "ru": "цены"
+    },
+    {
+     "en": "before you sign up",
+     "ru": "прежде чем оформлять"
+    },
+    {
+     "en": "for health insurance.",
+     "ru": "медицинскую страховку"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "worth-v-ing.06",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "en": "I don't think it's worth spending so much on a phone you'll replace in two years.",
+   "ru": "Не думаю, что стоит так много тратить на телефон, который заменишь через два года.",
+   "altEn": [
+    "I don't think it's worth spending so much money on a phone you'll replace in two years.",
+    "I don't think it's worth spending that much on a phone that you'll replace in two years.",
+    "I don't think spending so much on a phone you'll replace in two years is worth it."
+   ],
+   "blocks": [
+    {
+     "en": "I don't think",
+     "ru": "не думаю"
+    },
+    {
+     "en": "it's worth spending",
+     "ru": "что стоит тратить"
+    },
+    {
+     "en": "so much",
+     "ru": "так много"
+    },
+    {
+     "en": "on a phone",
+     "ru": "на телефон"
+    },
+    {
+     "en": "you'll replace in two years.",
+     "ru": "который заменишь через два года"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "be-good-at.01",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "My brother is good at fixing cars.",
+   "ru": "Мой брат хорошо чинит машины.",
+   "altEn": [
+    "My brother is great at fixing cars.",
+    "My brother is good at repairing cars.",
+    "My brother's good at fixing cars."
+   ],
+   "blocks": [
+    {
+     "en": "My brother",
+     "ru": "мой брат"
+    },
+    {
+     "en": "is good at",
+     "ru": "хорошо умеет"
+    },
+    {
+     "en": "fixing cars.",
+     "ru": "чинить машины"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-good-at.02",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "I'm not good at remembering names.",
+   "ru": "Я плохо запоминаю имена.",
+   "altEn": [
+    "I'm bad at remembering names.",
+    "I am not good at remembering names.",
+    "I'm terrible at remembering names."
+   ],
+   "blocks": [
+    {
+     "en": "I'm not good at",
+     "ru": "я не очень умею"
+    },
+    {
+     "en": "remembering",
+     "ru": "запоминать"
+    },
+    {
+     "en": "names.",
+     "ru": "имена"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-good-at.03",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "She's really good at playing the piano.",
+   "ru": "Она очень хорошо играет на пианино.",
+   "altEn": [
+    "She is really good at playing piano.",
+    "She's very good at playing the piano.",
+    "She's great at playing the piano."
+   ],
+   "blocks": [
+    {
+     "en": "She's really good at",
+     "ru": "она очень хорошо умеет"
+    },
+    {
+     "en": "playing",
+     "ru": "играть"
+    },
+    {
+     "en": "the piano.",
+     "ru": "на пианино"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "be-good-at.04",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "I'm still not great at parallel parking in the city.",
+   "ru": "Я до сих пор не очень умею параллельно парковаться в городе.",
+   "altEn": [
+    "I'm still not very good at parallel parking in the city.",
+    "I am still not good at parallel parking in the city.",
+    "I'm still bad at parallel parking in the city."
+   ],
+   "blocks": [
+    {
+     "en": "I'm still not great at",
+     "ru": "я до сих пор не очень умею"
+    },
+    {
+     "en": "parallel parking",
+     "ru": "параллельно парковаться"
+    },
+    {
+     "en": "in the city.",
+     "ru": "в городе"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "be-good-at.05",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "He's good at explaining technical things in simple words.",
+   "ru": "Он хорошо умеет объяснять технические вещи простыми словами.",
+   "altEn": [
+    "He is good at explaining technical things in simple language.",
+    "He's good at explaining technical stuff in simple words.",
+    "He's great at explaining technical things in simple words."
+   ],
+   "blocks": [
+    {
+     "en": "He's good at explaining",
+     "ru": "он хорошо умеет объяснять"
+    },
+    {
+     "en": "technical things",
+     "ru": "технические вещи"
+    },
+    {
+     "en": "in simple words.",
+     "ru": "простыми словами"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "be-good-at.06",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "I'm pretty good at staying calm when a project falls behind schedule.",
+   "ru": "Я неплохо умею сохранять спокойствие, когда проект отстаёт от графика.",
+   "altEn": [
+    "I'm pretty good at staying calm when a project falls behind.",
+    "I am fairly good at staying calm when a project falls behind schedule.",
+    "I'm pretty good at keeping calm when a project falls behind schedule."
+   ],
+   "blocks": [
+    {
+     "en": "I'm pretty good at",
+     "ru": "я неплохо умею"
+    },
+    {
+     "en": "staying calm",
+     "ru": "сохранять спокойствие"
+    },
+    {
+     "en": "when a project",
+     "ru": "когда проект"
+    },
+    {
+     "en": "falls behind schedule.",
+     "ru": "отстаёт от графика"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "be-good-at.07",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "en": "People who are good at listening usually make better managers than good talkers.",
+   "ru": "Те, кто умеет слушать, обычно становятся лучшими руководителями, чем просто хорошие ораторы.",
+   "altEn": [
+    "People who are good at listening usually make better managers than people who are just good talkers.",
+    "People who are good at listening usually become better managers than good talkers.",
+    "People who are good at listening usually become better managers than good speakers."
+   ],
+   "blocks": [
+    {
+     "en": "People who are good at listening",
+     "ru": "те, кто умеет слушать"
+    },
+    {
+     "en": "usually make",
+     "ru": "обычно становятся"
+    },
+    {
+     "en": "better managers",
+     "ru": "лучшими руководителями"
+    },
+    {
+     "en": "than good talkers.",
+     "ru": "чем просто хорошие ораторы"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "how-about.01",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "How about getting some coffee?",
+   "ru": "Как насчёт кофе?",
+   "altEn": [
+    "What about getting some coffee?",
+    "How about getting a coffee?",
+    "How about grabbing some coffee?"
+   ],
+   "blocks": [
+    {
+     "en": "How about",
+     "ru": "как насчёт того, чтобы"
+    },
+    {
+     "en": "getting",
+     "ru": "взять"
+    },
+    {
+     "en": "some coffee?",
+     "ru": "кофе"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "how-about.02",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "What about asking your sister for help?",
+   "ru": "А что, если попросить сестру о помощи?",
+   "altEn": [
+    "How about asking your sister for help?",
+    "What about asking your sister to help?",
+    "How about asking your sister to help us?"
+   ],
+   "blocks": [
+    {
+     "en": "What about",
+     "ru": "а что, если"
+    },
+    {
+     "en": "asking your sister",
+     "ru": "попросить сестру"
+    },
+    {
+     "en": "for help?",
+     "ru": "о помощи"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "how-about.03",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "How about watching a movie tonight?",
+   "ru": "Как насчёт того, чтобы сегодня вечером посмотреть фильм?",
+   "altEn": [
+    "What about watching a movie tonight?",
+    "How about watching a film tonight?",
+    "What about watching a film tonight?"
+   ],
+   "blocks": [
+    {
+     "en": "How about watching",
+     "ru": "как насчёт того, чтобы посмотреть"
+    },
+    {
+     "en": "a movie",
+     "ru": "фильм"
+    },
+    {
+     "en": "tonight?",
+     "ru": "сегодня вечером"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "how-about.04",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "How about eating out on Friday?",
+   "ru": "Как насчёт того, чтобы в пятницу поужинать в ресторане?",
+   "altEn": [
+    "What about eating out on Friday?",
+    "How about going out to eat on Friday?",
+    "How about having dinner out on Friday?"
+   ],
+   "blocks": [
+    {
+     "en": "How about eating out",
+     "ru": "как насчёт того, чтобы поесть в ресторане"
+    },
+    {
+     "en": "on Friday?",
+     "ru": "в пятницу"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "how-about.05",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "How about moving the meeting to Thursday afternoon?",
+   "ru": "Как насчёт того, чтобы перенести встречу на четверг после обеда?",
+   "altEn": [
+    "What about moving the meeting to Thursday afternoon?",
+    "How about rescheduling the meeting for Thursday afternoon?",
+    "How about moving the meeting to Thursday afternoon, then?"
+   ],
+   "blocks": [
+    {
+     "en": "How about moving",
+     "ru": "как насчёт того, чтобы перенести"
+    },
+    {
+     "en": "the meeting",
+     "ru": "встречу"
+    },
+    {
+     "en": "to Thursday afternoon?",
+     "ru": "на четверг после обеда"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "how-about.06",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "How about skipping the highway and taking the scenic route?",
+   "ru": "Как насчёт того, чтобы свернуть с шоссе и поехать по живописной дороге?",
+   "altEn": [
+    "What about skipping the highway and taking the scenic route?",
+    "How about avoiding the highway and taking the scenic route?",
+    "How about staying off the highway and taking the scenic route?"
+   ],
+   "blocks": [
+    {
+     "en": "How about skipping",
+     "ru": "как насчёт того, чтобы свернуть с"
+    },
+    {
+     "en": "the highway",
+     "ru": "шоссе"
+    },
+    {
+     "en": "and taking",
+     "ru": "и поехать по"
+    },
+    {
+     "en": "the scenic route?",
+     "ru": "живописной дороге"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "how-about.07",
+   "constructionIds": [
+    "how-about"
+   ],
+   "en": "What about using the money to fix the old playground instead of building a new one?",
+   "ru": "А как насчёт того, чтобы потратить деньги на ремонт старой площадки, а не строить новую?",
+   "altEn": [
+    "How about using the money to fix the old playground instead of building a new one?",
+    "What about using the money to repair the old playground instead of building a new one?",
+    "How about using the money to fix up the old playground rather than building a new one?"
+   ],
+   "blocks": [
+    {
+     "en": "What about using",
+     "ru": "а как насчёт того, чтобы потратить"
+    },
+    {
+     "en": "the money",
+     "ru": "деньги"
+    },
+    {
+     "en": "to fix the old playground",
+     "ru": "на ремонт старой площадки"
+    },
+    {
+     "en": "instead of building a new one?",
+     "ru": "вместо того, чтобы строить новую"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "would-you-mind.t1",
+   "constructionIds": [
+    "would-you-mind",
+    "could-would-you"
+   ],
+   "base": "Would you mind closing the door?",
+   "steps": [
+    {
+     "instructionRu": "Перефразируйте просьбу с could: «Не могли бы вы закрыть дверь?»",
+     "answers": [
+      "Could you close the door?",
+      "Could you please close the door?",
+      "Could you close the door, please?"
+     ],
+     "explainRu": "После could идёт глагол без to и без -ing: Could you + V."
+    },
+    {
+     "instructionRu": "Попросите, наоборот, не закрывать дверь, снова через would you mind.",
+     "answers": [
+      "Would you mind not closing the door?"
+     ],
+     "explainRu": "Отрицание ставим перед -ing: would you mind not + V-ing."
+    },
+    {
+     "instructionRu": "Спросите разрешение для себя: «Вы не против, если я закрою дверь?» (if I + прошедшее)",
+     "answers": [
+      "Would you mind if I closed the door?"
+     ],
+     "explainRu": "Когда разрешения просим мы сами, после if ставим прошедшее время: Would you mind if I closed...?"
+    }
+   ]
+  },
+  {
+   "id": "worth-v-ing.t1",
+   "constructionIds": [
+    "worth-v-ing"
+   ],
+   "base": "It's worth visiting the museum.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «не стоит ехать в музей».",
+     "answers": [
+      "It's not worth visiting the museum.",
+      "It isn't worth visiting the museum.",
+      "It is not worth visiting the museum."
+     ],
+     "explainRu": "Отрицание ставим перед worth. После worth по-прежнему V-ing."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Стоит ли посещать музей?»",
+     "answers": [
+      "Is it worth visiting the museum?"
+     ],
+     "explainRu": "В вопросе to be выходит вперёд: Is it worth + V-ing?"
+    },
+    {
+     "instructionRu": "Скажите то же иначе, сделав подлежащим the museum: «Музей стоит посетить».",
+     "answers": [
+      "The museum is worth visiting."
+     ],
+     "explainRu": "Если подлежащим становится вещь, дополнение после -ing пропадает: The museum is worth visiting (не visiting it)."
+    }
+   ]
+  },
+  {
+   "id": "be-good-at.t1",
+   "constructionIds": [
+    "be-good-at"
+   ],
+   "base": "She is good at drawing.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что она плохо рисует (используйте bad).",
+     "answers": [
+      "She is bad at drawing.",
+      "She's bad at drawing."
+     ],
+     "explainRu": "Противоположность good at — bad at. Глагол снова в форме -ing."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Она хорошо рисует?»",
+     "answers": [
+      "Is she good at drawing?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд: Is she good at + V-ing?"
+    },
+    {
+     "instructionRu": "Замените drawing на cooking и добавьте very: «Она очень хорошо готовит».",
+     "answers": [
+      "She is very good at cooking.",
+      "She's very good at cooking."
+     ],
+     "explainRu": "Very ставим перед good. Предлог at остаётся: very good at cooking."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "would-you-mind.q1",
+   "en": "A stranger's phone is playing loud music on the train. How do you ask politely?",
+   "sampleAnswers": [
+    "Excuse me, would you mind turning the volume down?",
+    "Would you mind lowering the volume a little, please?"
+   ],
+   "targets": [
+    "would-you-mind"
+   ]
+  },
+  {
+   "id": "could-would-you.q1",
+   "en": "You are at a coffee shop and you want your latte with oat milk. What do you say to the barista?",
+   "sampleAnswers": [
+    "Could you make it with oat milk, please?",
+    "Would you use oat milk instead, please?"
+   ],
+   "targets": [
+    "could-would-you"
+   ]
+  },
+  {
+   "id": "worth-v-ing.q1",
+   "en": "Is there something in your city that's worth visiting?",
+   "sampleAnswers": [
+    "The old town is definitely worth visiting, especially in the evening.",
+    "The botanical garden is worth seeing in spring. It's worth getting there early."
+   ],
+   "targets": [
+    "worth-v-ing"
+   ]
+  },
+  {
+   "id": "be-good-at.q1",
+   "en": "What are you good at?",
+   "sampleAnswers": [
+    "I'm pretty good at cooking, especially soups.",
+    "I'm good at fixing things around the house, and I'm good at explaining things to people."
+   ],
+   "targets": [
+    "be-good-at"
+   ]
+  },
+  {
+   "id": "how-about.q1",
+   "en": "Your friend can't decide where to eat dinner. What do you suggest?",
+   "sampleAnswers": [
+    "How about trying that new Thai place?",
+    "What about going to the Italian restaurant on Main Street?"
+   ],
+   "targets": [
+    "how-about"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "worth-v-ing.s1",
+   "ru": "Расскажите о месте или занятии в вашем городе, которое стоит посетить или попробовать, и о том, на что тратить время не стоит.",
+   "targets": [
+    "worth-v-ing"
+   ]
+  },
+  {
+   "id": "be-good-at.s1",
+   "ru": "Расскажите, что у вас получается хорошо, а что хуже. Приведите по два-три примера из работы и из жизни.",
+   "targets": [
+    "be-good-at"
+   ]
+  },
+  {
+   "id": "how-about.s1",
+   "ru": "Вы с другом выбираете, чем заняться в выходные. Предложите несколько вариантов и отреагируйте на его идеи.",
+   "targets": [
+    "how-about",
+    "why-dont-we"
+   ]
+  }
+ ]
+}

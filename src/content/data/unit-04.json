@@ -1,0 +1,1205 @@
+{
+ "constructions": [
+  {
+   "id": "would-rather",
+   "pattern": "would rather + V",
+   "meaningRu": "предпочтение: «я бы лучше…», «я предпочёл бы…»",
+   "explainRu": "После would rather стоит глагол без to: I'd rather stay home. Отрицание: I'd rather not go. Сравниваем через than: I'd rather walk than drive. Если предпочтение касается другого человека, глагол ставим в прошедшее время: I'd rather you called me later.",
+   "ruPitfall": "Добавляют to по аналогии с «хочу остаться»: \"I'd rather to stay home\" или \"I'd rather not to go\". После would rather to не нужен: I'd rather stay home, I'd rather not go.",
+   "confusedWith": [
+    "had-better",
+    "should-ought-to"
+   ],
+   "unit": 4,
+   "prereq": [],
+   "tags": [
+    "preference",
+    "modal"
+   ]
+  },
+  {
+   "id": "had-better",
+   "pattern": "had better + V",
+   "meaningRu": "настоятельный совет с намёком на последствия: «тебе лучше бы…», «а то…»",
+   "explainRu": "После had better идёт глагол без to, а had почти всегда сокращается: You'd better go. Речь о настоящем или ближайшем будущем, не о прошлом. Звучит жёстче, чем should: если не послушаешься, будут проблемы. Отрицание: You'd better not be late.",
+   "ruPitfall": "Думают, что had указывает на прошлое или нужен to: \"You had better went\" и \"You better to go\". Верно: You'd better go. А отрицание ставят не туда: \"You hadn't better go\", правильно You'd better not go.",
+   "confusedWith": [
+    "should-ought-to",
+    "would-rather"
+   ],
+   "unit": 4,
+   "prereq": [],
+   "tags": [
+    "advice",
+    "modal"
+   ]
+  },
+  {
+   "id": "should-ought-to",
+   "pattern": "should / ought to + V",
+   "meaningRu": "совет и мягкая обязанность: «стоит», «следует», «надо бы»",
+   "explainRu": "Should + V и ought to + V дают совет или говорят, что правильно так делать. Should встречается чаще, ought to звучит чуть книжнее. Отрицание: shouldn't + V. Это мягче, чем had better: никакой угрозы последствий здесь нет.",
+   "ruPitfall": "Ставят to после should и забывают to после ought: \"You should to see a doctor\", \"You ought see a doctor\". Верно: You should see a doctor, You ought to see a doctor. Ещё добавляют -s: \"She should goes\".",
+   "confusedWith": [
+    "had-better",
+    "have-to"
+   ],
+   "unit": 4,
+   "prereq": [],
+   "tags": [
+    "advice",
+    "modal"
+   ]
+  },
+  {
+   "id": "why-dont-we",
+   "pattern": "why don't we / let's + V",
+   "meaningRu": "предложение сделать что-то вместе: «давай…», «почему бы нам не…»",
+   "explainRu": "Why don't we + V и Let's + V предлагают сделать что-то вдвоём или всей компанией. Let's короче и звучит естественнее в быту. Отказ предлагаем так: Let's not + V. Why don't you + V — это уже совет одному человеку.",
+   "ruPitfall": "Отвечают на \"Why don't we go?\" причиной («Потому что…»), как на вопрос «почему мы не идём?». Это предложение, а не вопрос. Ещё ошибка: \"Let's to go\", \"Let's going\". После let's идёт голый глагол: Let's go.",
+   "confusedWith": [
+    "how-about",
+    "should-ought-to"
+   ],
+   "unit": 4,
+   "prereq": [],
+   "tags": [
+    "suggestion"
+   ]
+  },
+  {
+   "id": "its-time-to",
+   "pattern": "it's time to + V",
+   "meaningRu": "«пора что-то сделать»",
+   "explainRu": "It's time to + V значит «пора». Перед существительным используем for: It's time for lunch. Если хотим упрекнуть («давно пора»), говорим It's about time you called her, после you идёт прошедшее время.",
+   "ruPitfall": "Говорят \"It's time go home\" или \"It's time for go home\". После time нужно to + глагол, а после for только существительное: It's time to go home, It's time for bed. Также теряют it: \"Is time to go\".",
+   "confusedWith": [
+    "had-better",
+    "be-about-to"
+   ],
+   "unit": 4,
+   "prereq": [],
+   "tags": [
+    "time"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "would-rather.01",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "I'd rather stay home tonight.",
+   "ru": "Я лучше останусь сегодня дома.",
+   "altEn": [
+    "I would rather stay home tonight.",
+    "Tonight I'd rather stay home.",
+    "I'd rather stay at home tonight."
+   ],
+   "blocks": [
+    {
+     "en": "I'd rather stay",
+     "ru": "я лучше останусь"
+    },
+    {
+     "en": "home",
+     "ru": "дома"
+    },
+    {
+     "en": "tonight.",
+     "ru": "сегодня вечером"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "would-rather.02",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "I'd rather not talk about it.",
+   "ru": "Я бы не хотел об этом говорить.",
+   "altEn": [
+    "I would rather not talk about it.",
+    "I'd rather not discuss it.",
+    "I would rather not discuss it."
+   ],
+   "blocks": [
+    {
+     "en": "I'd rather not talk",
+     "ru": "я бы предпочёл не говорить"
+    },
+    {
+     "en": "about it.",
+     "ru": "об этом"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "would-rather.03",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "Would you rather meet in the morning?",
+   "ru": "Вам удобнее встретиться утром?",
+   "altEn": [
+    "Would you rather have the meeting in the morning?",
+    "Would you prefer to meet in the morning?",
+    "Would you rather have a meeting in the morning?"
+   ],
+   "blocks": [
+    {
+     "en": "Would you rather meet",
+     "ru": "вам удобнее встретиться"
+    },
+    {
+     "en": "in the morning?",
+     "ru": "утром"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "would-rather.04",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "I'd rather pay by card than carry cash.",
+   "ru": "Я лучше заплачу картой, чем буду таскать с собой наличные.",
+   "altEn": [
+    "I would rather pay by card than carry cash.",
+    "I'd rather pay with a card than carry cash.",
+    "I'd rather pay with my card than carry cash around."
+   ],
+   "blocks": [
+    {
+     "en": "I'd rather pay",
+     "ru": "я лучше заплачу"
+    },
+    {
+     "en": "by card",
+     "ru": "картой"
+    },
+    {
+     "en": "than carry cash.",
+     "ru": "чем носить наличные"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "would-rather.05",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "He'd rather play guitar than watch TV after work.",
+   "ru": "После работы он лучше поиграет на гитаре, чем будет смотреть телевизор.",
+   "altEn": [
+    "After work he'd rather play guitar than watch TV.",
+    "He would rather play the guitar than watch TV after work.",
+    "After work he would rather play the guitar than watch TV."
+   ],
+   "blocks": [
+    {
+     "en": "He'd rather play guitar",
+     "ru": "он лучше поиграет на гитаре"
+    },
+    {
+     "en": "than watch TV",
+     "ru": "чем смотреть телевизор"
+    },
+    {
+     "en": "after work.",
+     "ru": "после работы"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "would-rather.06",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "Honestly, I'd rather work for a small company than a huge corporation.",
+   "ru": "Честно говоря, я лучше буду работать в маленькой компании, чем в огромной корпорации.",
+   "altEn": [
+    "Honestly, I would rather work for a small company than for a huge corporation.",
+    "To be honest, I'd rather work for a small company than a huge corporation.",
+    "Honestly, I'd rather work at a small company than at a huge corporation."
+   ],
+   "blocks": [
+    {
+     "en": "Honestly,",
+     "ru": "честно говоря"
+    },
+    {
+     "en": "I'd rather work",
+     "ru": "я лучше буду работать"
+    },
+    {
+     "en": "for a small company",
+     "ru": "в маленькой компании"
+    },
+    {
+     "en": "than a huge corporation.",
+     "ru": "чем в огромной корпорации"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "would-rather.07",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "I'd rather you sent me the final numbers before the meeting starts.",
+   "ru": "Я бы предпочёл, чтобы вы прислали мне окончательные цифры до начала встречи.",
+   "altEn": [
+    "I would rather you sent me the final numbers before the meeting starts.",
+    "I'd rather you sent me the final numbers before the meeting begins.",
+    "I'd rather you sent me the final figures before the meeting starts."
+   ],
+   "blocks": [
+    {
+     "en": "I'd rather you sent me",
+     "ru": "я бы предпочёл, чтобы вы прислали мне"
+    },
+    {
+     "en": "the final numbers",
+     "ru": "окончательные цифры"
+    },
+    {
+     "en": "before the meeting starts.",
+     "ru": "до начала встречи"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "had-better.01",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better hurry up.",
+   "ru": "Тебе лучше поторопиться.",
+   "altEn": [
+    "You had better hurry up.",
+    "You'd better hurry.",
+    "You had better hurry."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better",
+     "ru": "тебе лучше"
+    },
+    {
+     "en": "hurry up.",
+     "ru": "поторопиться"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "had-better.02",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "We'd better leave now.",
+   "ru": "Нам лучше выйти прямо сейчас.",
+   "altEn": [
+    "We had better leave now.",
+    "We'd better go now.",
+    "We'd better leave right now."
+   ],
+   "blocks": [
+    {
+     "en": "We'd better leave",
+     "ru": "нам лучше выйти"
+    },
+    {
+     "en": "now.",
+     "ru": "сейчас"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "had-better.03",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better take an umbrella.",
+   "ru": "Тебе лучше взять зонт.",
+   "altEn": [
+    "You had better take an umbrella.",
+    "You'd better bring an umbrella.",
+    "You'd better take your umbrella."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better take",
+     "ru": "тебе лучше взять"
+    },
+    {
+     "en": "an umbrella.",
+     "ru": "зонт"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "had-better.04",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better not be late for the interview.",
+   "ru": "Тебе лучше не опаздывать на собеседование.",
+   "altEn": [
+    "You had better not be late for the interview.",
+    "You'd better not be late to the interview.",
+    "You'd better not be late for your interview."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better not",
+     "ru": "тебе лучше не"
+    },
+    {
+     "en": "be late",
+     "ru": "опаздывать"
+    },
+    {
+     "en": "for the interview.",
+     "ru": "на собеседование"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "had-better.05",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "We'd better call the client before he finds out from someone else.",
+   "ru": "Нам лучше позвонить клиенту, пока он не узнал об этом от кого-то другого.",
+   "altEn": [
+    "We had better call the client before he hears it from someone else.",
+    "We'd better call the client before he hears about it from someone else.",
+    "We'd better call the client before someone else tells him."
+   ],
+   "blocks": [
+    {
+     "en": "We'd better call",
+     "ru": "нам лучше позвонить"
+    },
+    {
+     "en": "the client",
+     "ru": "клиенту"
+    },
+    {
+     "en": "before he finds out",
+     "ru": "пока он не узнал"
+    },
+    {
+     "en": "from someone else.",
+     "ru": "от кого-то другого"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "had-better.06",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better keep your receipt, or the store won't take it back.",
+   "ru": "Лучше сохрани чек, а то в магазине не примут товар обратно.",
+   "altEn": [
+    "You had better keep your receipt, or the store won't take it back.",
+    "You'd better keep your receipt, otherwise the store won't take it back.",
+    "You'd better hold on to your receipt, or the store won't take it back."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better keep",
+     "ru": "тебе лучше сохранить"
+    },
+    {
+     "en": "your receipt,",
+     "ru": "чек"
+    },
+    {
+     "en": "or the store",
+     "ru": "а то магазин"
+    },
+    {
+     "en": "won't take it back.",
+     "ru": "не примет обратно"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "should-ought-to.01",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "You should drink more water.",
+   "ru": "Тебе стоит пить больше воды.",
+   "altEn": [
+    "You ought to drink more water.",
+    "You should be drinking more water."
+   ],
+   "blocks": [
+    {
+     "en": "You should drink",
+     "ru": "тебе стоит пить"
+    },
+    {
+     "en": "more water.",
+     "ru": "больше воды"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "should-ought-to.02",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "I should call my mom tonight.",
+   "ru": "Мне надо бы позвонить маме сегодня вечером.",
+   "altEn": [
+    "I ought to call my mom tonight.",
+    "Tonight I should call my mom.",
+    "I should call my mother tonight."
+   ],
+   "blocks": [
+    {
+     "en": "I should call",
+     "ru": "мне надо позвонить"
+    },
+    {
+     "en": "my mom",
+     "ru": "маме"
+    },
+    {
+     "en": "tonight.",
+     "ru": "сегодня вечером"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "should-ought-to.03",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "You should ask your manager for feedback.",
+   "ru": "Тебе стоит попросить у начальника обратную связь.",
+   "altEn": [
+    "You ought to ask your manager for feedback.",
+    "You should ask your boss for feedback.",
+    "You should ask your manager for some feedback."
+   ],
+   "blocks": [
+    {
+     "en": "You should ask",
+     "ru": "тебе стоит попросить"
+    },
+    {
+     "en": "your manager",
+     "ru": "у своего начальника"
+    },
+    {
+     "en": "for feedback.",
+     "ru": "обратную связь"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "should-ought-to.04",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "He ought to see a doctor about that cough.",
+   "ru": "Ему стоит показаться врачу из-за этого кашля.",
+   "altEn": [
+    "He should see a doctor about that cough.",
+    "He should see a doctor about his cough.",
+    "He ought to go see a doctor about that cough."
+   ],
+   "blocks": [
+    {
+     "en": "He ought to see",
+     "ru": "ему стоит показаться"
+    },
+    {
+     "en": "a doctor",
+     "ru": "врачу"
+    },
+    {
+     "en": "about that cough.",
+     "ru": "из-за этого кашля"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "should-ought-to.05",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "You shouldn't tip less than fifteen percent at a restaurant.",
+   "ru": "В ресторане не стоит оставлять чаевые меньше пятнадцати процентов.",
+   "altEn": [
+    "You shouldn't tip less than fifteen percent in a restaurant.",
+    "You shouldn't leave less than fifteen percent at a restaurant.",
+    "At a restaurant, you shouldn't tip less than fifteen percent."
+   ],
+   "blocks": [
+    {
+     "en": "You shouldn't tip",
+     "ru": "не стоит оставлять чаевые"
+    },
+    {
+     "en": "less than fifteen percent",
+     "ru": "меньше пятнадцати процентов"
+    },
+    {
+     "en": "at a restaurant.",
+     "ru": "в ресторане"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "should-ought-to.06",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "I think people should vote even if they don't like the candidates.",
+   "ru": "Я думаю, люди должны голосовать, даже если им не нравятся кандидаты.",
+   "altEn": [
+    "I think people ought to vote even if they don't like the candidates.",
+    "I think people should vote even if they dislike the candidates.",
+    "I think people should vote, even when they don't like the candidates."
+   ],
+   "blocks": [
+    {
+     "en": "I think",
+     "ru": "я думаю"
+    },
+    {
+     "en": "people should vote",
+     "ru": "людям стоит голосовать"
+    },
+    {
+     "en": "even if",
+     "ru": "даже если"
+    },
+    {
+     "en": "they don't like the candidates.",
+     "ru": "им не нравятся кандидаты"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "should-ought-to.07",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "We ought to finish the slides today so we aren't rushing on Monday.",
+   "ru": "Нам стоит закончить слайды сегодня, чтобы не спешить в понедельник.",
+   "altEn": [
+    "We should finish the slides today so we aren't rushing on Monday.",
+    "We should finish the slides today so that we don't have to rush on Monday.",
+    "We ought to finish the slides today so we won't be rushing on Monday."
+   ],
+   "blocks": [
+    {
+     "en": "We ought to finish",
+     "ru": "нам стоит закончить"
+    },
+    {
+     "en": "the slides today",
+     "ru": "слайды сегодня"
+    },
+    {
+     "en": "so we aren't rushing",
+     "ru": "чтобы не спешить"
+    },
+    {
+     "en": "on Monday.",
+     "ru": "в понедельник"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "why-dont-we.01",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Let's order pizza tonight.",
+   "ru": "Давай закажем пиццу сегодня вечером.",
+   "altEn": [
+    "Why don't we order pizza tonight?",
+    "Let's get pizza tonight.",
+    "Tonight let's order pizza."
+   ],
+   "blocks": [
+    {
+     "en": "Let's order",
+     "ru": "давай закажем"
+    },
+    {
+     "en": "pizza",
+     "ru": "пиццу"
+    },
+    {
+     "en": "tonight.",
+     "ru": "сегодня вечером"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "why-dont-we.02",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we take a walk?",
+   "ru": "Может, прогуляемся?",
+   "altEn": [
+    "Let's take a walk.",
+    "Let's go for a walk.",
+    "Why don't we go for a walk?"
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we",
+     "ru": "почему бы нам не"
+    },
+    {
+     "en": "take a walk?",
+     "ru": "прогуляться"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "why-dont-we.03",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Let's not argue about money tonight.",
+   "ru": "Давай не будем сегодня спорить о деньгах.",
+   "altEn": [
+    "Let's not fight about money tonight.",
+    "Let's not argue about money this evening.",
+    "Tonight let's not argue about money."
+   ],
+   "blocks": [
+    {
+     "en": "Let's not argue",
+     "ru": "давай не будем спорить"
+    },
+    {
+     "en": "about money",
+     "ru": "о деньгах"
+    },
+    {
+     "en": "tonight.",
+     "ru": "сегодня"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "why-dont-we.04",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Let's take a short break and come back at three.",
+   "ru": "Давайте сделаем небольшой перерыв и вернёмся в три.",
+   "altEn": [
+    "Why don't we take a short break and come back at three?",
+    "Let's take a quick break and come back at three.",
+    "Let's take a short break and be back at three."
+   ],
+   "blocks": [
+    {
+     "en": "Let's take a short break",
+     "ru": "давайте сделаем небольшой перерыв"
+    },
+    {
+     "en": "and come back",
+     "ru": "и вернёмся"
+    },
+    {
+     "en": "at three.",
+     "ru": "в три"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "why-dont-we.05",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we try that new climbing gym on Saturday?",
+   "ru": "Давай в субботу сходим в тот новый скалодром?",
+   "altEn": [
+    "Let's try that new climbing gym on Saturday.",
+    "Why don't we check out that new climbing gym on Saturday?",
+    "On Saturday, why don't we try that new climbing gym?"
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we try",
+     "ru": "почему бы нам не попробовать"
+    },
+    {
+     "en": "that new climbing gym",
+     "ru": "тот новый скалодром"
+    },
+    {
+     "en": "on Saturday?",
+     "ru": "в субботу"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "why-dont-we.06",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we move the deadline to Friday so everyone has more time?",
+   "ru": "Почему бы нам не перенести срок на пятницу, чтобы у всех было больше времени?",
+   "altEn": [
+    "Let's move the deadline to Friday so everyone has more time.",
+    "Why don't we push the deadline to Friday so everyone has more time?",
+    "Why don't we move the deadline to Friday so that everyone has more time?"
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we move",
+     "ru": "почему бы нам не перенести"
+    },
+    {
+     "en": "the deadline",
+     "ru": "срок"
+    },
+    {
+     "en": "to Friday",
+     "ru": "на пятницу"
+    },
+    {
+     "en": "so everyone has more time?",
+     "ru": "чтобы у всех было больше времени"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "why-dont-we.07",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we skip the crowds on Black Friday and shop online instead?",
+   "ru": "Давай не будем толкаться в толпе в «чёрную пятницу», а закажем всё онлайн.",
+   "altEn": [
+    "Let's skip the crowds on Black Friday and shop online instead.",
+    "Why don't we avoid the crowds on Black Friday and shop online instead?",
+    "Let's skip the Black Friday crowds and shop online instead."
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we skip",
+     "ru": "почему бы нам не обойтись без"
+    },
+    {
+     "en": "the crowds",
+     "ru": "толпы"
+    },
+    {
+     "en": "on Black Friday",
+     "ru": "в «чёрную пятницу»"
+    },
+    {
+     "en": "and shop online instead?",
+     "ru": "и купить всё онлайн"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "its-time-to.01",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to go home.",
+   "ru": "Пора домой.",
+   "altEn": [
+    "It is time to go home.",
+    "It's time to head home.",
+    "It's time to go back home."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to go home.",
+     "ru": "идти домой"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "its-time-to.02",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to take out the trash.",
+   "ru": "Пора выносить мусор.",
+   "altEn": [
+    "It's time to take the trash out.",
+    "It's time to take the garbage out.",
+    "It is time to take out the trash."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to take out",
+     "ru": "вынести"
+    },
+    {
+     "en": "the trash.",
+     "ru": "мусор"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "its-time-to.03",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to restring my guitar.",
+   "ru": "Пора поменять струны на гитаре.",
+   "altEn": [
+    "It is time to restring my guitar.",
+    "It's time to put new strings on my guitar.",
+    "It's time to change the strings on my guitar."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to restring",
+     "ru": "поменять струны"
+    },
+    {
+     "en": "my guitar.",
+     "ru": "на гитаре"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "its-time-to.04",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to talk about next year's budget.",
+   "ru": "Пора обсудить бюджет на следующий год.",
+   "altEn": [
+    "It is time to talk about next year's budget.",
+    "It's time to discuss next year's budget.",
+    "It's time to discuss the budget for next year."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to talk about",
+     "ru": "обсудить"
+    },
+    {
+     "en": "next year's budget.",
+     "ru": "бюджет на следующий год"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "its-time-to.05",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to renew your driver's license before the DMV gets busy.",
+   "ru": "Пора продлевать водительские права, пока в DMV не стало людно.",
+   "altEn": [
+    "It is time to renew your driver's license before the DMV gets busy.",
+    "It's time to renew your driver's license before the DMV gets crowded.",
+    "It's time to renew your driver's license before the DMV fills up."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to renew",
+     "ru": "продлить"
+    },
+    {
+     "en": "your driver's license",
+     "ru": "водительские права"
+    },
+    {
+     "en": "before the DMV gets busy.",
+     "ru": "пока в DMV не стало людно"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "its-time-to.06",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to stop pretending that burnout is just a personal weakness.",
+   "ru": "Пора перестать делать вид, что выгорание — это просто личная слабость.",
+   "altEn": [
+    "It's time to stop pretending burnout is just a personal weakness.",
+    "It is time to stop pretending that burnout is only a personal weakness.",
+    "It's time to stop pretending that burnout is only a personal weakness."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to stop pretending",
+     "ru": "перестать делать вид"
+    },
+    {
+     "en": "that burnout is",
+     "ru": "что выгорание — это"
+    },
+    {
+     "en": "just a personal weakness.",
+     "ru": "просто личная слабость"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "would-rather.t1",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "base": "I'd rather stay home tonight.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «я бы лучше не…».",
+     "answers": [
+      "I'd rather not stay home tonight.",
+      "I would rather not stay home tonight."
+     ],
+     "explainRu": "Отрицание ставим после rather: would rather not + V. Вспомогательное don't здесь не нужно."
+    },
+    {
+     "instructionRu": "Задайте вопрос собеседнику: «А ты бы предпочёл остаться дома сегодня вечером?»",
+     "answers": [
+      "Would you rather stay home tonight?",
+      "Would you rather stay at home tonight?"
+     ],
+     "explainRu": "В вопросе would выходит вперёд, а rather остаётся рядом с подлежащим: Would you rather + V?"
+    },
+    {
+     "instructionRu": "Добавьте сравнение: «чем пойти куда-нибудь» (go out).",
+     "answers": [
+      "I'd rather stay home tonight than go out.",
+      "I would rather stay home tonight than go out.",
+      "I'd rather stay home than go out tonight."
+     ],
+     "explainRu": "Для сравнения ставим than и снова глагол без to: would rather A than B."
+    }
+   ]
+  },
+  {
+   "id": "should-ought-to.t1",
+   "constructionIds": [
+    "should-ought-to",
+    "had-better"
+   ],
+   "base": "You should call your sister.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте отрицательное предложение: «тебе не стоит звонить сестре».",
+     "answers": [
+      "You shouldn't call your sister.",
+      "You should not call your sister."
+     ],
+     "explainRu": "Отрицание: shouldn't + V, без to и без do."
+    },
+    {
+     "instructionRu": "Задайте вопрос от первого лица: «Мне позвонить сестре?»",
+     "answers": [
+      "Should I call my sister?"
+     ],
+     "explainRu": "В вопросе should выходит вперёд: Should + подлежащее + V. Не забудьте поменять your на my."
+    },
+    {
+     "instructionRu": "Замените should на ought to: «тебе следует позвонить сестре».",
+     "answers": [
+      "You ought to call your sister."
+     ],
+     "explainRu": "Ought to значит почти то же, что should, но после ought нужен to."
+    },
+    {
+     "instructionRu": "Скажите жёстче, с намёком на последствия: «тебе лучше бы позвонить сестре» (had better).",
+     "answers": [
+      "You'd better call your sister.",
+      "You had better call your sister."
+     ],
+     "explainRu": "Had better — это уже предупреждение: если не позвонишь, будут проблемы. После него глагол без to."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "would-rather.q1",
+   "en": "Would you rather live in a big city or in a small town?",
+   "sampleAnswers": [
+    "I'd rather live in a small town because it's quieter.",
+    "I'd rather live in a big city than in a small town. There's always something to do."
+   ],
+   "targets": [
+    "would-rather"
+   ]
+  },
+  {
+   "id": "had-better.q1",
+   "en": "Your friend has a bad cold but wants to go to the gym. What do you tell him?",
+   "sampleAnswers": [
+    "You'd better stay home and rest.",
+    "You'd better not go to the gym today, or you'll feel worse."
+   ],
+   "targets": [
+    "had-better"
+   ]
+  },
+  {
+   "id": "should-ought-to.q1",
+   "en": "What should a person do to stay healthy?",
+   "sampleAnswers": [
+    "You should eat well and exercise a few times a week.",
+    "I think people ought to sleep at least seven hours and drink more water."
+   ],
+   "targets": [
+    "should-ought-to"
+   ]
+  },
+  {
+   "id": "why-dont-we.q1",
+   "en": "It's Saturday and you and your friend have no plans. What do you suggest?",
+   "sampleAnswers": [
+    "Why don't we go to the beach?",
+    "Let's see a movie, and then why don't we get dinner?"
+   ],
+   "targets": [
+    "why-dont-we"
+   ]
+  },
+  {
+   "id": "its-time-to.q1",
+   "en": "It's eleven p.m. and your roommate is still playing video games. What do you say?",
+   "sampleAnswers": [
+    "It's time to turn it off and go to bed.",
+    "It's time to go to sleep. We both have to get up early."
+   ],
+   "targets": [
+    "its-time-to"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "would-rather.s1",
+   "ru": "Расскажите, как вы предпочитаете проводить выходные: дома или куда-то выбираясь. Объясните почему и сравните два варианта (I'd rather… than…).",
+   "targets": [
+    "would-rather"
+   ]
+  },
+  {
+   "id": "should-ought-to.s1",
+   "ru": "Дайте совет другу, который хочет больше двигаться и лучше спать. Что ему стоит делать, а чего не стоит?",
+   "targets": [
+    "should-ought-to"
+   ]
+  },
+  {
+   "id": "why-dont-we.s1",
+   "ru": "Вы планируете вечер с друзьями. Предложите несколько вариантов: куда пойти и что сделать вместе.",
+   "targets": [
+    "why-dont-we"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1197 @@
+{
+ "constructions": [
+  {
+   "id": "end-up-v-ing",
+   "pattern": "end up + V-ing",
+   "meaningRu": "в итоге оказаться в какой-то ситуации или сделать что-то, часто не по плану",
+   "explainRu": "End up + V-ing описывает финальный результат, чаще всего не тот, что планировали. Обычно используется в прошедшем: ended up. В разговоре часто встречается синоним wind up. После up всегда идёт форма с -ing.",
+   "ruPitfall": "Ставят инфинитив: «I ended up to stay home». По-русски «в итоге остался дома» не требует формы, а в английском после end up нужно -ing: «I ended up staying home».",
+   "confusedWith": [
+    "turn-out"
+   ],
+   "unit": 8,
+   "prereq": [],
+   "tags": [
+    "results",
+    "stories"
+   ]
+  },
+  {
+   "id": "turn-out",
+   "pattern": "turn out + to V / that + clause",
+   "meaningRu": "оказаться на деле, выясниться (результат отличается от ожиданий или впечатления)",
+   "explainRu": "Turn out говорит о том, что выяснилось позже. После него идёт to be / to V или that + предложение: It turned out that... В разговоре часто опускают it и that: «Turns out he was right». Время обычно прошедшее.",
+   "ruPitfall": "Забывают out: «It turned to be easy» — так нельзя, правильно «It turned out to be easy». Ещё не нужно добавлять лишнее to be that: «It turned out that it was easy».",
+   "confusedWith": [
+    "end-up-v-ing"
+   ],
+   "unit": 8,
+   "prereq": [],
+   "tags": [
+    "results",
+    "stories"
+   ]
+  },
+  {
+   "id": "by-the-time",
+   "pattern": "by the time + clause, clause",
+   "meaningRu": "к тому времени, как...: к моменту А результат Б уже есть",
+   "explainRu": "By the time вводит крайний срок: второе действие уже случилось или случится до первого. О прошлом: by the time + past simple, затем past simple или past perfect. О будущем: by the time + present simple, а в главной части will. Будущее время в придаточной части не ставится.",
+   "ruPitfall": "Ставят will в придаточную часть: «By the time I will get home, dinner will be ready». По-русски «к тому времени, как я приду» — будущее, а в английском после by the time нужно настоящее: «By the time I get home, dinner will be ready».",
+   "confusedWith": [
+    "past-perfect",
+    "first-conditional"
+   ],
+   "unit": 8,
+   "prereq": [
+    "first-conditional"
+   ],
+   "tags": [
+    "results",
+    "time"
+   ]
+  },
+  {
+   "id": "past-perfect",
+   "pattern": "had + V3",
+   "meaningRu": "действие, которое произошло раньше другого действия в прошлом",
+   "explainRu": "Had + V3 показывает, что одно прошлое событие случилось до другого. Для всех лиц форма одинакова: I had, she had. Часто встречаются already, before, by then. Если порядок событий и так ясен из текста, можно обойтись past simple.",
+   "ruPitfall": "Говорят past simple там, где нужен past perfect: «When I got there, they left» значит, что они ушли после моего приезда. По-русски «Когда я пришёл, они ушли» может значить и «уже ушли», а английский различает: «they had left».",
+   "confusedWith": [
+    "by-the-time",
+    "present-perfect",
+    "third-conditional"
+   ],
+   "unit": 8,
+   "prereq": [
+    "present-perfect"
+   ],
+   "tags": [
+    "past",
+    "stories"
+   ]
+  },
+  {
+   "id": "wish-past",
+   "pattern": "wish + past simple (could, were)",
+   "meaningRu": "сожаление о том, что есть сейчас: «жаль, что не...», «хотел бы, чтобы было иначе»",
+   "explainRu": "После wish идёт прошедшее время, но речь о настоящем: «I wish I had more time» значит, что времени сейчас мало. Для be используют were (или was): I wish it were warmer. Вместо can говорят could.",
+   "ruPitfall": "Говорят «I wish I have more time» или «I wish I would have more time». Русское «хотел бы, чтобы у меня было» тянет за собой неправильную форму, а в английском после wish нужно прошедшее: «I wish I had more time».",
+   "confusedWith": [
+    "second-conditional",
+    "third-conditional"
+   ],
+   "unit": 8,
+   "prereq": [
+    "second-conditional"
+   ],
+   "tags": [
+    "wishes"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "end-up-v-ing.01",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "We ended up eating pizza.",
+   "ru": "В итоге мы просто поели пиццы.",
+   "altEn": [
+    "We wound up eating pizza.",
+    "We ended up having pizza."
+   ],
+   "blocks": [
+    {
+     "en": "We ended up",
+     "ru": "в итоге мы"
+    },
+    {
+     "en": "eating",
+     "ru": "поели"
+    },
+    {
+     "en": "pizza.",
+     "ru": "пиццы"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "end-up-v-ing.02",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "I ended up staying home all weekend.",
+   "ru": "В итоге я просидел дома все выходные.",
+   "altEn": [
+    "I wound up staying home all weekend.",
+    "I ended up staying at home all weekend."
+   ],
+   "blocks": [
+    {
+     "en": "I ended up",
+     "ru": "в итоге я"
+    },
+    {
+     "en": "staying home",
+     "ru": "остался дома"
+    },
+    {
+     "en": "all weekend.",
+     "ru": "на все выходные"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "end-up-v-ing.03",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "We got lost and ended up driving around for an hour.",
+   "ru": "Мы заблудились и в итоге целый час катались по району.",
+   "altEn": [
+    "We got lost and wound up driving around for an hour.",
+    "We got lost, so we ended up driving around for an hour."
+   ],
+   "blocks": [
+    {
+     "en": "We got lost",
+     "ru": "мы заблудились"
+    },
+    {
+     "en": "and ended up",
+     "ru": "и в итоге"
+    },
+    {
+     "en": "driving around",
+     "ru": "катались по району"
+    },
+    {
+     "en": "for an hour.",
+     "ru": "целый час"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "end-up-v-ing.04",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "I wanted to run five miles, but I ended up walking.",
+   "ru": "Я хотел пробежать пять миль, но в итоге просто шёл пешком.",
+   "altEn": [
+    "I wanted to run five miles, but I wound up walking.",
+    "I wanted to run five miles, but I ended up walking most of it."
+   ],
+   "blocks": [
+    {
+     "en": "I wanted to run",
+     "ru": "я хотел пробежать"
+    },
+    {
+     "en": "five miles,",
+     "ru": "пять миль"
+    },
+    {
+     "en": "but I ended up",
+     "ru": "но в итоге я"
+    },
+    {
+     "en": "walking.",
+     "ru": "шёл пешком"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "end-up-v-ing.05",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "After three rounds of interviews, she ended up taking a job at a smaller company.",
+   "ru": "После трёх этапов собеседований она в итоге согласилась на работу в компании поменьше.",
+   "altEn": [
+    "She ended up taking a job at a smaller company after three rounds of interviews.",
+    "After three rounds of interviews, she wound up working at a smaller company."
+   ],
+   "blocks": [
+    {
+     "en": "After three rounds",
+     "ru": "после трёх этапов"
+    },
+    {
+     "en": "of interviews,",
+     "ru": "собеседований"
+    },
+    {
+     "en": "she ended up taking",
+     "ru": "она в итоге согласилась на"
+    },
+    {
+     "en": "a job",
+     "ru": "работу"
+    },
+    {
+     "en": "at a smaller company.",
+     "ru": "в компании поменьше"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "end-up-v-ing.06",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "en": "We wanted a quiet Fourth of July, but we ended up hosting a barbecue.",
+   "ru": "Мы хотели спокойно провести День независимости, но в итоге устроили у себя барбекю.",
+   "altEn": [
+    "We wanted a quiet Fourth of July, but we wound up hosting a barbecue.",
+    "We wanted a quiet Fourth of July, but we ended up having a barbecue at our place."
+   ],
+   "blocks": [
+    {
+     "en": "We wanted",
+     "ru": "мы хотели"
+    },
+    {
+     "en": "a quiet Fourth of July,",
+     "ru": "спокойный День независимости"
+    },
+    {
+     "en": "but we ended up",
+     "ru": "но в итоге мы"
+    },
+    {
+     "en": "hosting a barbecue.",
+     "ru": "устроили у себя барбекю"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "turn-out.01",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "It turned out to be easy.",
+   "ru": "Оказалось, что это легко.",
+   "altEn": [
+    "It turned out that it was easy.",
+    "It was easy, as it turned out."
+   ],
+   "blocks": [
+    {
+     "en": "It",
+     "ru": "это"
+    },
+    {
+     "en": "turned out to be",
+     "ru": "оказалось"
+    },
+    {
+     "en": "easy.",
+     "ru": "лёгким"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "turn-out.02",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "The book turned out to be better than the movie.",
+   "ru": "Книга оказалась лучше фильма.",
+   "altEn": [
+    "It turned out that the book was better than the movie.",
+    "The book turned out better than the movie."
+   ],
+   "blocks": [
+    {
+     "en": "The book",
+     "ru": "книга"
+    },
+    {
+     "en": "turned out to be",
+     "ru": "оказалась"
+    },
+    {
+     "en": "better",
+     "ru": "лучше"
+    },
+    {
+     "en": "than the movie.",
+     "ru": "чем фильм"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "turn-out.03",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "It turned out that the meeting was canceled.",
+   "ru": "Оказалось, что встречу отменили.",
+   "altEn": [
+    "As it turned out, the meeting was canceled.",
+    "It turned out the meeting was canceled."
+   ],
+   "blocks": [
+    {
+     "en": "It turned out",
+     "ru": "оказалось,"
+    },
+    {
+     "en": "that the meeting",
+     "ru": "что встречу"
+    },
+    {
+     "en": "was canceled.",
+     "ru": "отменили"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "turn-out.04",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "My neighbor turned out to be a doctor.",
+   "ru": "Мой сосед оказался врачом.",
+   "altEn": [
+    "It turned out that my neighbor was a doctor.",
+    "It turned out my neighbor was a doctor."
+   ],
+   "blocks": [
+    {
+     "en": "My neighbor",
+     "ru": "мой сосед"
+    },
+    {
+     "en": "turned out to be",
+     "ru": "оказался"
+    },
+    {
+     "en": "a doctor.",
+     "ru": "врачом"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "turn-out.05",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "It turned out that working from home wasn't as relaxing as I expected.",
+   "ru": "Оказалось, что работать из дома не так расслабляюще, как я ожидал.",
+   "altEn": [
+    "Working from home turned out to be less relaxing than I expected.",
+    "Working from home turned out not to be as relaxing as I expected."
+   ],
+   "blocks": [
+    {
+     "en": "It turned out",
+     "ru": "оказалось,"
+    },
+    {
+     "en": "that working from home",
+     "ru": "что работа из дома"
+    },
+    {
+     "en": "wasn't as relaxing",
+     "ru": "не такая расслабляющая"
+    },
+    {
+     "en": "as I expected.",
+     "ru": "как я ожидал"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "turn-out.06",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "en": "The house looked perfect online, but it turned out to be right next to the freeway.",
+   "ru": "Дом выглядел идеально на сайте, но оказался прямо рядом с автострадой.",
+   "altEn": [
+    "The house looked great online, but it turned out to be right next to the freeway.",
+    "The house looked perfect online, but it turned out that it was right next to the freeway."
+   ],
+   "blocks": [
+    {
+     "en": "The house",
+     "ru": "дом"
+    },
+    {
+     "en": "looked perfect online,",
+     "ru": "выглядел идеально на сайте"
+    },
+    {
+     "en": "but it turned out to be",
+     "ru": "но оказался"
+    },
+    {
+     "en": "right next to the freeway.",
+     "ru": "прямо рядом с автострадой"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "by-the-time.01",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time we arrived, it was dark.",
+   "ru": "К тому времени, как мы приехали, уже стемнело.",
+   "altEn": [
+    "It was dark by the time we arrived.",
+    "By the time we got there, it was dark."
+   ],
+   "blocks": [
+    {
+     "en": "By the time",
+     "ru": "к тому времени, как"
+    },
+    {
+     "en": "we arrived,",
+     "ru": "мы приехали"
+    },
+    {
+     "en": "it was dark.",
+     "ru": "уже стемнело"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "by-the-time.02",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time you get home, dinner will be ready.",
+   "ru": "К тому времени, как ты придёшь домой, ужин будет готов.",
+   "altEn": [
+    "Dinner will be ready by the time you get home.",
+    "Dinner will be ready by the time you're home."
+   ],
+   "blocks": [
+    {
+     "en": "By the time",
+     "ru": "к тому времени, как"
+    },
+    {
+     "en": "you get home,",
+     "ru": "ты придёшь домой"
+    },
+    {
+     "en": "dinner will be ready.",
+     "ru": "ужин будет готов"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "by-the-time.03",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "I'll finish the slides by the time the meeting starts.",
+   "ru": "Я закончу слайды к тому моменту, как начнётся встреча.",
+   "altEn": [
+    "By the time the meeting starts, I'll have finished the slides.",
+    "I'll be done with the slides by the time the meeting starts."
+   ],
+   "blocks": [
+    {
+     "en": "I'll finish",
+     "ru": "я закончу"
+    },
+    {
+     "en": "the slides",
+     "ru": "слайды"
+    },
+    {
+     "en": "by the time",
+     "ru": "к тому моменту, как"
+    },
+    {
+     "en": "the meeting starts.",
+     "ru": "начнётся встреча"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "by-the-time.04",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time we reached the top, the sun had already set.",
+   "ru": "К тому времени, как мы добрались до вершины, солнце уже село.",
+   "altEn": [
+    "The sun had already set by the time we reached the top.",
+    "By the time we got to the top, the sun had set."
+   ],
+   "blocks": [
+    {
+     "en": "By the time",
+     "ru": "к тому времени, как"
+    },
+    {
+     "en": "we reached the top,",
+     "ru": "мы добрались до вершины"
+    },
+    {
+     "en": "the sun",
+     "ru": "солнце"
+    },
+    {
+     "en": "had already set.",
+     "ru": "уже село"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "by-the-time.05",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time we found a parking spot, the baseball game had already started.",
+   "ru": "К тому времени, как мы нашли место для парковки, бейсбольный матч уже начался.",
+   "altEn": [
+    "The baseball game had already started by the time we found a parking spot.",
+    "By the time we found parking, the baseball game had already started."
+   ],
+   "blocks": [
+    {
+     "en": "By the time",
+     "ru": "к тому времени, как"
+    },
+    {
+     "en": "we found a parking spot,",
+     "ru": "мы нашли место для парковки"
+    },
+    {
+     "en": "the baseball game",
+     "ru": "бейсбольный матч"
+    },
+    {
+     "en": "had already started.",
+     "ru": "уже начался"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "by-the-time.06",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "en": "By the time the manager noticed the mistake, the customer had already posted a bad review.",
+   "ru": "К тому времени, как менеджер заметил ошибку, клиент уже оставил плохой отзыв.",
+   "altEn": [
+    "The customer had already posted a bad review by the time the manager noticed the mistake.",
+    "By the time the manager noticed the error, the customer had already posted a negative review."
+   ],
+   "blocks": [
+    {
+     "en": "By the time",
+     "ru": "к тому времени, как"
+    },
+    {
+     "en": "the manager noticed the mistake,",
+     "ru": "менеджер заметил ошибку"
+    },
+    {
+     "en": "the customer",
+     "ru": "клиент"
+    },
+    {
+     "en": "had already posted",
+     "ru": "уже оставил"
+    },
+    {
+     "en": "a bad review.",
+     "ru": "плохой отзыв"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "past-perfect.01",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "I had already eaten lunch by then.",
+   "ru": "К тому времени я уже пообедал.",
+   "altEn": [
+    "By then, I had already eaten lunch.",
+    "I'd already had lunch by then."
+   ],
+   "blocks": [
+    {
+     "en": "I had already eaten",
+     "ru": "я уже съел"
+    },
+    {
+     "en": "lunch",
+     "ru": "обед"
+    },
+    {
+     "en": "by then.",
+     "ru": "к тому времени"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "past-perfect.02",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "When I got there, they had already left.",
+   "ru": "Когда я приехал, они уже ушли.",
+   "altEn": [
+    "They had already left when I got there.",
+    "When I arrived, they had already left."
+   ],
+   "blocks": [
+    {
+     "en": "When I got there,",
+     "ru": "когда я приехал туда"
+    },
+    {
+     "en": "they had",
+     "ru": "они"
+    },
+    {
+     "en": "already left.",
+     "ru": "уже ушли"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "past-perfect.03",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "I had never tried Mexican food before I moved to Texas.",
+   "ru": "Я никогда не пробовал мексиканскую кухню, пока не переехал в Техас.",
+   "altEn": [
+    "Before I moved to Texas, I had never tried Mexican food.",
+    "I hadn't ever tried Mexican food before I moved to Texas."
+   ],
+   "blocks": [
+    {
+     "en": "I had never tried",
+     "ru": "я никогда не пробовал"
+    },
+    {
+     "en": "Mexican food",
+     "ru": "мексиканскую кухню"
+    },
+    {
+     "en": "before I moved",
+     "ru": "до того, как переехал"
+    },
+    {
+     "en": "to Texas.",
+     "ru": "в Техас"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "past-perfect.04",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "He was tired because he hadn't slept well.",
+   "ru": "Он был уставшим, потому что плохо спал.",
+   "altEn": [
+    "He hadn't slept well, so he was tired.",
+    "He was tired because he had not slept well."
+   ],
+   "blocks": [
+    {
+     "en": "He was tired",
+     "ru": "он был усталым"
+    },
+    {
+     "en": "because",
+     "ru": "потому что"
+    },
+    {
+     "en": "he hadn't slept well.",
+     "ru": "плохо спал"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "past-perfect.05",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "I couldn't open the file because someone had changed the password.",
+   "ru": "Я не смог открыть файл, потому что кто-то сменил пароль.",
+   "altEn": [
+    "Someone had changed the password, so I couldn't open the file.",
+    "I couldn't open the file because somebody had changed the password."
+   ],
+   "blocks": [
+    {
+     "en": "I couldn't open",
+     "ru": "я не смог открыть"
+    },
+    {
+     "en": "the file",
+     "ru": "файл"
+    },
+    {
+     "en": "because someone",
+     "ru": "потому что кто-то"
+    },
+    {
+     "en": "had changed the password.",
+     "ru": "сменил пароль"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "past-perfect.06",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "en": "I realized that I had spent years worrying about things that never actually happened.",
+   "ru": "Я понял, что годами переживал из-за вещей, которые так и не случились.",
+   "altEn": [
+    "I realized I had spent years worrying about things that never happened.",
+    "I realized that I had wasted years worrying about things that never actually happened."
+   ],
+   "blocks": [
+    {
+     "en": "I realized",
+     "ru": "я понял"
+    },
+    {
+     "en": "that I had spent years",
+     "ru": "что годами"
+    },
+    {
+     "en": "worrying",
+     "ru": "переживал"
+    },
+    {
+     "en": "about things",
+     "ru": "из-за вещей"
+    },
+    {
+     "en": "that never actually happened.",
+     "ru": "которые так и не случились"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "wish-past.01",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish I had more time.",
+   "ru": "Жаль, что у меня нет больше времени.",
+   "altEn": [
+    "I wish I had more free time.",
+    "I wish I had a little more time."
+   ],
+   "blocks": [
+    {
+     "en": "I wish",
+     "ru": "жаль,"
+    },
+    {
+     "en": "I had",
+     "ru": "что у меня нет"
+    },
+    {
+     "en": "more time.",
+     "ru": "больше времени"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "wish-past.02",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish it weren't so cold.",
+   "ru": "Жаль, что так холодно.",
+   "altEn": [
+    "I wish it wasn't so cold.",
+    "I wish it wasn't this cold."
+   ],
+   "blocks": [
+    {
+     "en": "I wish",
+     "ru": "жаль,"
+    },
+    {
+     "en": "it weren't",
+     "ru": "что"
+    },
+    {
+     "en": "so cold.",
+     "ru": "так холодно"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "wish-past.03",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish I didn't have to work on Saturdays.",
+   "ru": "Жаль, что мне приходится работать по субботам.",
+   "altEn": [
+    "I wish I didn't have to work on Saturday.",
+    "I wish I didn't need to work on Saturdays."
+   ],
+   "blocks": [
+    {
+     "en": "I wish",
+     "ru": "жаль,"
+    },
+    {
+     "en": "I didn't have to work",
+     "ru": "что мне приходится работать"
+    },
+    {
+     "en": "on Saturdays.",
+     "ru": "по субботам"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "wish-past.04",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish I could play the guitar like him.",
+   "ru": "Жаль, что я не умею играть на гитаре так, как он.",
+   "altEn": [
+    "I wish I could play guitar like he does.",
+    "I wish I could play the guitar as well as he does."
+   ],
+   "blocks": [
+    {
+     "en": "I wish",
+     "ru": "жаль,"
+    },
+    {
+     "en": "I could play",
+     "ru": "что я не умею играть"
+    },
+    {
+     "en": "the guitar",
+     "ru": "на гитаре"
+    },
+    {
+     "en": "like him.",
+     "ru": "как он"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "wish-past.05",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish we lived in a city with better public transportation.",
+   "ru": "Жаль, что мы не живём в городе с лучшим общественным транспортом.",
+   "altEn": [
+    "I wish we lived in a city with better public transit.",
+    "I wish we lived in a city that had better public transportation."
+   ],
+   "blocks": [
+    {
+     "en": "I wish",
+     "ru": "жаль,"
+    },
+    {
+     "en": "we lived",
+     "ru": "что мы не живём"
+    },
+    {
+     "en": "in a city",
+     "ru": "в городе"
+    },
+    {
+     "en": "with better public transportation.",
+     "ru": "с лучшим общественным транспортом"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "wish-past.06",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "en": "I wish I spoke Spanish, because half of our customers prefer to talk in Spanish.",
+   "ru": "Жаль, что я не говорю по-испански: половина наших клиентов предпочитает общаться на нём.",
+   "altEn": [
+    "I wish I could speak Spanish, because half of our customers prefer to speak it.",
+    "I wish I spoke Spanish, since half of our customers prefer speaking Spanish."
+   ],
+   "blocks": [
+    {
+     "en": "I wish I spoke Spanish,",
+     "ru": "жаль, что я не говорю по-испански"
+    },
+    {
+     "en": "because half",
+     "ru": "потому что половина"
+    },
+    {
+     "en": "of our customers",
+     "ru": "наших клиентов"
+    },
+    {
+     "en": "prefer to talk in Spanish.",
+     "ru": "предпочитает общаться на нём"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "end-up-v-ing.t1",
+   "constructionIds": [
+    "end-up-v-ing"
+   ],
+   "base": "We ended up eating at home.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте отрицание: «в итоге мы не стали есть дома».",
+     "answers": [
+      "We didn't end up eating at home.",
+      "We did not end up eating at home."
+     ],
+     "explainRu": "В прошедшем отрицании didn't + end up (без -ed), а -ing остаётся."
+    },
+    {
+     "instructionRu": "Задайте вопрос «Вы в итоге поели дома?».",
+     "answers": [
+      "Did you end up eating at home?"
+     ],
+     "explainRu": "Did + подлежащее + end up + V-ing."
+    },
+    {
+     "instructionRu": "Замените ended up на разговорный синоним wound up.",
+     "answers": [
+      "We wound up eating at home."
+     ],
+     "explainRu": "Wind up (wound up) в разговоре значит то же, что end up: в итоге оказаться."
+    }
+   ]
+  },
+  {
+   "id": "past-perfect.t1",
+   "constructionIds": [
+    "past-perfect"
+   ],
+   "base": "We had already finished dinner when she called.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте отрицание: «мы ещё не закончили ужин, когда она позвонила».",
+     "answers": [
+      "We hadn't finished dinner yet when she called.",
+      "We hadn't finished dinner when she called.",
+      "When she called, we hadn't finished dinner yet."
+     ],
+     "explainRu": "Отрицание в past perfect: had not (hadn't) + V3. Yet подходит для «ещё не»."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Вы уже закончили ужин, когда она позвонила?».",
+     "answers": [
+      "Had you already finished dinner when she called?",
+      "Had you finished dinner when she called?",
+      "When she called, had you already finished dinner?"
+     ],
+     "explainRu": "В вопросе had выходит вперёд: Had you finished...?"
+    },
+    {
+     "instructionRu": "Начните с By the time: «К тому времени, как она позвонила, мы уже закончили ужин».",
+     "answers": [
+      "By the time she called, we had already finished dinner.",
+      "By the time she called, we had finished dinner already."
+     ],
+     "explainRu": "После by the time стоит past simple, а в главной части — past perfect: действие завершилось раньше."
+    }
+   ]
+  },
+  {
+   "id": "wish-past.t1",
+   "constructionIds": [
+    "wish-past"
+   ],
+   "base": "I live far from work.",
+   "steps": [
+    {
+     "instructionRu": "Выразите сожаление: «Жаль, что я не живу ближе к работе».",
+     "answers": [
+      "I wish I lived closer to work.",
+      "I wish I lived nearer to work."
+     ],
+     "explainRu": "После wish идёт прошедшее время: lived, хотя речь о настоящем."
+    },
+    {
+     "instructionRu": "Скажите: «Жаль, что мне приходится ездить так далеко».",
+     "answers": [
+      "I wish I didn't have to drive so far.",
+      "I wish I didn't have to travel so far.",
+      "I wish I didn't have to commute so far."
+     ],
+     "explainRu": "I wish + didn't have to: сожаление о том, что приходится делать."
+    },
+    {
+     "instructionRu": "Скажите о нём: «Он жалеет, что не живёт ближе к работе».",
+     "answers": [
+      "He wishes he lived closer to work.",
+      "He wishes he lived nearer to work."
+     ],
+     "explainRu": "Wish меняется по лицам (he wishes), а следующий глагол остаётся в прошедшем: lived."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "end-up-v-ing.q1",
+   "en": "Have you ever planned one thing but ended up doing something else?",
+   "sampleAnswers": [
+    "Yes, last weekend I wanted to clean, but I ended up watching movies all day.",
+    "Yes, we planned a picnic, but we ended up eating at a cafe because of the rain."
+   ],
+   "targets": [
+    "end-up-v-ing"
+   ]
+  },
+  {
+   "id": "turn-out.q1",
+   "en": "How was the last movie you watched?",
+   "sampleAnswers": [
+    "I thought it would be boring, but it turned out to be really funny.",
+    "It turned out that I had already seen it, but I still enjoyed it."
+   ],
+   "targets": [
+    "turn-out"
+   ]
+  },
+  {
+   "id": "by-the-time.q1",
+   "en": "What time did you get home yesterday?",
+   "sampleAnswers": [
+    "It was late. By the time I got home, it was already nine o'clock.",
+    "It was almost midnight by the time I got home."
+   ],
+   "targets": [
+    "by-the-time"
+   ]
+  },
+  {
+   "id": "past-perfect.q1",
+   "en": "What had you already done before you went to bed last night?",
+   "sampleAnswers": [
+    "I had already washed the dishes and packed my bag.",
+    "By eleven, I had finished my work and taken a shower."
+   ],
+   "targets": [
+    "past-perfect"
+   ]
+  },
+  {
+   "id": "wish-past.q1",
+   "en": "What do you wish you had more of?",
+   "sampleAnswers": [
+    "I wish I had more free time for my hobbies.",
+    "I wish I had more money, so I could travel more."
+   ],
+   "targets": [
+    "wish-past"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "end-up-v-ing.s1",
+   "ru": "Расскажите о случае, когда ваши планы изменились и всё закончилось совсем не так, как вы думали. Что вы хотели сделать и чем всё закончилось? Говорите 30-60 секунд.",
+   "targets": [
+    "end-up-v-ing"
+   ]
+  },
+  {
+   "id": "past-perfect.s1",
+   "ru": "Расскажите о дне, когда вы пришли куда-то и оказалось, что всё уже закончилось или кто-то уже ушёл. Что к тому моменту уже случилось? Говорите 30-60 секунд.",
+   "targets": [
+    "past-perfect"
+   ]
+  },
+  {
+   "id": "wish-past.s1",
+   "ru": "Расскажите, о чём вы жалеете в своей нынешней жизни: что хотели бы изменить в работе, доме или городе? Говорите 30-60 секунд.",
+   "targets": [
+    "wish-past"
+   ]
+  }
+ ]
+}

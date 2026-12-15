@@ -1,0 +1,1192 @@
+{
+ "constructions": [
+  {
+   "id": "must-cant-deduce",
+   "pattern": "must / can't + V (be)",
+   "meaningRu": "уверенный вывод по фактам: «должно быть», «наверняка» и «не может быть»",
+   "explainRu": "Must в значении «наверняка» показывает вывод, основанный на том, что вы видите или знаете. Противоположный вывод — can't: «не может быть». Чаще всего после них идёт be или глагол состояния. Если вы уверены не полностью, лучше might.",
+   "ruPitfall": "Для «не может быть» говорят mustn't: «He mustn't be at home». Но mustn't означает запрет («нельзя»), а вывод выражается через can't: «He can't be at home».",
+   "confusedWith": [
+    "might-may-could",
+    "have-to",
+    "modal-perfect"
+   ],
+   "unit": 9,
+   "prereq": [],
+   "tags": [
+    "modals",
+    "deduction"
+   ]
+  },
+  {
+   "id": "have-to",
+   "pattern": "have to + V / don't have to + V",
+   "meaningRu": "необходимость из-за правил или обстоятельств; не обязательно",
+   "explainRu": "Have to — внешняя необходимость: правила, график, ситуация. В прошедшем: had to. Вопрос и отрицание строятся с do / does / did. Don't have to значит «не обязательно», а не «нельзя».",
+   "ruPitfall": "Путают don't have to и mustn't: «You mustn't come tomorrow» значит «вам нельзя приходить». Чтобы сказать «не обязательно приходить», нужно «You don't have to come tomorrow».",
+   "confusedWith": [
+    "need-to",
+    "must-cant-deduce",
+    "should-ought-to"
+   ],
+   "unit": 9,
+   "prereq": [],
+   "tags": [
+    "modals",
+    "obligation"
+   ]
+  },
+  {
+   "id": "might-may-could",
+   "pattern": "might / may / could + V",
+   "meaningRu": "возможность: «возможно», «может быть», когда вы не уверены",
+   "explainRu": "Might, may и could говорят о том, что что-то возможно, но не точно. Might и may почти одно и то же, could немного слабее. После них идёт глагол без to и без -s. Отрицание: might not, may not. Could not в этом значении обычно не используют.",
+   "ruPitfall": "Используют maybe как глагол: «He maybe late». Maybe — наречие, а не глагол. Нужно либо «He might be late», либо «Maybe he's late».",
+   "confusedWith": [
+    "must-cant-deduce",
+    "be-likely-to",
+    "modal-perfect"
+   ],
+   "unit": 9,
+   "prereq": [
+    "must-cant-deduce"
+   ],
+   "tags": [
+    "modals",
+    "possibility"
+   ]
+  },
+  {
+   "id": "modal-perfect",
+   "pattern": "should / might / must + have + V3",
+   "meaningRu": "оценка прошлого: «надо было», «возможно», «наверняка»",
+   "explainRu": "Модальный глагол + have + V3 говорит о прошлом. Should have значит «надо было (но не сделал)», must have — «наверняка так и было», might have — «возможно, так было». Shouldn't have значит «зря это сделал». Have после модального не меняется по лицам.",
+   "ruPitfall": "Говорят «I should called» или «I should had called». После модального глагола нужно have и V3: «I should have called». Кроме того, «I had to call» значит «мне пришлось позвонить», а не «надо было, но не позвонил».",
+   "confusedWith": [
+    "must-cant-deduce",
+    "might-may-could",
+    "third-conditional",
+    "should-ought-to"
+   ],
+   "unit": 9,
+   "prereq": [
+    "might-may-could",
+    "should-ought-to"
+   ],
+   "tags": [
+    "modals",
+    "past"
+   ]
+  },
+  {
+   "id": "need-to",
+   "pattern": "need to + V / don't need to + V",
+   "meaningRu": "потребность или необходимость: «нужно», «не нужно»",
+   "explainRu": "Need to + глагол говорит о том, что что-то нужно сделать. Звучит мягче, чем have to, и часто просто выражает потребность. Отрицание: don't need to, вопрос: Do you need to...? В американском английском needn't почти не используют.",
+   "ruPitfall": "Говорят «I need that I buy milk» или «I need buy milk». После need нужно to + глагол («I need to buy milk») или существительное («I need milk»).",
+   "confusedWith": [
+    "have-to",
+    "should-ought-to"
+   ],
+   "unit": 9,
+   "prereq": [
+    "have-to"
+   ],
+   "tags": [
+    "modals",
+    "obligation"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "must-cant-deduce.01",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "He must be tired.",
+   "ru": "Он, должно быть, устал.",
+   "altEn": [
+    "He has to be tired.",
+    "He must be really tired."
+   ],
+   "blocks": [
+    {
+     "en": "He",
+     "ru": "он"
+    },
+    {
+     "en": "must be",
+     "ru": "должно быть,"
+    },
+    {
+     "en": "tired.",
+     "ru": "устал"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "must-cant-deduce.02",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "That can't be true.",
+   "ru": "Этого не может быть!",
+   "altEn": [
+    "That cannot be true.",
+    "There's no way that's true."
+   ],
+   "blocks": [
+    {
+     "en": "That",
+     "ru": "это"
+    },
+    {
+     "en": "can't be",
+     "ru": "не может быть"
+    },
+    {
+     "en": "true.",
+     "ru": "правдой"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "must-cant-deduce.03",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "You must be hungry after that long drive.",
+   "ru": "Ты, наверное, проголодался после такой долгой дороги.",
+   "altEn": [
+    "After that long drive, you must be hungry.",
+    "You have to be hungry after that long drive."
+   ],
+   "blocks": [
+    {
+     "en": "You must be hungry",
+     "ru": "ты, наверное, голоден"
+    },
+    {
+     "en": "after",
+     "ru": "после"
+    },
+    {
+     "en": "that long drive.",
+     "ru": "такой долгой дороги"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "must-cant-deduce.04",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "She plays so well, she must practice every day.",
+   "ru": "Она так хорошо играет, наверняка занимается каждый день.",
+   "altEn": [
+    "She plays so well that she must practice every day.",
+    "She must practice every day, since she plays so well."
+   ],
+   "blocks": [
+    {
+     "en": "She plays so well,",
+     "ru": "она так хорошо играет"
+    },
+    {
+     "en": "she must",
+     "ru": "она наверняка"
+    },
+    {
+     "en": "practice every day.",
+     "ru": "занимается каждый день"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "must-cant-deduce.05",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "Jim isn't answering his phone, so he must be in a meeting.",
+   "ru": "Джим не берёт трубку, значит, он, должно быть, на совещании.",
+   "altEn": [
+    "Jim must be in a meeting, since he isn't answering his phone.",
+    "Jim isn't picking up his phone, so he must be in a meeting."
+   ],
+   "blocks": [
+    {
+     "en": "Jim isn't answering",
+     "ru": "Джим не отвечает"
+    },
+    {
+     "en": "his phone,",
+     "ru": "на звонки"
+    },
+    {
+     "en": "so he must be",
+     "ru": "значит, он, должно быть,"
+    },
+    {
+     "en": "in a meeting.",
+     "ru": "на совещании"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "must-cant-deduce.06",
+   "constructionIds": [
+    "must-cant-deduce"
+   ],
+   "en": "The parking lot is completely empty, so the store can't be open on Thanksgiving.",
+   "ru": "Парковка совершенно пуста, значит, магазин не может работать в День благодарения.",
+   "altEn": [
+    "The store can't be open on Thanksgiving, because the parking lot is completely empty.",
+    "The parking lot is totally empty, so the store can't be open on Thanksgiving."
+   ],
+   "blocks": [
+    {
+     "en": "The parking lot",
+     "ru": "парковка"
+    },
+    {
+     "en": "is completely empty,",
+     "ru": "совершенно пуста"
+    },
+    {
+     "en": "so the store",
+     "ru": "значит, магазин"
+    },
+    {
+     "en": "can't be open",
+     "ru": "не может работать"
+    },
+    {
+     "en": "on Thanksgiving.",
+     "ru": "в День благодарения"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "have-to.01",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "I have to go now.",
+   "ru": "Мне нужно идти.",
+   "altEn": [
+    "I have to leave now.",
+    "I've got to go now."
+   ],
+   "blocks": [
+    {
+     "en": "I have to",
+     "ru": "мне нужно"
+    },
+    {
+     "en": "go",
+     "ru": "идти"
+    },
+    {
+     "en": "now.",
+     "ru": "сейчас"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "have-to.02",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "You don't have to wait for me.",
+   "ru": "Тебе не обязательно меня ждать.",
+   "altEn": [
+    "You don't need to wait for me.",
+    "You do not have to wait for me."
+   ],
+   "blocks": [
+    {
+     "en": "You don't have to",
+     "ru": "тебе не обязательно"
+    },
+    {
+     "en": "wait",
+     "ru": "ждать"
+    },
+    {
+     "en": "for me.",
+     "ru": "меня"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "have-to.03",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "We have to finish this before Friday.",
+   "ru": "Мы должны закончить это до пятницы.",
+   "altEn": [
+    "We need to finish this before Friday.",
+    "We've got to finish this before Friday."
+   ],
+   "blocks": [
+    {
+     "en": "We have to finish",
+     "ru": "мы должны закончить"
+    },
+    {
+     "en": "this",
+     "ru": "это"
+    },
+    {
+     "en": "before Friday.",
+     "ru": "до пятницы"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "have-to.04",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "Did you have to work last weekend?",
+   "ru": "Тебе пришлось работать в прошлые выходные?",
+   "altEn": [
+    "Did you have to work this past weekend?",
+    "Did you need to work last weekend?"
+   ],
+   "blocks": [
+    {
+     "en": "Did you",
+     "ru": "тебе"
+    },
+    {
+     "en": "have to work",
+     "ru": "пришлось работать"
+    },
+    {
+     "en": "last weekend?",
+     "ru": "в прошлые выходные"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "have-to.05",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "Nobody should have to work two jobs just to pay the rent.",
+   "ru": "Никому не должно приходиться работать на двух работах только ради того, чтобы платить за жильё.",
+   "altEn": [
+    "No one should have to work two jobs just to pay rent.",
+    "Nobody should have to work two jobs only to pay the rent."
+   ],
+   "blocks": [
+    {
+     "en": "Nobody should",
+     "ru": "никому не должно"
+    },
+    {
+     "en": "have to work",
+     "ru": "приходиться работать"
+    },
+    {
+     "en": "two jobs",
+     "ru": "на двух работах"
+    },
+    {
+     "en": "just to pay the rent.",
+     "ru": "только ради платы за жильё"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "have-to.06",
+   "constructionIds": [
+    "have-to"
+   ],
+   "en": "In the U.S., you have to be twenty-one to buy alcohol, even if you're just visiting.",
+   "ru": "В США, чтобы купить алкоголь, нужно быть не младше двадцати одного года, даже если вы просто приехали в гости.",
+   "altEn": [
+    "You have to be twenty-one to buy alcohol in the U.S., even if you're just visiting.",
+    "In the U.S., you have to be twenty-one to buy alcohol, even if you're only visiting."
+   ],
+   "blocks": [
+    {
+     "en": "In the U.S.,",
+     "ru": "в США"
+    },
+    {
+     "en": "you have to be twenty-one",
+     "ru": "нужно быть не младше двадцати одного года"
+    },
+    {
+     "en": "to buy alcohol,",
+     "ru": "чтобы купить алкоголь"
+    },
+    {
+     "en": "even if you're just visiting.",
+     "ru": "даже если вы просто приехали в гости"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "might-may-could.01",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "It might rain today.",
+   "ru": "Сегодня, возможно, пойдёт дождь.",
+   "altEn": [
+    "It may rain today.",
+    "It could rain today."
+   ],
+   "blocks": [
+    {
+     "en": "It might",
+     "ru": "возможно,"
+    },
+    {
+     "en": "rain",
+     "ru": "пойдёт дождь"
+    },
+    {
+     "en": "today.",
+     "ru": "сегодня"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "might-may-could.02",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "She might be at home.",
+   "ru": "Возможно, она дома.",
+   "altEn": [
+    "She may be at home.",
+    "She could be at home."
+   ],
+   "blocks": [
+    {
+     "en": "She",
+     "ru": "она"
+    },
+    {
+     "en": "might be",
+     "ru": "возможно,"
+    },
+    {
+     "en": "at home.",
+     "ru": "дома"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "might-may-could.03",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "We might not finish the project on time.",
+   "ru": "Возможно, мы не успеем закончить проект вовремя.",
+   "altEn": [
+    "We may not finish the project on time.",
+    "We might not get the project done on time."
+   ],
+   "blocks": [
+    {
+     "en": "We might not finish",
+     "ru": "возможно, мы не закончим"
+    },
+    {
+     "en": "the project",
+     "ru": "проект"
+    },
+    {
+     "en": "on time.",
+     "ru": "вовремя"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "might-may-could.04",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "The concert might be sold out by now.",
+   "ru": "Билеты на концерт, возможно, уже распроданы.",
+   "altEn": [
+    "The concert may be sold out by now.",
+    "The concert could be sold out by now."
+   ],
+   "blocks": [
+    {
+     "en": "The concert",
+     "ru": "концерт"
+    },
+    {
+     "en": "might be sold out",
+     "ru": "возможно, распродан"
+    },
+    {
+     "en": "by now.",
+     "ru": "уже"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "might-may-could.05",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "We might drive to the Grand Canyon this summer if I get a week off.",
+   "ru": "Мы, возможно, поедем этим летом на машине к Гранд-Каньону, если мне дадут неделю отпуска.",
+   "altEn": [
+    "If I get a week off, we might drive to the Grand Canyon this summer.",
+    "We may drive to the Grand Canyon this summer if I get a week off."
+   ],
+   "blocks": [
+    {
+     "en": "We might drive",
+     "ru": "мы, возможно, поедем на машине"
+    },
+    {
+     "en": "to the Grand Canyon",
+     "ru": "к Гранд-Каньону"
+    },
+    {
+     "en": "this summer",
+     "ru": "этим летом"
+    },
+    {
+     "en": "if I get a week off.",
+     "ru": "если мне дадут неделю отпуска"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "might-may-could.06",
+   "constructionIds": [
+    "might-may-could"
+   ],
+   "en": "Many people worry that AI might take their jobs, but new jobs could appear too.",
+   "ru": "Многие боятся, что ИИ может отобрать их работу, но могут появиться и новые профессии.",
+   "altEn": [
+    "A lot of people worry that AI may take their jobs, but new jobs could appear as well.",
+    "Many people worry that artificial intelligence might take their jobs, but new jobs could appear too."
+   ],
+   "blocks": [
+    {
+     "en": "Many people worry",
+     "ru": "многие боятся"
+    },
+    {
+     "en": "that AI might take",
+     "ru": "что ИИ может отобрать"
+    },
+    {
+     "en": "their jobs,",
+     "ru": "их работу"
+    },
+    {
+     "en": "but new jobs",
+     "ru": "но новые профессии"
+    },
+    {
+     "en": "could appear too.",
+     "ru": "тоже могут появиться"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "modal-perfect.01",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "I should have called you.",
+   "ru": "Мне надо было тебе позвонить.",
+   "altEn": [
+    "I should have phoned you.",
+    "I should've called you."
+   ],
+   "blocks": [
+    {
+     "en": "I should",
+     "ru": "мне надо было"
+    },
+    {
+     "en": "have called",
+     "ru": "позвонить"
+    },
+    {
+     "en": "you.",
+     "ru": "тебе"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "modal-perfect.02",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "You should have told me earlier.",
+   "ru": "Тебе надо было сказать мне раньше.",
+   "altEn": [
+    "You should have told me sooner.",
+    "You should've told me earlier."
+   ],
+   "blocks": [
+    {
+     "en": "You should have told",
+     "ru": "тебе надо было сказать"
+    },
+    {
+     "en": "me",
+     "ru": "мне"
+    },
+    {
+     "en": "earlier.",
+     "ru": "раньше"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "modal-perfect.03",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "The lights are off, so they must have gone to bed.",
+   "ru": "Свет выключен, значит, они, наверное, легли спать.",
+   "altEn": [
+    "They must have gone to bed, since the lights are off.",
+    "The lights are off, so they must have gone to sleep."
+   ],
+   "blocks": [
+    {
+     "en": "The lights are off,",
+     "ru": "свет выключен"
+    },
+    {
+     "en": "so they must have gone",
+     "ru": "значит, они, наверное, ушли"
+    },
+    {
+     "en": "to bed.",
+     "ru": "спать"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "modal-perfect.04",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "Someone might have deleted the file by mistake.",
+   "ru": "Возможно, кто-то случайно удалил файл.",
+   "altEn": [
+    "Someone may have deleted the file by mistake.",
+    "Someone could have deleted the file by accident."
+   ],
+   "blocks": [
+    {
+     "en": "Someone",
+     "ru": "кто-то"
+    },
+    {
+     "en": "might have deleted",
+     "ru": "возможно, удалил"
+    },
+    {
+     "en": "the file",
+     "ru": "файл"
+    },
+    {
+     "en": "by mistake.",
+     "ru": "по ошибке"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "modal-perfect.05",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "We should have booked a hotel sooner; everything is full for the Fourth of July.",
+   "ru": "Нам надо было забронировать отель пораньше: на День независимости всё занято.",
+   "altEn": [
+    "We should have booked a hotel earlier; everything is full for the Fourth of July.",
+    "We should have reserved a hotel sooner, since everything is full for the Fourth of July."
+   ],
+   "blocks": [
+    {
+     "en": "We should have booked",
+     "ru": "нам надо было забронировать"
+    },
+    {
+     "en": "a hotel sooner;",
+     "ru": "отель пораньше"
+    },
+    {
+     "en": "everything is full",
+     "ru": "всё занято"
+    },
+    {
+     "en": "for the Fourth of July.",
+     "ru": "на День независимости"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "modal-perfect.06",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "en": "Looking back, I think the company should have invested more in training instead of advertising.",
+   "ru": "Оглядываясь назад, я думаю, что компании следовало больше вкладываться в обучение, а не в рекламу.",
+   "altEn": [
+    "Looking back, I think the company should have spent more on training than on advertising.",
+    "In hindsight, I think the company should have invested more in training instead of advertising."
+   ],
+   "blocks": [
+    {
+     "en": "Looking back,",
+     "ru": "оглядываясь назад,"
+    },
+    {
+     "en": "I think",
+     "ru": "я думаю,"
+    },
+    {
+     "en": "the company should have invested",
+     "ru": "компании следовало вложить"
+    },
+    {
+     "en": "more in training",
+     "ru": "больше в обучение"
+    },
+    {
+     "en": "instead of advertising.",
+     "ru": "вместо рекламы"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "need-to.01",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "I need to buy milk.",
+   "ru": "Мне нужно купить молоко.",
+   "altEn": [
+    "I need to get milk.",
+    "I need to pick up some milk."
+   ],
+   "blocks": [
+    {
+     "en": "I need to",
+     "ru": "мне нужно"
+    },
+    {
+     "en": "buy",
+     "ru": "купить"
+    },
+    {
+     "en": "milk.",
+     "ru": "молоко"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "need-to.02",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "You don't need to bring anything.",
+   "ru": "Тебе не нужно ничего приносить.",
+   "altEn": [
+    "You don't have to bring anything.",
+    "You needn't bring anything."
+   ],
+   "blocks": [
+    {
+     "en": "You don't need to",
+     "ru": "тебе не нужно"
+    },
+    {
+     "en": "bring",
+     "ru": "приносить"
+    },
+    {
+     "en": "anything.",
+     "ru": "ничего"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "need-to.03",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "We need to talk about the budget.",
+   "ru": "Нам нужно поговорить о бюджете.",
+   "altEn": [
+    "We need to discuss the budget.",
+    "We have to talk about the budget."
+   ],
+   "blocks": [
+    {
+     "en": "We need to talk",
+     "ru": "нам нужно поговорить"
+    },
+    {
+     "en": "about",
+     "ru": "о"
+    },
+    {
+     "en": "the budget.",
+     "ru": "бюджете"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "need-to.04",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "I need to tune my guitar before the show.",
+   "ru": "Мне нужно настроить гитару перед выступлением.",
+   "altEn": [
+    "Before the show, I need to tune my guitar.",
+    "I have to tune my guitar before the show."
+   ],
+   "blocks": [
+    {
+     "en": "I need to tune",
+     "ru": "мне нужно настроить"
+    },
+    {
+     "en": "my guitar",
+     "ru": "гитару"
+    },
+    {
+     "en": "before the show.",
+     "ru": "перед выступлением"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "need-to.05",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "She doesn't need to attend the meeting, but she needs to read the notes.",
+   "ru": "Ей не обязательно приходить на встречу, но нужно прочитать заметки.",
+   "altEn": [
+    "She doesn't have to attend the meeting, but she needs to read the notes.",
+    "She doesn't need to come to the meeting, but she needs to read the notes."
+   ],
+   "blocks": [
+    {
+     "en": "She doesn't need",
+     "ru": "ей не нужно"
+    },
+    {
+     "en": "to attend the meeting,",
+     "ru": "приходить на встречу"
+    },
+    {
+     "en": "but she needs",
+     "ru": "но ей нужно"
+    },
+    {
+     "en": "to read the notes.",
+     "ru": "прочитать заметки"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "need-to.06",
+   "constructionIds": [
+    "need-to"
+   ],
+   "en": "You don't need a suit for the interview, but you do need to be early.",
+   "ru": "Костюм на собеседование не нужен, но прийти заранее обязательно нужно.",
+   "altEn": [
+    "You don't need to wear a suit to the interview, but you do need to be early.",
+    "You don't have to wear a suit to the interview, but you do need to be early."
+   ],
+   "blocks": [
+    {
+     "en": "You don't need a suit",
+     "ru": "костюм не нужен"
+    },
+    {
+     "en": "for the interview,",
+     "ru": "на собеседование"
+    },
+    {
+     "en": "but you do need",
+     "ru": "но обязательно нужно"
+    },
+    {
+     "en": "to be early.",
+     "ru": "прийти заранее"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "must-cant-deduce.t1",
+   "constructionIds": [
+    "must-cant-deduce",
+    "might-may-could"
+   ],
+   "base": "Tom is at the office.",
+   "steps": [
+    {
+     "instructionRu": "Вы почти уверены (вывод по фактам): «Том, наверное, в офисе».",
+     "answers": [
+      "Tom must be at the office.",
+      "Tom has to be at the office."
+     ],
+     "explainRu": "Must + be: уверенный вывод, основанный на фактах."
+    },
+    {
+     "instructionRu": "Вы уверены, что это не так: «Том не может быть в офисе».",
+     "answers": [
+      "Tom can't be at the office.",
+      "Tom cannot be at the office."
+     ],
+     "explainRu": "Противоположный вывод выражается через can't, а не mustn't."
+    },
+    {
+     "instructionRu": "Вы не уверены: «Том, возможно, в офисе».",
+     "answers": [
+      "Tom might be at the office.",
+      "Tom may be at the office.",
+      "Tom could be at the office."
+     ],
+     "explainRu": "Might, may и could говорят о возможности, а не об уверенности."
+    }
+   ]
+  },
+  {
+   "id": "have-to.t1",
+   "constructionIds": [
+    "have-to"
+   ],
+   "base": "I work on Saturdays.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что вам приходится работать по субботам.",
+     "answers": [
+      "I have to work on Saturdays."
+     ],
+     "explainRu": "Have to + глагол: необходимость из-за обстоятельств или правил."
+    },
+    {
+     "instructionRu": "Скажите, что вам не нужно работать по субботам.",
+     "answers": [
+      "I don't have to work on Saturdays.",
+      "I do not have to work on Saturdays.",
+      "I don't need to work on Saturdays."
+     ],
+     "explainRu": "Don't have to значит «не обязательно», а не «нельзя»."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Тебе приходится работать по субботам?».",
+     "answers": [
+      "Do you have to work on Saturdays?",
+      "Do you need to work on Saturdays?"
+     ],
+     "explainRu": "В вопросе используют do / does: Do you have to...?"
+    },
+    {
+     "instructionRu": "Скажите, что вам пришлось работать в прошлую субботу.",
+     "answers": [
+      "I had to work last Saturday.",
+      "I had to work on Saturday."
+     ],
+     "explainRu": "Прошедшее время от have to — had to."
+    }
+   ]
+  },
+  {
+   "id": "modal-perfect.t1",
+   "constructionIds": [
+    "modal-perfect"
+   ],
+   "base": "He forgot to call.",
+   "steps": [
+    {
+     "instructionRu": "Вы почти уверены: «Он, должно быть, забыл позвонить».",
+     "answers": [
+      "He must have forgotten to call.",
+      "He must've forgotten to call."
+     ],
+     "explainRu": "Must have + V3: уверенный вывод о прошлом. Forget — forgot — forgotten."
+    },
+    {
+     "instructionRu": "Вы не уверены: «Возможно, он забыл позвонить».",
+     "answers": [
+      "He might have forgotten to call.",
+      "He may have forgotten to call.",
+      "He could have forgotten to call."
+     ],
+     "explainRu": "Might / may / could have + V3 — возможность в прошлом."
+    },
+    {
+     "instructionRu": "Упрекните: «Ему надо было позвонить».",
+     "answers": [
+      "He should have called.",
+      "He should have called us.",
+      "He should've called."
+     ],
+     "explainRu": "Should have + V3: надо было, но не сделал."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "must-cant-deduce.q1",
+   "en": "Your friend isn't answering the phone. What do you think is happening?",
+   "sampleAnswers": [
+    "He must be busy, or he must be sleeping.",
+    "He can't be at work, because it's Sunday. He must be at home."
+   ],
+   "targets": [
+    "must-cant-deduce"
+   ]
+  },
+  {
+   "id": "have-to.q1",
+   "en": "What do you have to do tomorrow?",
+   "sampleAnswers": [
+    "I have to go to the office and finish a report.",
+    "I don't have to work tomorrow, but I have to clean the apartment."
+   ],
+   "targets": [
+    "have-to"
+   ]
+  },
+  {
+   "id": "might-may-could.q1",
+   "en": "What are you doing this weekend?",
+   "sampleAnswers": [
+    "I'm not sure yet. I might go hiking, or I might stay home.",
+    "We may visit my parents if the weather is good."
+   ],
+   "targets": [
+    "might-may-could"
+   ]
+  },
+  {
+   "id": "modal-perfect.q1",
+   "en": "Is there something you shouldn't have done recently?",
+   "sampleAnswers": [
+    "I shouldn't have stayed up so late last night.",
+    "I shouldn't have bought those expensive shoes."
+   ],
+   "targets": [
+    "modal-perfect"
+   ]
+  },
+  {
+   "id": "need-to.q1",
+   "en": "What do you need to do before you leave the house in the morning?",
+   "sampleAnswers": [
+    "I need to feed the cat and pack my lunch.",
+    "I don't need to iron my clothes, but I need to find my keys."
+   ],
+   "targets": [
+    "need-to"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "must-cant-deduce.s1",
+   "ru": "Представьте, что вы сидите в кафе и наблюдаете за незнакомыми людьми. Предположите, кто они, чем занимаются и что у них происходит. Используйте must и can't. Говорите 30-60 секунд.",
+   "targets": [
+    "must-cant-deduce"
+   ]
+  },
+  {
+   "id": "have-to.s1",
+   "ru": "Расскажите, что вы обязаны делать каждую неделю на работе или дома, а что делать не обязательно. Говорите 30-60 секунд.",
+   "targets": [
+    "have-to"
+   ]
+  },
+  {
+   "id": "modal-perfect.s1",
+   "ru": "Расскажите о недавней ошибке или неудаче. Что вам надо было сделать иначе и что, возможно, пошло не так? Говорите 30-60 секунд.",
+   "targets": [
+    "modal-perfect"
+   ]
+  }
+ ]
+}

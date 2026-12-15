@@ -1,0 +1,1321 @@
+{
+ "constructions": [
+  {
+   "id": "say-tell",
+   "pattern": "say / tell + clause",
+   "meaningRu": "передать чужие слова: что кто-то сказал или сообщил",
+   "explainRu": "После say адресат не называется: She said she was tired. После tell сразу идёт, кому сказали: She told me she was tired. Если после say всё же нужен адресат, ставим to: She said to me. При пересказе время обычно сдвигается назад: will → would, is → was, can → could. Союз that можно опустить.",
+   "ruPitfall": "Говорят \"She said me that she was tired\": после say нельзя поставить человека без to. Нужно She told me that... или She said that.... Ещё часто забывают адресата после tell: \"She told that she was tired\" — неверно.",
+   "confusedWith": [
+    "reporting-verbs",
+    "reported-questions"
+   ],
+   "prereq": [],
+   "tags": [
+    "reported-speech",
+    "verbs"
+   ],
+   "unit": 10
+  },
+  {
+   "id": "reported-questions",
+   "pattern": "asked if / where + clause",
+   "meaningRu": "пересказать чужой вопрос",
+   "explainRu": "В пересказе вопрос превращается в обычное предложение: порядок слов прямой, без do/does/did и без вопросительного знака. Вопрос без вопросительного слова вводим через if или whether, остальные через where, what, when, why. Время обычно сдвигается назад: do → did, are → were, will → would.",
+   "ruPitfall": "Сохраняют порядок слов вопроса: \"She asked where was I going\" вместо She asked where I was going. Или тянут do в пересказ: \"He asked if did I like it\". Забывают if: \"She asked me do I have a car\".",
+   "confusedWith": [
+    "indirect-questions",
+    "say-tell"
+   ],
+   "prereq": [
+    "say-tell"
+   ],
+   "tags": [
+    "reported-speech",
+    "questions"
+   ],
+   "unit": 10
+  },
+  {
+   "id": "indirect-questions",
+   "pattern": "could you tell me where + clause",
+   "meaningRu": "вежливо спросить, вставив вопрос в другую фразу",
+   "explainRu": "Вежливый вопрос начинаем с Could you tell me / Do you know / I'd like to know. Дальше идёт прямой порядок слов, как в утверждении, без do/does/did: where the station is. Если вопросительного слова нет, ставим if или whether. Вопросительный знак нужен, только когда сама вводная фраза — вопрос.",
+   "ruPitfall": "Оставляют порядок слов вопроса: \"Could you tell me where is the station?\" Правильно: where the station is. Часто тянут do: \"Do you know what time does it start?\" — нужно what time it starts.",
+   "confusedWith": [
+    "reported-questions",
+    "i-wonder-if"
+   ],
+   "prereq": [
+    "reported-questions"
+   ],
+   "tags": [
+    "questions",
+    "politeness"
+   ],
+   "unit": 10
+  },
+  {
+   "id": "i-wonder-if",
+   "pattern": "I wonder if / whether + clause",
+   "meaningRu": "размышлять вслух или мягко спросить: интересно, ...",
+   "explainRu": "I wonder if / whether / where / why + прямой порядок слов: I wonder if she is home. Так мы размышляем вслух, а не требуем ответа. Для вежливой просьбы используют I was wondering if you could...: это звучит мягче, чем I wonder или прямой вопрос.",
+   "ruPitfall": "Переводят «интересно» как interesting: \"Interesting, will it rain?\" — нужно I wonder if it will rain. Ещё ставят вопросительный порядок слов: \"I wonder where is she\" вместо I wonder where she is.",
+   "confusedWith": [
+    "indirect-questions",
+    "reported-questions"
+   ],
+   "prereq": [
+    "indirect-questions"
+   ],
+   "tags": [
+    "questions",
+    "politeness"
+   ],
+   "unit": 10
+  },
+  {
+   "id": "reporting-verbs",
+   "pattern": "suggest / admit / promise + V-ing / that",
+   "meaningRu": "пересказ глаголами, в которых уже есть смысл: предложил, признал, пообещал",
+   "explainRu": "Глаголы suggest, admit, deny, promise, insist передают и слова, и намерение говорящего. После suggest, admit, deny стоит V-ing или that + предложение: He suggested going / He suggested that we go. Promise чаще идёт с to + V: She promised to call. После suggest нельзя ставить to + V.",
+   "ruPitfall": "Строят по русскому образцу «предложил пойти»: \"He suggested to go\" или \"He suggested me to go\". Правильно: He suggested going или He suggested that I go.",
+   "confusedWith": [
+    "say-tell",
+    "it-is-said-that"
+   ],
+   "prereq": [
+    "say-tell"
+   ],
+   "tags": [
+    "reported-speech",
+    "verbs"
+   ],
+   "unit": 10
+  }
+ ],
+ "examples": [
+  {
+   "id": "say-tell.01",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "She said she was tired.",
+   "ru": "Она сказала, что устала.",
+   "altEn": [
+    "She said that she was tired."
+   ],
+   "blocks": [
+    {
+     "en": "She said",
+     "ru": "Она сказала,"
+    },
+    {
+     "en": "she was tired.",
+     "ru": "что устала."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "say-tell.02",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "He told me he would be late.",
+   "ru": "Он сказал мне, что задержится.",
+   "altEn": [
+    "He told me that he would be late.",
+    "He said to me that he would be late."
+   ],
+   "blocks": [
+    {
+     "en": "He told me",
+     "ru": "Он сказал мне,"
+    },
+    {
+     "en": "he would be late.",
+     "ru": "что задержится."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "say-tell.03",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "My boss said the meeting was canceled.",
+   "ru": "Начальник сказал, что совещание отменили.",
+   "altEn": [
+    "My boss said that the meeting was canceled.",
+    "My boss said that the meeting had been canceled."
+   ],
+   "blocks": [
+    {
+     "en": "My boss said",
+     "ru": "Начальник сказал,"
+    },
+    {
+     "en": "the meeting",
+     "ru": "что совещание"
+    },
+    {
+     "en": "was canceled.",
+     "ru": "отменили."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "say-tell.04",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "The landlord told us he would fix the heater on Monday.",
+   "ru": "Хозяин квартиры сказал нам, что починит обогреватель в понедельник.",
+   "altEn": [
+    "The landlord told us that he would fix the heater on Monday.",
+    "The landlord told us he was going to fix the heater on Monday."
+   ],
+   "blocks": [
+    {
+     "en": "The landlord told us",
+     "ru": "Хозяин квартиры сказал нам,"
+    },
+    {
+     "en": "he would fix",
+     "ru": "что починит"
+    },
+    {
+     "en": "the heater on Monday.",
+     "ru": "обогреватель в понедельник."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "say-tell.05",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "Mike said he couldn't come because his flight was delayed.",
+   "ru": "Майк сказал, что не сможет прийти, потому что его рейс задержали.",
+   "altEn": [
+    "Mike said that he couldn't come because his flight was delayed.",
+    "Mike said he wouldn't be able to come because his flight was delayed."
+   ],
+   "blocks": [
+    {
+     "en": "Mike said",
+     "ru": "Майк сказал,"
+    },
+    {
+     "en": "he couldn't come",
+     "ru": "что не сможет прийти,"
+    },
+    {
+     "en": "because his flight",
+     "ru": "потому что его рейс"
+    },
+    {
+     "en": "was delayed.",
+     "ru": "задержали."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "say-tell.06",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "Everyone tells me I should learn Spanish, but I want to improve my English first.",
+   "ru": "Все говорят мне, что надо учить испанский, но я хочу сначала подтянуть английский.",
+   "altEn": [
+    "Everyone tells me that I should learn Spanish, but I want to improve my English first.",
+    "Everybody tells me I should learn Spanish, but first I want to improve my English."
+   ],
+   "blocks": [
+    {
+     "en": "Everyone tells me",
+     "ru": "Все говорят мне,"
+    },
+    {
+     "en": "I should learn Spanish,",
+     "ru": "что надо учить испанский,"
+    },
+    {
+     "en": "but I want to improve",
+     "ru": "но я хочу сначала"
+    },
+    {
+     "en": "my English first.",
+     "ru": "подтянуть английский."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "say-tell.07",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "She said nothing to me, but she told her sister she was moving to Denver.",
+   "ru": "Мне она ничего не сказала, но сестре сообщила, что переезжает в Денвер.",
+   "altEn": [
+    "She didn't say anything to me, but she told her sister that she was moving to Denver.",
+    "She didn't tell me anything, but she told her sister she was moving to Denver."
+   ],
+   "blocks": [
+    {
+     "en": "She said nothing to me,",
+     "ru": "Мне она ничего не сказала,"
+    },
+    {
+     "en": "but she told her sister",
+     "ru": "но сестре сообщила,"
+    },
+    {
+     "en": "she was moving",
+     "ru": "что переезжает"
+    },
+    {
+     "en": "to Denver.",
+     "ru": "в Денвер."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  },
+  {
+   "id": "reported-questions.01",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "She asked if I was hungry.",
+   "ru": "Она спросила, голоден ли я.",
+   "altEn": [
+    "She asked me if I was hungry.",
+    "She asked whether I was hungry."
+   ],
+   "blocks": [
+    {
+     "en": "She asked",
+     "ru": "Она спросила,"
+    },
+    {
+     "en": "if I was hungry.",
+     "ru": "голоден ли я."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "reported-questions.02",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "The coach asked if we were ready.",
+   "ru": "Тренер спросил, готовы ли мы.",
+   "altEn": [
+    "The coach asked us if we were ready.",
+    "The coach asked whether we were ready."
+   ],
+   "blocks": [
+    {
+     "en": "The coach asked",
+     "ru": "Тренер спросил,"
+    },
+    {
+     "en": "if we were ready.",
+     "ru": "готовы ли мы."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "reported-questions.03",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "The interviewer asked me what I did at my last job.",
+   "ru": "Интервьюер спросил меня, чем я занимался на прошлой работе.",
+   "altEn": [
+    "The interviewer asked what I did at my last job.",
+    "The interviewer asked me what I had done at my last job."
+   ],
+   "blocks": [
+    {
+     "en": "The interviewer asked me",
+     "ru": "Интервьюер спросил меня,"
+    },
+    {
+     "en": "what I did",
+     "ru": "чем я занимался"
+    },
+    {
+     "en": "at my last job.",
+     "ru": "на прошлой работе."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "reported-questions.04",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "The cashier asked me whether I wanted paper or plastic.",
+   "ru": "Кассир спросил меня, хочу ли я бумажный пакет или пластиковый.",
+   "altEn": [
+    "The cashier asked me if I wanted paper or plastic.",
+    "The cashier asked if I wanted paper or plastic."
+   ],
+   "blocks": [
+    {
+     "en": "The cashier asked me",
+     "ru": "Кассир спросил меня,"
+    },
+    {
+     "en": "whether I wanted",
+     "ru": "хочу ли я"
+    },
+    {
+     "en": "paper or plastic.",
+     "ru": "бумажный пакет или пластиковый."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "reported-questions.05",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "My manager asked when I would finish the presentation.",
+   "ru": "Менеджер спросил, когда я закончу презентацию.",
+   "altEn": [
+    "My manager asked me when I would finish the presentation.",
+    "My manager asked when I would be done with the presentation."
+   ],
+   "blocks": [
+    {
+     "en": "My manager asked",
+     "ru": "Менеджер спросил,"
+    },
+    {
+     "en": "when I would finish",
+     "ru": "когда я закончу"
+    },
+    {
+     "en": "the presentation.",
+     "ru": "презентацию."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "reported-questions.06",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "My neighbor asked if we had heard the noise last night.",
+   "ru": "Сосед спросил, слышали ли мы шум прошлой ночью.",
+   "altEn": [
+    "My neighbor asked whether we had heard the noise last night.",
+    "My neighbor asked us if we had heard the noise last night.",
+    "My neighbor asked if we heard the noise last night."
+   ],
+   "blocks": [
+    {
+     "en": "My neighbor asked",
+     "ru": "Сосед спросил,"
+    },
+    {
+     "en": "if we had heard",
+     "ru": "слышали ли мы"
+    },
+    {
+     "en": "the noise",
+     "ru": "шум"
+    },
+    {
+     "en": "last night.",
+     "ru": "прошлой ночью."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 4
+  },
+  {
+   "id": "reported-questions.07",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "The waiter asked how long we had been waiting and whether we were ready to order.",
+   "ru": "Официант спросил, как долго мы ждём и готовы ли мы сделать заказ.",
+   "altEn": [
+    "The waiter asked how long we had been waiting and if we were ready to order.",
+    "The waiter asked us how long we had been waiting and whether we were ready to order."
+   ],
+   "blocks": [
+    {
+     "en": "The waiter asked",
+     "ru": "Официант спросил,"
+    },
+    {
+     "en": "how long we had been waiting",
+     "ru": "как долго мы ждём"
+    },
+    {
+     "en": "and whether we were ready",
+     "ru": "и готовы ли мы"
+    },
+    {
+     "en": "to order.",
+     "ru": "сделать заказ."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  },
+  {
+   "id": "indirect-questions.01",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Could you tell me where the restroom is?",
+   "ru": "Не подскажете, где туалет?",
+   "altEn": [
+    "Do you know where the restroom is?",
+    "Could you tell me where the bathroom is?",
+    "Can you tell me where the restroom is?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you tell me",
+     "ru": "Не подскажете,"
+    },
+    {
+     "en": "where the restroom is?",
+     "ru": "где туалет?"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "indirect-questions.02",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Do you know what time it is?",
+   "ru": "Вы не знаете, который час?",
+   "altEn": [
+    "Could you tell me what time it is?",
+    "Can you tell me what time it is?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you know",
+     "ru": "Вы не знаете,"
+    },
+    {
+     "en": "what time it is?",
+     "ru": "который час?"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "indirect-questions.03",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Can you tell me how I can get to the bus station?",
+   "ru": "Подскажите, как мне добраться до автовокзала?",
+   "altEn": [
+    "Could you tell me how to get to the bus station?",
+    "Do you know how I can get to the bus station?"
+   ],
+   "blocks": [
+    {
+     "en": "Can you tell me",
+     "ru": "Подскажите,"
+    },
+    {
+     "en": "how I can get",
+     "ru": "как мне добраться"
+    },
+    {
+     "en": "to the bus station?",
+     "ru": "до автовокзала?"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "indirect-questions.04",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Do you know what time the game starts tonight?",
+   "ru": "Ты не знаешь, во сколько сегодня вечером начинается игра?",
+   "altEn": [
+    "Can you tell me what time the game starts tonight?",
+    "Do you know when the game starts tonight?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you know",
+     "ru": "Ты не знаешь,"
+    },
+    {
+     "en": "what time",
+     "ru": "во сколько"
+    },
+    {
+     "en": "the game starts tonight?",
+     "ru": "сегодня вечером начинается игра?"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "indirect-questions.05",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "I'd like to know whether the client has approved the budget.",
+   "ru": "Я хотел бы узнать, одобрил ли клиент бюджет.",
+   "altEn": [
+    "I'd like to know if the client has approved the budget.",
+    "Could you tell me whether the client has approved the budget?"
+   ],
+   "blocks": [
+    {
+     "en": "I'd like to know",
+     "ru": "Я хотел бы узнать,"
+    },
+    {
+     "en": "whether the client",
+     "ru": "одобрил ли клиент"
+    },
+    {
+     "en": "has approved the budget.",
+     "ru": "бюджет."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "indirect-questions.06",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Do you have any idea why the printer stopped working this morning?",
+   "ru": "Вы не знаете, почему принтер перестал работать сегодня утром?",
+   "altEn": [
+    "Do you know why the printer stopped working this morning?",
+    "Could you tell me why the printer stopped working this morning?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you have any idea",
+     "ru": "Вы не знаете,"
+    },
+    {
+     "en": "why the printer",
+     "ru": "почему принтер"
+    },
+    {
+     "en": "stopped working",
+     "ru": "перестал работать"
+    },
+    {
+     "en": "this morning?",
+     "ru": "сегодня утром?"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "indirect-questions.07",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Excuse me, could you tell me whether the pharmacy on Main Street is still open?",
+   "ru": "Извините, вы не подскажете, аптека на Мейн-стрит ещё работает?",
+   "altEn": [
+    "Excuse me, do you know if the pharmacy on Main Street is still open?",
+    "Excuse me, could you tell me if the pharmacy on Main Street is still open?"
+   ],
+   "blocks": [
+    {
+     "en": "Excuse me,",
+     "ru": "Извините,"
+    },
+    {
+     "en": "could you tell me",
+     "ru": "вы не подскажете,"
+    },
+    {
+     "en": "whether the pharmacy on Main Street",
+     "ru": "аптека на Мейн-стрит"
+    },
+    {
+     "en": "is still open?",
+     "ru": "ещё работает?"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  },
+  {
+   "id": "i-wonder-if.01",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I wonder if it will rain tomorrow.",
+   "ru": "Интересно, будет ли дождь завтра.",
+   "altEn": [
+    "I wonder whether it will rain tomorrow.",
+    "I wonder if it's going to rain tomorrow."
+   ],
+   "blocks": [
+    {
+     "en": "I wonder",
+     "ru": "Интересно,"
+    },
+    {
+     "en": "if it will rain",
+     "ru": "будет ли дождь"
+    },
+    {
+     "en": "tomorrow.",
+     "ru": "завтра."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "i-wonder-if.02",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I wonder where my keys are.",
+   "ru": "Интересно, куда делись мои ключи.",
+   "altEn": [
+    "I wonder where my keys went."
+   ],
+   "blocks": [
+    {
+     "en": "I wonder",
+     "ru": "Интересно,"
+    },
+    {
+     "en": "where my keys are.",
+     "ru": "куда делись мои ключи."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "i-wonder-if.03",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I wonder if the post office is open on Saturdays.",
+   "ru": "Интересно, работает ли почта по субботам.",
+   "altEn": [
+    "I wonder whether the post office is open on Saturdays.",
+    "I wonder if the post office is open on Saturday."
+   ],
+   "blocks": [
+    {
+     "en": "I wonder",
+     "ru": "Интересно,"
+    },
+    {
+     "en": "if the post office",
+     "ru": "работает ли почта"
+    },
+    {
+     "en": "is open on Saturdays.",
+     "ru": "по субботам."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "i-wonder-if.04",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I was wondering if you could give me a ride.",
+   "ru": "Я хотел спросить, не могли бы вы меня подвезти.",
+   "altEn": [
+    "I was wondering whether you could give me a ride.",
+    "I was wondering if you'd be able to give me a ride."
+   ],
+   "blocks": [
+    {
+     "en": "I was wondering",
+     "ru": "Я хотел спросить,"
+    },
+    {
+     "en": "if you could",
+     "ru": "не могли бы вы"
+    },
+    {
+     "en": "give me a ride.",
+     "ru": "меня подвезти."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "i-wonder-if.05",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I'm wondering whether we should postpone the launch.",
+   "ru": "Я думаю, стоит ли нам отложить запуск.",
+   "altEn": [
+    "I wonder whether we should postpone the launch.",
+    "I wonder if we should postpone the launch.",
+    "I'm wondering if we should postpone the launch."
+   ],
+   "blocks": [
+    {
+     "en": "I'm wondering",
+     "ru": "Я думаю,"
+    },
+    {
+     "en": "whether we should",
+     "ru": "стоит ли нам"
+    },
+    {
+     "en": "postpone the launch.",
+     "ru": "отложить запуск."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "i-wonder-if.06",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I often wonder whether people are happier now than fifty years ago.",
+   "ru": "Я часто задумываюсь, счастливее ли люди сейчас, чем пятьдесят лет назад.",
+   "altEn": [
+    "I often wonder if people are happier now than they were fifty years ago.",
+    "I often wonder whether people are happier today than fifty years ago."
+   ],
+   "blocks": [
+    {
+     "en": "I often wonder",
+     "ru": "Я часто задумываюсь,"
+    },
+    {
+     "en": "whether people",
+     "ru": "счастливее ли люди"
+    },
+    {
+     "en": "are happier now",
+     "ru": "сейчас,"
+    },
+    {
+     "en": "than fifty years ago.",
+     "ru": "чем пятьдесят лет назад."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "i-wonder-if.07",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I wonder why the band canceled the show without any warning.",
+   "ru": "Интересно, почему группа отменила концерт без всякого предупреждения.",
+   "altEn": [
+    "I wonder why the band canceled the show without warning.",
+    "I wonder why the band called off the show without any warning."
+   ],
+   "blocks": [
+    {
+     "en": "I wonder",
+     "ru": "Интересно,"
+    },
+    {
+     "en": "why the band",
+     "ru": "почему группа"
+    },
+    {
+     "en": "canceled the show",
+     "ru": "отменила концерт"
+    },
+    {
+     "en": "without any warning.",
+     "ru": "без всякого предупреждения."
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 5
+  },
+  {
+   "id": "reporting-verbs.01",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "She promised to call me tonight.",
+   "ru": "Она пообещала позвонить мне сегодня вечером.",
+   "altEn": [
+    "She promised that she would call me tonight.",
+    "She promised she'd call me tonight."
+   ],
+   "blocks": [
+    {
+     "en": "She promised",
+     "ru": "Она пообещала"
+    },
+    {
+     "en": "to call me",
+     "ru": "позвонить мне"
+    },
+    {
+     "en": "tonight.",
+     "ru": "сегодня вечером."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "reporting-verbs.02",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "He suggested going to the beach.",
+   "ru": "Он предложил поехать на пляж.",
+   "altEn": [
+    "He suggested that we go to the beach.",
+    "He suggested we go to the beach."
+   ],
+   "blocks": [
+    {
+     "en": "He suggested",
+     "ru": "Он предложил"
+    },
+    {
+     "en": "going",
+     "ru": "поехать"
+    },
+    {
+     "en": "to the beach.",
+     "ru": "на пляж."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "reporting-verbs.03",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "Tom admitted making a mistake in the report.",
+   "ru": "Том признал, что допустил ошибку в отчёте.",
+   "altEn": [
+    "Tom admitted that he had made a mistake in the report.",
+    "Tom admitted that he made a mistake in the report.",
+    "Tom admitted to making a mistake in the report."
+   ],
+   "blocks": [
+    {
+     "en": "Tom admitted",
+     "ru": "Том признал,"
+    },
+    {
+     "en": "making a mistake",
+     "ru": "что допустил ошибку"
+    },
+    {
+     "en": "in the report.",
+     "ru": "в отчёте."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "reporting-verbs.04",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "The kids denied breaking the window.",
+   "ru": "Дети отрицали, что разбили окно.",
+   "altEn": [
+    "The kids denied that they had broken the window.",
+    "The kids denied they broke the window.",
+    "The children denied breaking the window."
+   ],
+   "blocks": [
+    {
+     "en": "The kids",
+     "ru": "Дети"
+    },
+    {
+     "en": "denied",
+     "ru": "отрицали,"
+    },
+    {
+     "en": "breaking the window.",
+     "ru": "что разбили окно."
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "reporting-verbs.05",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "Our manager suggested moving the meeting to Thursday.",
+   "ru": "Наш менеджер предложил перенести совещание на четверг.",
+   "altEn": [
+    "Our manager suggested that we move the meeting to Thursday.",
+    "Our manager suggested we move the meeting to Thursday."
+   ],
+   "blocks": [
+    {
+     "en": "Our manager suggested",
+     "ru": "Наш менеджер предложил"
+    },
+    {
+     "en": "moving the meeting",
+     "ru": "перенести совещание"
+    },
+    {
+     "en": "to Thursday.",
+     "ru": "на четверг."
+    }
+   ],
+   "topic": "work",
+   "difficulty": 3
+  },
+  {
+   "id": "reporting-verbs.06",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "The airline apologized for losing my luggage and promised to deliver it tomorrow morning.",
+   "ru": "Авиакомпания извинилась за потерю моего багажа и пообещала доставить его завтра утром.",
+   "altEn": [
+    "The airline apologized for losing my bag and promised to deliver it tomorrow morning.",
+    "The airline apologized for losing my luggage and promised that it would be delivered tomorrow morning."
+   ],
+   "blocks": [
+    {
+     "en": "The airline apologized",
+     "ru": "Авиакомпания извинилась"
+    },
+    {
+     "en": "for losing my luggage",
+     "ru": "за потерю моего багажа"
+    },
+    {
+     "en": "and promised to deliver it",
+     "ru": "и пообещала доставить его"
+    },
+    {
+     "en": "tomorrow morning.",
+     "ru": "завтра утром."
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "reporting-verbs.07",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "Many people admit that they check their phones more often than they should.",
+   "ru": "Многие признают, что проверяют телефон чаще, чем следовало бы.",
+   "altEn": [
+    "Many people admit to checking their phones more often than they should.",
+    "Many people admit they check their phones more often than they should."
+   ],
+   "blocks": [
+    {
+     "en": "Many people admit",
+     "ru": "Многие признают,"
+    },
+    {
+     "en": "that they check their phones",
+     "ru": "что проверяют телефон"
+    },
+    {
+     "en": "more often",
+     "ru": "чаще,"
+    },
+    {
+     "en": "than they should.",
+     "ru": "чем следовало бы."
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "say-tell.t1",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "base": "He said, \"I will be late.\"",
+   "steps": [
+    {
+     "instructionRu": "Перескажите слова через said (that). Время сдвигается назад.",
+     "answers": [
+      "He said he would be late.",
+      "He said that he would be late."
+     ],
+     "explainRu": "Прямая речь «I will be late» превращается в he would be late: I → he, will → would."
+    },
+    {
+     "instructionRu": "Замените said на told и назовите адресата: меня.",
+     "answers": [
+      "He told me he would be late.",
+      "He told me that he would be late."
+     ],
+     "explainRu": "После told обязательно называем, кому сказали: told me."
+    },
+    {
+     "instructionRu": "Теперь отрицание: «Он сказал мне, что не опоздает».",
+     "answers": [
+      "He told me he wouldn't be late.",
+      "He told me he would not be late.",
+      "He told me that he wouldn't be late.",
+      "He told me that he would not be late."
+     ],
+     "explainRu": "Отрицание при пересказе: would not (wouldn't) be late."
+    },
+    {
+     "instructionRu": "Новая цитата: He said, \"I was late.\" Перескажите её с told me.",
+     "answers": [
+      "He told me he had been late.",
+      "He told me that he had been late.",
+      "He told me he was late.",
+      "He told me that he was late."
+     ],
+     "explainRu": "Was обычно становится had been; в разговоре часто оставляют was."
+    }
+   ]
+  },
+  {
+   "id": "reported-questions.t1",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "base": "She asked, \"Where do you live?\"",
+   "steps": [
+    {
+     "instructionRu": "Перескажите вопрос: порядок слов прямой, без do.",
+     "answers": [
+      "She asked where I lived.",
+      "She asked me where I lived."
+     ],
+     "explainRu": "Do исчезает, you → I, глагол сдвигается в прошедшее: live → lived."
+    },
+    {
+     "instructionRu": "Перескажите: She asked, \"Do you like coffee?\" Нужен if или whether.",
+     "answers": [
+      "She asked if I liked coffee.",
+      "She asked whether I liked coffee.",
+      "She asked me if I liked coffee.",
+      "She asked me whether I liked coffee."
+     ],
+     "explainRu": "Если вопросительного слова нет, вставляем if или whether."
+    },
+    {
+     "instructionRu": "Перескажите: He asked, \"Are you working today?\"",
+     "answers": [
+      "He asked if I was working today.",
+      "He asked whether I was working today.",
+      "He asked me if I was working today.",
+      "He asked me whether I was working today."
+     ],
+     "explainRu": "Порядок слов прямой: I was working, а не was I working."
+    },
+    {
+     "instructionRu": "Перескажите: They asked, \"Will you call us?\"",
+     "answers": [
+      "They asked if I would call them.",
+      "They asked whether I would call them.",
+      "They asked me if I would call them.",
+      "They asked me whether I would call them."
+     ],
+     "explainRu": "Will → would, us → them: смотрим на ситуацию со стороны рассказчика."
+    }
+   ]
+  },
+  {
+   "id": "indirect-questions.t1",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "base": "Where is the post office?",
+   "steps": [
+    {
+     "instructionRu": "Сделайте вопрос вежливым: начните с Could you tell me.",
+     "answers": [
+      "Could you tell me where the post office is?",
+      "Can you tell me where the post office is?"
+     ],
+     "explainRu": "После вводной фразы порядок прямой: where the post office is, а не where is the post office."
+    },
+    {
+     "instructionRu": "Вопрос \"What time does the store close?\" начните с Do you know.",
+     "answers": [
+      "Do you know what time the store closes?",
+      "Do you know when the store closes?"
+     ],
+     "explainRu": "Does исчезает, а глагол получает окончание -s: closes."
+    },
+    {
+     "instructionRu": "Вопрос \"Is this seat taken?\" начните с Could you tell me.",
+     "answers": [
+      "Could you tell me if this seat is taken?",
+      "Could you tell me whether this seat is taken?",
+      "Can you tell me if this seat is taken?",
+      "Can you tell me whether this seat is taken?"
+     ],
+     "explainRu": "Без вопросительного слова нужны if или whether."
+    },
+    {
+     "instructionRu": "Вопрос \"How much did it cost?\" начните с Do you know.",
+     "answers": [
+      "Do you know how much it cost?"
+     ],
+     "explainRu": "Did исчезает, глагол остаётся в прошедшем: cost."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "say-tell.q1",
+   "en": "What did your boss or a coworker tell you recently?",
+   "sampleAnswers": [
+    "My boss told me that I did a good job on the report.",
+    "A coworker said that the office would be closed on Friday."
+   ],
+   "targets": [
+    "say-tell"
+   ]
+  },
+  {
+   "id": "reported-questions.q1",
+   "en": "Think about your last conversation with a coworker or a friend. What did they ask you?",
+   "sampleAnswers": [
+    "My manager asked me if I could stay late on Thursday.",
+    "A friend asked me where I bought my backpack."
+   ],
+   "targets": [
+    "reported-questions"
+   ]
+  },
+  {
+   "id": "indirect-questions.q1",
+   "en": "You are lost in a new city. Politely ask a stranger how to get to the train station.",
+   "sampleAnswers": [
+    "Excuse me, could you tell me how to get to the train station?",
+    "Excuse me, do you know where the nearest train station is?"
+   ],
+   "targets": [
+    "indirect-questions"
+   ]
+  },
+  {
+   "id": "i-wonder-if.q1",
+   "en": "What do you wonder about these days?",
+   "sampleAnswers": [
+    "I wonder if I should change jobs this year.",
+    "I often wonder whether I am learning English fast enough."
+   ],
+   "targets": [
+    "i-wonder-if"
+   ]
+  },
+  {
+   "id": "reporting-verbs.q1",
+   "en": "Has anyone ever suggested something that changed your life?",
+   "sampleAnswers": [
+    "My friend suggested running every morning, and now I love it.",
+    "A colleague suggested that I take an online course, and it helped me a lot."
+   ],
+   "targets": [
+    "reporting-verbs"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "say-tell.s1",
+   "ru": "Расскажите, что вам недавно сказал близкий человек или коллега, и что вы ему ответили. Используйте said и told: She said that..., He told me...",
+   "targets": [
+    "say-tell"
+   ]
+  },
+  {
+   "id": "reported-questions.s1",
+   "ru": "Представьте, что вы вернулись с собеседования и пересказываете другу вопросы, которые вам задали. Используйте The interviewer asked me if / what / why...",
+   "targets": [
+    "reported-questions"
+   ]
+  },
+  {
+   "id": "i-wonder-if.s1",
+   "ru": "Расскажите, о чём вы часто задумываетесь: работа, переезд, будущее детей, учёба. Используйте I wonder if / whether / why...",
+   "targets": [
+    "i-wonder-if"
+   ]
+  },
+  {
+   "id": "reporting-verbs.s1",
+   "ru": "Расскажите о случае, когда кто-то что-то вам предложил, пообещал или признал. Используйте suggested, promised, admitted, denied.",
+   "targets": [
+    "reporting-verbs"
+   ]
+  }
+ ]
+}

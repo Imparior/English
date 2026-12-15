@@ -1,0 +1,1343 @@
+{
+ "constructions": [
+  {
+   "id": "be-supposed-to",
+   "pattern": "be supposed to + V",
+   "meaningRu": "«должен» по плану, правилам или ожиданиям других; «как говорят», «по идее»",
+   "explainRu": "Be supposed to + V говорит, что так положено по расписанию, правилам или общим ожиданиям: The meeting is supposed to start at nine. Это не жёсткое must: часто так говорят, когда реальность отличается от плана. В прошедшем времени was supposed to значит «должен был, но не сделал». Отрицание: You're not supposed to park here — здесь нельзя.",
+   "ruPitfall": "Переводят «должен» как must или have to: \"I must to call him\" и теряют оттенок «по плану». Ещё пропускают be или -d: \"I supposed to be there\", \"The bus is suppose to come\". Верно: I'm supposed to be there. Was supposed to означает невыполненный план.",
+   "confusedWith": [
+    "have-to",
+    "be-going-to"
+   ],
+   "unit": 6,
+   "prereq": [],
+   "tags": [
+    "expectation",
+    "obligation"
+   ]
+  },
+  {
+   "id": "be-going-to",
+   "pattern": "be going to + V",
+   "meaningRu": "заранее принятый план или прогноз по видимым признакам: «собираюсь», «будет»",
+   "explainRu": "Be going to + V говорит о плане, который уже решён, или о событии, к которому есть признаки: Look at those clouds, it's going to rain. Вопрос: Are you going to…? Отрицание: I'm not going to… В живой речи часто звучит gonna, но пишем going to. Для решения «здесь и сейчас» чаще используют will.",
+   "ruPitfall": "Пропускают be: \"I going to call him tomorrow\". Ещё путают с движением: \"I go to cook dinner\" вместо I'm going to cook dinner. Нужны три части: be, going, to + глагол.",
+   "confusedWith": [
+    "present-continuous",
+    "be-about-to",
+    "be-likely-to"
+   ],
+   "unit": 6,
+   "prereq": [
+    "present-continuous"
+   ],
+   "tags": [
+    "future",
+    "plans"
+   ]
+  },
+  {
+   "id": "be-about-to",
+   "pattern": "be about to + V",
+   "meaningRu": "«вот-вот», «сию минуту»: действие начнётся прямо сейчас",
+   "explainRu": "Be about to + V значит, что действие начнётся через секунды или минуты: The movie is about to start. С далёким временем (tomorrow, next week) эту конструкцию не используют. В прошедшем времени: I was about to leave when you called — я уже собирался, но не успел. Для плана без точного срока лучше be going to.",
+   "ruPitfall": "Пропускают to или добавляют лишние слова: \"I'm about leave\", \"I'm about of to leave\". Ещё добавляют далёкое время: \"I'm about to leave tomorrow\". Верно: I'm about to leave now, но I'm leaving tomorrow.",
+   "confusedWith": [
+    "be-going-to",
+    "its-time-to"
+   ],
+   "unit": 6,
+   "prereq": [
+    "be-going-to"
+   ],
+   "tags": [
+    "future",
+    "imminent"
+   ]
+  },
+  {
+   "id": "be-likely-to",
+   "pattern": "be likely to + V",
+   "meaningRu": "вероятность: «скорее всего», «вряд ли» (unlikely)",
+   "explainRu": "Be likely to + V говорит, что событие скорее произойдёт, чем нет: It's likely to rain. Противоположное значение: be unlikely to + V — «вряд ли». Усилить можно словами very, more, less: People who sleep badly are more likely to get sick. Часто используется в новостях и на работе.",
+   "ruPitfall": "Добавляют will после likely или опускают to: \"He is likely will win\", \"He is likely win\". Верно: He is likely to win. С probably эту конструкцию не смешивают: \"He is probably to win\" неверно.",
+   "confusedWith": [
+    "might-may-could",
+    "be-going-to"
+   ],
+   "unit": 6,
+   "prereq": [],
+   "tags": [
+    "probability"
+   ]
+  },
+  {
+   "id": "expect-to",
+   "pattern": "expect / hope / plan to + V",
+   "meaningRu": "ожидание, надежда, план: «рассчитываю», «надеюсь», «планирую»",
+   "explainRu": "Expect to + V говорит, что мы рассчитываем на что-то, hope to + V — надеемся, plan to + V — планируем. После этих глаголов идёт to и глагол: I hope to see you. Если действует другой человек, говорят expect + кто-то + to + V: I expect him to be late. С hope так нельзя, там нужно предложение: I hope that he can come.",
+   "ruPitfall": "Переводят «жду, что» как wait: \"I wait to get a raise\". Wait значит «ждать» (чего-то физически), а «ожидаю, что» нужно expect. Ещё добавляют лишнее: \"I hope to you will come\". Верно: I hope you can come или I hope to see you.",
+   "confusedWith": [
+    "be-going-to",
+    "be-likely-to"
+   ],
+   "unit": 6,
+   "prereq": [
+    "be-going-to"
+   ],
+   "tags": [
+    "plans",
+    "hope"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "be-supposed-to.01",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "The meeting is supposed to start at nine.",
+   "ru": "Встреча должна начаться в девять.",
+   "altEn": [
+    "The meeting is supposed to begin at nine.",
+    "At nine the meeting is supposed to start.",
+    "The meeting is supposed to start at nine o'clock."
+   ],
+   "blocks": [
+    {
+     "en": "The meeting",
+     "ru": "встреча"
+    },
+    {
+     "en": "is supposed to start",
+     "ru": "должна начаться"
+    },
+    {
+     "en": "at nine.",
+     "ru": "в девять"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "be-supposed-to.02",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "It's supposed to rain all weekend.",
+   "ru": "По прогнозу, все выходные будет дождь.",
+   "altEn": [
+    "It is supposed to rain all weekend.",
+    "It's supposed to rain the whole weekend.",
+    "It's supposed to rain all weekend long."
+   ],
+   "blocks": [
+    {
+     "en": "It's supposed to rain",
+     "ru": "по прогнозу будет дождь"
+    },
+    {
+     "en": "all weekend.",
+     "ru": "все выходные"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "be-supposed-to.03",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "I was supposed to call my mom yesterday.",
+   "ru": "Я должен был вчера позвонить маме.",
+   "altEn": [
+    "Yesterday I was supposed to call my mom.",
+    "I was supposed to call my mother yesterday.",
+    "I was supposed to phone my mom yesterday."
+   ],
+   "blocks": [
+    {
+     "en": "I was supposed to call",
+     "ru": "я должен был позвонить"
+    },
+    {
+     "en": "my mom",
+     "ru": "маме"
+    },
+    {
+     "en": "yesterday.",
+     "ru": "вчера"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "be-supposed-to.04",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "You're not supposed to park here during street cleaning.",
+   "ru": "Здесь нельзя парковаться во время уборки улиц.",
+   "altEn": [
+    "You aren't supposed to park here during street cleaning.",
+    "You are not supposed to park here during street cleaning.",
+    "You're not supposed to park here during street sweeping."
+   ],
+   "blocks": [
+    {
+     "en": "You're not supposed to park",
+     "ru": "тебе нельзя парковаться"
+    },
+    {
+     "en": "here",
+     "ru": "здесь"
+    },
+    {
+     "en": "during street cleaning.",
+     "ru": "во время уборки улиц"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "be-supposed-to.05",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "The new season is supposed to be a lot better than the last one.",
+   "ru": "Новый сезон, говорят, намного лучше предыдущего.",
+   "altEn": [
+    "The new season is supposed to be much better than the last one.",
+    "The new season's supposed to be a lot better than the last one.",
+    "The new season is supposed to be way better than the last one."
+   ],
+   "blocks": [
+    {
+     "en": "The new season",
+     "ru": "новый сезон"
+    },
+    {
+     "en": "is supposed to be",
+     "ru": "как говорят, будет"
+    },
+    {
+     "en": "a lot better",
+     "ru": "гораздо лучше"
+    },
+    {
+     "en": "than the last one.",
+     "ru": "чем прошлый"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 4
+  },
+  {
+   "id": "be-supposed-to.06",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "Teachers are supposed to teach, not to fill out paperwork all day.",
+   "ru": "Учителя должны учить, а не целыми днями заполнять бумажки.",
+   "altEn": [
+    "Teachers are supposed to teach, not fill out paperwork all day.",
+    "Teachers are supposed to teach, not spend all day filling out paperwork.",
+    "Teachers are supposed to teach rather than fill out forms all day."
+   ],
+   "blocks": [
+    {
+     "en": "Teachers are supposed to teach,",
+     "ru": "учителя должны учить"
+    },
+    {
+     "en": "not to fill out paperwork",
+     "ru": "а не заполнять бумаги"
+    },
+    {
+     "en": "all day.",
+     "ru": "целый день"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 4
+  },
+  {
+   "id": "be-supposed-to.07",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "en": "I was supposed to be on vacation this week, but the launch got moved up.",
+   "ru": "Эту неделю я должен был провести в отпуске, но запуск перенесли на более ранний срок.",
+   "altEn": [
+    "I was supposed to be on vacation this week, but they moved the launch up.",
+    "I was supposed to be on vacation this week, but the launch was moved up.",
+    "This week I was supposed to be on vacation, but the launch got moved up."
+   ],
+   "blocks": [
+    {
+     "en": "I was supposed to be",
+     "ru": "я должен был быть"
+    },
+    {
+     "en": "on vacation this week,",
+     "ru": "в отпуске на этой неделе"
+    },
+    {
+     "en": "but the launch",
+     "ru": "но запуск"
+    },
+    {
+     "en": "got moved up.",
+     "ru": "перенесли на более ранний срок"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 5
+  },
+  {
+   "id": "be-going-to.01",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "I'm going to make dinner.",
+   "ru": "Я собираюсь приготовить ужин.",
+   "altEn": [
+    "I am going to cook dinner.",
+    "I'm going to cook dinner.",
+    "I'm going to fix dinner."
+   ],
+   "blocks": [
+    {
+     "en": "I'm going to make",
+     "ru": "я собираюсь приготовить"
+    },
+    {
+     "en": "dinner.",
+     "ru": "ужин"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-going-to.02",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "It's going to rain this afternoon.",
+   "ru": "Днём будет дождь.",
+   "altEn": [
+    "It is going to rain this afternoon.",
+    "This afternoon it's going to rain.",
+    "It's going to rain later this afternoon."
+   ],
+   "blocks": [
+    {
+     "en": "It's going to rain",
+     "ru": "будет дождь"
+    },
+    {
+     "en": "this afternoon.",
+     "ru": "днём"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-going-to.03",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "We're going to launch the new app in March.",
+   "ru": "Мы запустим новое приложение в марте.",
+   "altEn": [
+    "We are going to launch the new app in March.",
+    "In March, we're going to launch the new app.",
+    "We're going to release the new app in March."
+   ],
+   "blocks": [
+    {
+     "en": "We're going to launch",
+     "ru": "мы собираемся запустить"
+    },
+    {
+     "en": "the new app",
+     "ru": "новое приложение"
+    },
+    {
+     "en": "in March.",
+     "ru": "в марте"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "be-going-to.04",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "Are you going to take the train or drive?",
+   "ru": "Вы поедете на поезде или на машине?",
+   "altEn": [
+    "Are you going to drive or take the train?",
+    "Are you going to take the train, or are you going to drive?",
+    "Are you going to go by train or by car?"
+   ],
+   "blocks": [
+    {
+     "en": "Are you going to take",
+     "ru": "вы собираетесь поехать"
+    },
+    {
+     "en": "the train",
+     "ru": "на поезде"
+    },
+    {
+     "en": "or drive?",
+     "ru": "или на машине"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "be-going-to.05",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "She's not going to run the marathon this year.",
+   "ru": "В этом году она не собирается бежать марафон.",
+   "altEn": [
+    "She isn't going to run the marathon this year.",
+    "She is not going to run the marathon this year.",
+    "This year she's not going to run the marathon."
+   ],
+   "blocks": [
+    {
+     "en": "She's not going to run",
+     "ru": "она не собирается бежать"
+    },
+    {
+     "en": "the marathon",
+     "ru": "марафон"
+    },
+    {
+     "en": "this year.",
+     "ru": "в этом году"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "be-going-to.06",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "We're going to spend Thanksgiving at my aunt's house in Texas this year.",
+   "ru": "В этом году мы проведём День благодарения в доме моей тёти в Техасе.",
+   "altEn": [
+    "This year we're going to spend Thanksgiving at my aunt's house in Texas.",
+    "We're going to spend Thanksgiving at my aunt's place in Texas this year.",
+    "We are going to spend Thanksgiving at my aunt's in Texas this year."
+   ],
+   "blocks": [
+    {
+     "en": "We're going to spend",
+     "ru": "мы собираемся провести"
+    },
+    {
+     "en": "Thanksgiving",
+     "ru": "День благодарения"
+    },
+    {
+     "en": "at my aunt's house in Texas",
+     "ru": "в доме моей тёти в Техасе"
+    },
+    {
+     "en": "this year.",
+     "ru": "в этом году"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 4
+  },
+  {
+   "id": "be-going-to.07",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "en": "I'm not going to say the policy is perfect, but it's going to help most families.",
+   "ru": "Не скажу, что эта политика идеальна, но она поможет большинству семей.",
+   "altEn": [
+    "I'm not going to say that the policy is perfect, but it's going to help most families.",
+    "I am not going to say the policy is perfect, but it is going to help most families.",
+    "I'm not going to say the policy is perfect, but it is going to help most families."
+   ],
+   "blocks": [
+    {
+     "en": "I'm not going to say",
+     "ru": "я не стану говорить"
+    },
+    {
+     "en": "the policy is perfect,",
+     "ru": "что политика идеальна"
+    },
+    {
+     "en": "but it's going to help",
+     "ru": "но она поможет"
+    },
+    {
+     "en": "most families.",
+     "ru": "большинству семей"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "be-about-to.01",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "I'm about to leave the house.",
+   "ru": "Я уже выхожу из дома.",
+   "altEn": [
+    "I am about to leave the house.",
+    "I'm about to leave home.",
+    "I'm about to head out of the house."
+   ],
+   "blocks": [
+    {
+     "en": "I'm about to",
+     "ru": "я вот-вот"
+    },
+    {
+     "en": "leave",
+     "ru": "выйду"
+    },
+    {
+     "en": "the house.",
+     "ru": "из дома"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-about-to.02",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "The movie is about to start.",
+   "ru": "Фильм вот-вот начнётся.",
+   "altEn": [
+    "The movie's about to start.",
+    "The movie is about to begin.",
+    "The film is about to start."
+   ],
+   "blocks": [
+    {
+     "en": "The movie",
+     "ru": "фильм"
+    },
+    {
+     "en": "is about to",
+     "ru": "вот-вот"
+    },
+    {
+     "en": "start.",
+     "ru": "начнётся"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-about-to.03",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "Sorry, I'm about to join a call.",
+   "ru": "Извини, я сейчас должен подключиться к звонку.",
+   "altEn": [
+    "Sorry, I am about to join a call.",
+    "Sorry, I'm about to hop on a call.",
+    "Sorry, I'm about to get on a call."
+   ],
+   "blocks": [
+    {
+     "en": "Sorry,",
+     "ru": "извини"
+    },
+    {
+     "en": "I'm about to join",
+     "ru": "я сейчас подключусь к"
+    },
+    {
+     "en": "a call.",
+     "ru": "звонку"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "be-about-to.04",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "Turn it down, the soup is about to boil over.",
+   "ru": "Убавь огонь, суп сейчас убежит.",
+   "altEn": [
+    "Turn the heat down, the soup is about to boil over.",
+    "Turn down the heat, the soup is about to boil over."
+   ],
+   "blocks": [
+    {
+     "en": "Turn it down,",
+     "ru": "убавь огонь"
+    },
+    {
+     "en": "the soup",
+     "ru": "суп"
+    },
+    {
+     "en": "is about to",
+     "ru": "вот-вот"
+    },
+    {
+     "en": "boil over.",
+     "ru": "убежит"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "be-about-to.05",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "I was about to send the email when my manager changed the plan.",
+   "ru": "Я уже собирался отправить письмо, когда менеджер изменил план.",
+   "altEn": [
+    "I was just about to send the email when my manager changed the plan.",
+    "I was about to send the email when my boss changed the plan.",
+    "I was about to send the email, but then my manager changed the plan."
+   ],
+   "blocks": [
+    {
+     "en": "I was about to send",
+     "ru": "я уже собирался отправить"
+    },
+    {
+     "en": "the email",
+     "ru": "письмо"
+    },
+    {
+     "en": "when my manager",
+     "ru": "когда мой менеджер"
+    },
+    {
+     "en": "changed the plan.",
+     "ru": "изменил план"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "be-about-to.06",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "en": "We were about to board our flight when the airline announced a two-hour delay.",
+   "ru": "Мы уже собирались садиться на рейс, когда авиакомпания объявила о задержке на два часа.",
+   "altEn": [
+    "We were about to board the plane when the airline announced a two-hour delay.",
+    "We were about to get on our flight when the airline announced a two-hour delay.",
+    "We were just about to board our flight when the airline announced a two-hour delay."
+   ],
+   "blocks": [
+    {
+     "en": "We were about to board",
+     "ru": "мы уже собирались сесть на"
+    },
+    {
+     "en": "our flight",
+     "ru": "свой рейс"
+    },
+    {
+     "en": "when the airline announced",
+     "ru": "когда авиакомпания объявила"
+    },
+    {
+     "en": "a two-hour delay.",
+     "ru": "о двухчасовой задержке"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 5
+  },
+  {
+   "id": "be-likely-to.01",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "It's likely to snow tonight.",
+   "ru": "Сегодня ночью, скорее всего, пойдёт снег.",
+   "altEn": [
+    "It is likely to snow tonight.",
+    "Tonight it's likely to snow."
+   ],
+   "blocks": [
+    {
+     "en": "It's likely",
+     "ru": "скорее всего"
+    },
+    {
+     "en": "to snow",
+     "ru": "пойдёт снег"
+    },
+    {
+     "en": "tonight.",
+     "ru": "сегодня ночью"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-likely-to.02",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "He's unlikely to call back today.",
+   "ru": "Вряд ли он сегодня перезвонит.",
+   "altEn": [
+    "He is unlikely to call back today.",
+    "He isn't likely to call back today.",
+    "He's not likely to call back today."
+   ],
+   "blocks": [
+    {
+     "en": "He's unlikely",
+     "ru": "вряд ли он"
+    },
+    {
+     "en": "to call back",
+     "ru": "перезвонит"
+    },
+    {
+     "en": "today.",
+     "ru": "сегодня"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "be-likely-to.03",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "We're likely to finish the report by Friday.",
+   "ru": "Скорее всего, мы закончим отчёт к пятнице.",
+   "altEn": [
+    "We are likely to finish the report by Friday.",
+    "We're likely to get the report done by Friday.",
+    "We'll likely finish the report by Friday."
+   ],
+   "blocks": [
+    {
+     "en": "We're likely",
+     "ru": "скорее всего мы"
+    },
+    {
+     "en": "to finish",
+     "ru": "закончим"
+    },
+    {
+     "en": "the report",
+     "ru": "отчёт"
+    },
+    {
+     "en": "by Friday.",
+     "ru": "к пятнице"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "be-likely-to.04",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "Gas prices are likely to go up this summer.",
+   "ru": "Этим летом цены на бензин, скорее всего, вырастут.",
+   "altEn": [
+    "This summer, gas prices are likely to go up.",
+    "Gas prices are likely to increase this summer.",
+    "Gas prices are likely to rise this summer."
+   ],
+   "blocks": [
+    {
+     "en": "Gas prices",
+     "ru": "цены на бензин"
+    },
+    {
+     "en": "are likely to go up",
+     "ru": "скорее всего вырастут"
+    },
+    {
+     "en": "this summer.",
+     "ru": "этим летом"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "be-likely-to.05",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "People who sleep badly are more likely to get sick in winter.",
+   "ru": "Люди, которые плохо спят, чаще болеют зимой.",
+   "altEn": [
+    "People who sleep poorly are more likely to get sick in winter.",
+    "People who don't sleep well are more likely to get sick in the winter.",
+    "People who sleep badly are more likely to get sick during the winter."
+   ],
+   "blocks": [
+    {
+     "en": "People who sleep badly",
+     "ru": "люди, которые плохо спят"
+    },
+    {
+     "en": "are more likely",
+     "ru": "с большей вероятностью"
+    },
+    {
+     "en": "to get sick",
+     "ru": "заболевают"
+    },
+    {
+     "en": "in winter.",
+     "ru": "зимой"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 4
+  },
+  {
+   "id": "be-likely-to.06",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "en": "I think the team is unlikely to win unless the coach changes the strategy.",
+   "ru": "Думаю, команда вряд ли выиграет, если тренер не изменит стратегию.",
+   "altEn": [
+    "I think the team isn't likely to win unless the coach changes the strategy.",
+    "I don't think the team is likely to win unless the coach changes the strategy.",
+    "I think the team is unlikely to win unless the coach changes his strategy."
+   ],
+   "blocks": [
+    {
+     "en": "I think the team",
+     "ru": "думаю, команда"
+    },
+    {
+     "en": "is unlikely to win",
+     "ru": "вряд ли выиграет"
+    },
+    {
+     "en": "unless the coach",
+     "ru": "если тренер не"
+    },
+    {
+     "en": "changes the strategy.",
+     "ru": "изменит стратегию"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 5
+  },
+  {
+   "id": "expect-to.01",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "I hope to see you soon.",
+   "ru": "Надеюсь скоро тебя увидеть.",
+   "altEn": [
+    "I hope to see you again soon.",
+    "I am hoping to see you soon.",
+    "I'm hoping to see you soon."
+   ],
+   "blocks": [
+    {
+     "en": "I hope",
+     "ru": "надеюсь"
+    },
+    {
+     "en": "to see you",
+     "ru": "увидеть тебя"
+    },
+    {
+     "en": "soon.",
+     "ru": "скоро"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-to.02",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "We plan to move next year.",
+   "ru": "Мы планируем переехать в следующем году.",
+   "altEn": [
+    "We're planning to move next year.",
+    "We are planning to move next year.",
+    "Next year we plan to move."
+   ],
+   "blocks": [
+    {
+     "en": "We plan",
+     "ru": "мы планируем"
+    },
+    {
+     "en": "to move",
+     "ru": "переехать"
+    },
+    {
+     "en": "next year.",
+     "ru": "в следующем году"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-to.03",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "I expect to hear back from them by Friday.",
+   "ru": "Я рассчитываю получить от них ответ к пятнице.",
+   "altEn": [
+    "I expect to hear from them by Friday.",
+    "I'm expecting to hear back from them by Friday.",
+    "By Friday, I expect to hear back from them."
+   ],
+   "blocks": [
+    {
+     "en": "I expect",
+     "ru": "я рассчитываю"
+    },
+    {
+     "en": "to hear back",
+     "ru": "получить ответ"
+    },
+    {
+     "en": "from them",
+     "ru": "от них"
+    },
+    {
+     "en": "by Friday.",
+     "ru": "к пятнице"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "expect-to.04",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "I'm hoping to run a half marathon this fall.",
+   "ru": "Я надеюсь пробежать полумарафон этой осенью.",
+   "altEn": [
+    "I hope to run a half marathon this fall.",
+    "I am hoping to run a half marathon this fall.",
+    "I'm hoping to run a half marathon in the fall."
+   ],
+   "blocks": [
+    {
+     "en": "I'm hoping",
+     "ru": "я надеюсь"
+    },
+    {
+     "en": "to run",
+     "ru": "пробежать"
+    },
+    {
+     "en": "a half marathon",
+     "ru": "полумарафон"
+    },
+    {
+     "en": "this fall.",
+     "ru": "этой осенью"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "expect-to.05",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "Most students expect to graduate in four years.",
+   "ru": "Большинство студентов рассчитывают закончить колледж за четыре года.",
+   "altEn": [
+    "Most students plan to graduate in four years.",
+    "Most students are expecting to graduate in four years.",
+    "Most students expect to graduate within four years."
+   ],
+   "blocks": [
+    {
+     "en": "Most students expect",
+     "ru": "большинство студентов рассчитывают"
+    },
+    {
+     "en": "to graduate",
+     "ru": "закончить учёбу"
+    },
+    {
+     "en": "in four years.",
+     "ru": "за четыре года"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "expect-to.06",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "Experts don't expect prices to fall anytime soon.",
+   "ru": "Эксперты не ожидают, что цены в ближайшее время снизятся.",
+   "altEn": [
+    "Experts don't expect prices to come down anytime soon.",
+    "Experts don't expect prices to drop anytime soon.",
+    "Experts don't expect prices to go down any time soon."
+   ],
+   "blocks": [
+    {
+     "en": "Experts don't expect",
+     "ru": "эксперты не ожидают"
+    },
+    {
+     "en": "prices to fall",
+     "ru": "что цены снизятся"
+    },
+    {
+     "en": "anytime soon.",
+     "ru": "в ближайшее время"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 3
+  },
+  {
+   "id": "expect-to.07",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "I don't expect to get a final answer until the budget is approved.",
+   "ru": "Я не рассчитываю получить окончательный ответ, пока не утвердят бюджет.",
+   "altEn": [
+    "I don't expect to get a final answer until the budget gets approved.",
+    "I don't expect to receive a final answer until the budget is approved.",
+    "I don't expect to hear a final answer until the budget is approved."
+   ],
+   "blocks": [
+    {
+     "en": "I don't expect",
+     "ru": "я не рассчитываю"
+    },
+    {
+     "en": "to get a final answer",
+     "ru": "получить окончательный ответ"
+    },
+    {
+     "en": "until the budget",
+     "ru": "пока бюджет"
+    },
+    {
+     "en": "is approved.",
+     "ru": "не утвердят"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 4
+  },
+  {
+   "id": "expect-to.08",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "en": "We're planning to repaint the kitchen ourselves, though I expect it to take the whole weekend.",
+   "ru": "Мы планируем перекрасить кухню сами, хотя, думаю, на это уйдут все выходные.",
+   "altEn": [
+    "We plan to repaint the kitchen ourselves, though I expect it to take the whole weekend.",
+    "We're planning to paint the kitchen ourselves, although I expect it to take the whole weekend.",
+    "We're planning to repaint the kitchen ourselves, but I expect it to take the whole weekend."
+   ],
+   "blocks": [
+    {
+     "en": "We're planning to repaint",
+     "ru": "мы планируем перекрасить"
+    },
+    {
+     "en": "the kitchen ourselves,",
+     "ru": "кухню сами"
+    },
+    {
+     "en": "though I expect",
+     "ru": "хотя я думаю"
+    },
+    {
+     "en": "it to take the whole weekend.",
+     "ru": "что на это уйдут все выходные"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 5
+  }
+ ],
+ "transforms": [
+  {
+   "id": "be-supposed-to.t1",
+   "constructionIds": [
+    "be-supposed-to"
+   ],
+   "base": "The meeting is supposed to start at nine.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что встреча должна была начаться в девять (но, видимо, не началась).",
+     "answers": [
+      "The meeting was supposed to start at nine."
+     ],
+     "explainRu": "Прошедшее время was supposed to значит «должна была, но не…»."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Встреча должна начаться в девять?» (настоящее время)",
+     "answers": [
+      "Is the meeting supposed to start at nine?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд: Is the meeting supposed to start...?"
+    },
+    {
+     "instructionRu": "Сделайте отрицательное предложение: «Встреча не должна начинаться в девять».",
+     "answers": [
+      "The meeting isn't supposed to start at nine.",
+      "The meeting is not supposed to start at nine."
+     ],
+     "explainRu": "Отрицание ставим после be: is not supposed to + V."
+    }
+   ]
+  },
+  {
+   "id": "be-going-to.t1",
+   "constructionIds": [
+    "be-going-to"
+   ],
+   "base": "We're going to paint the kitchen on Saturday.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным.",
+     "answers": [
+      "We're not going to paint the kitchen on Saturday.",
+      "We aren't going to paint the kitchen on Saturday.",
+      "We are not going to paint the kitchen on Saturday."
+     ],
+     "explainRu": "Not ставим после be: be not going to + V."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Мы покрасим кухню в субботу?»",
+     "answers": [
+      "Are we going to paint the kitchen on Saturday?"
+     ],
+     "explainRu": "В вопросе be идёт вперёд: Are we going to...?"
+    },
+    {
+     "instructionRu": "Спросите, когда именно: «Когда мы покрасим кухню?»",
+     "answers": [
+      "When are we going to paint the kitchen?"
+     ],
+     "explainRu": "Вопросительное слово ставим в начало, затем be и подлежащее: When are we going to...?"
+    },
+    {
+     "instructionRu": "Скажите, что планировали, но не сделали: «Мы собирались покрасить кухню в субботу».",
+     "answers": [
+      "We were going to paint the kitchen on Saturday."
+     ],
+     "explainRu": "Was/were going to означает план в прошлом, который часто не осуществился."
+    }
+   ]
+  },
+  {
+   "id": "be-about-to.t1",
+   "constructionIds": [
+    "be-about-to"
+   ],
+   "base": "The movie is about to start.",
+   "steps": [
+    {
+     "instructionRu": "Замените подлежащее и глагол: «Поезд вот-вот отправится» (the train, leave).",
+     "answers": [
+      "The train is about to leave."
+     ],
+     "explainRu": "Конструкция та же: be about to + глагол без to."
+    },
+    {
+     "instructionRu": "Поставьте в прошедшее время: «Поезд вот-вот должен был отправиться».",
+     "answers": [
+      "The train was about to leave."
+     ],
+     "explainRu": "В прошлом: was about to + V — действие почти началось."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Поезд вот-вот отправится?»",
+     "answers": [
+      "Is the train about to leave?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд: Is the train about to leave?"
+    }
+   ]
+  },
+  {
+   "id": "expect-to.t1",
+   "constructionIds": [
+    "expect-to"
+   ],
+   "base": "I expect to finish the report today.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «Я не рассчитываю закончить отчёт сегодня».",
+     "answers": [
+      "I don't expect to finish the report today.",
+      "I do not expect to finish the report today."
+     ],
+     "explainRu": "Отрицание ставим перед expect: don't expect to + V."
+    },
+    {
+     "instructionRu": "Замените expect на hope: «Я надеюсь закончить отчёт сегодня».",
+     "answers": [
+      "I hope to finish the report today.",
+      "I'm hoping to finish the report today.",
+      "I am hoping to finish the report today."
+     ],
+     "explainRu": "Hope to + V тоже без -ing. Hope выражает надежду, а expect — уверенность."
+    },
+    {
+     "instructionRu": "Скажите, что вы планируете это сделать, через plan.",
+     "answers": [
+      "I plan to finish the report today.",
+      "I'm planning to finish the report today.",
+      "I am planning to finish the report today."
+     ],
+     "explainRu": "Plan to + V значит «планировать». Можно и planning to."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "be-supposed-to.q1",
+   "en": "What are you supposed to do at work before the weekend?",
+   "sampleAnswers": [
+    "I'm supposed to finish a report and send it to my manager by Friday.",
+    "I'm supposed to meet two clients and finish a presentation."
+   ],
+   "targets": [
+    "be-supposed-to"
+   ]
+  },
+  {
+   "id": "be-going-to.q1",
+   "en": "What are you going to do this weekend?",
+   "sampleAnswers": [
+    "I'm going to visit my parents on Saturday and relax on Sunday.",
+    "We're going to see a movie, and then I'm going to cook dinner."
+   ],
+   "targets": [
+    "be-going-to"
+   ]
+  },
+  {
+   "id": "be-about-to.q1",
+   "en": "A coworker calls just as you are leaving the office. What do you say?",
+   "sampleAnswers": [
+    "Sorry, I'm about to leave. Can I call you back in ten minutes?",
+    "I'm about to head out, but I have a minute."
+   ],
+   "targets": [
+    "be-about-to"
+   ]
+  },
+  {
+   "id": "be-likely-to.q1",
+   "en": "What will the weather probably be like tomorrow?",
+   "sampleAnswers": [
+    "It's likely to be sunny, but it's unlikely to get very warm.",
+    "It's likely to rain in the afternoon."
+   ],
+   "targets": [
+    "be-likely-to"
+   ]
+  },
+  {
+   "id": "expect-to.q1",
+   "en": "What do you hope to do in the next year?",
+   "sampleAnswers": [
+    "I hope to learn to play the piano, and I plan to travel to Italy.",
+    "I'm hoping to get a promotion, and I expect to move to a bigger apartment."
+   ],
+   "targets": [
+    "expect-to"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "be-supposed-to.s1",
+   "ru": "Опишите обычную рабочую неделю: что вы должны делать по графику, что обычно идёт не по плану и что вы должны были сделать на прошлой неделе, но не успели.",
+   "targets": [
+    "be-supposed-to"
+   ]
+  },
+  {
+   "id": "be-going-to.s1",
+   "ru": "Расскажите о своих планах на ближайшие выходные и на следующий месяц. Что вы собираетесь сделать и чего делать не собираетесь?",
+   "targets": [
+    "be-going-to"
+   ]
+  },
+  {
+   "id": "expect-to.s1",
+   "ru": "Расскажите, чего вы ожидаете и на что надеетесь в следующем году: работа, дом, путешествия, хобби.",
+   "targets": [
+    "expect-to",
+    "be-going-to"
+   ]
+  }
+ ]
+}
