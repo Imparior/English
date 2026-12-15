@@ -2,7 +2,8 @@
   "compilerOptions": {
     "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"], "module": "ESNext",
     "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true, "noUncheckedIndexedAccess": true,
-    "noUnusedLocals": true, "skipLibCheck": true, "isolatedModules": true, "noEmit": true, "types": ["vite/client", "node"]
+    "noUnusedLocals": true, "skipLibCheck": true, "isolatedModules": true, "noEmit": true, "types": ["vite/client", "node"],
+    "paths": { "voice-analyzer": ["./packages/voice-analyzer/src/index.ts"] }
   },
-  "include": ["src", "e2e", "vite.config.ts", "playwright.config.ts"]
+  "include": ["src", "packages", "e2e", "vite.config.ts", "playwright.config.ts"]
 }
