@@ -7,7 +7,7 @@ import type { StoredSession, TaskResult } from '../storage';
 import {
   type Outcome, type ResolvedTask, PLAYABLE_MODES, acceptedOf, buildTiles, currentIsRecorded, currentTask, diffSegments, evaluateBlocks, evaluateSteps, evaluateTyped,
   finishNow, gradeOptions, homeModel, inDays, makePlan, meaningOptions, minutesLeft, moveNext, nextProbe, plural, recordTask, resolveTask, startSession, streakDays, summarize,
-  answerChoice, answerTyped, finishDiagnostic, startRecord, tilesText, toAttempt, unitStatus,
+  answerChoice, answerTyped, diagnosticAttempt, finishDiagnostic, startRecord, tilesText, toAttempt, unitStatus,
 } from '.';
 
 const content = indexContent(pack);
@@ -320,6 +320,20 @@ describe('diagnostic flow', () => {
     expect(unitStatus(5)).toBe('known');
     expect(unitStatus(2)).toBe('partly');
     expect(unitStatus(0)).toBe('new');
+  });
+  it('a typed probe answer is also an attempt with phase diagnostic, with the text as typed; choices and «Не знаю» are not (M9)', () => {
+    const p = plan.probes.find((x) => x.track === 'produce')!;
+    const ex = content.examples.get(p.exampleId)!;
+    const typed = answerTyped(p, { text: '  i used TO go  ', accepted: acceptedOf(ex), promptRu: ex.ru, at: T0 });
+    const a = diagnosticAttempt(p, typed, { example: ex, counter: 4, attemptNo: 1 })!;
+    expect(a).toMatchObject({
+      id: `a-${T0}-diagnostic-4`, ts: T0, sessionId: 'diagnostic', constructionId: p.constructionId, exampleId: ex.id, mode: 'B', track: 'produce', phase: 'diagnostic',
+      answerText: '  i used TO go  ', promptRu: ex.ru, promptEn: ex.en, hints: 0, graded: 'auto', acceptedSnapshot: acceptedOf(ex).slice(0, 20),
+    });
+    expect(a.autoVerdict).toBe(typed.correct ? 'match' : 'no-match');
+    expect(diagnosticAttempt(p, answerTyped(p, { text: '', accepted: acceptedOf(ex), promptRu: ex.ru, at: T0, skipped: true }), { example: ex, counter: 5, attemptNo: 1 })).toBeNull();
+    const read = plan.probes.find((x) => x.track === 'read')!;
+    expect(diagnosticAttempt(read, answerChoice(read, { correct: true, at: T0, text: 'x' }), { example: content.examples.get(read.exampleId)!, counter: 0, attemptNo: 1 })).toBeNull();
   });
   it('typed answers are kept as typed; «Не знаю» is a skipped 0', () => {
     const p = plan.probes.find((x) => x.track === 'produce')!;

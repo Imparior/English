@@ -22,7 +22,8 @@ export interface AppData {
   /** After every task: save attempt + learner + session atomically, then mirror in memory. */
   commitTask(o: { attempt?: Attempt; learner: LearnerState; session: StoredSession }): Promise<void>;
   saveSession(s: StoredSession): Promise<void>;
-  saveDiagnostic(rec: DiagnosticRecord, learner?: LearnerState): Promise<void>;
+  /** `attempt`: the typed answer of this probe as an attempt (phase 'diagnostic'), written with the partial record in one transaction. */
+  saveDiagnostic(rec: DiagnosticRecord, learner?: LearnerState, attempt?: Attempt): Promise<void>;
   abandonActive(): Promise<void>;
   /** After an AI report was applied (or undone): write the changed attempt rows and the learner delta, then mirror both in memory. */
   replaceLog(o: { changed: Attempt[]; attempts: Attempt[]; learner: LearnerState }): Promise<void>;
@@ -103,9 +104,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       upsertSession(session);
     },
     async saveSession(s) { await repos.sessions.put(s); upsertSession(s); },
-    async saveDiagnostic(rec, next) {
+    async saveDiagnostic(rec, next, attempt) {
       if (next) { await repos.diagnostic.save(rec, live.current.learner, next); live.current = { ...live.current, learner: next }; setLearner(next); }
-      else await repos.diagnostic.savePartial(rec);
+      else await repos.diagnostic.savePartial(rec, attempt);
+      if (attempt) setAttempts((xs) => [...xs.filter((x) => x.id !== attempt.id), attempt]);
       setDiagnostic(rec);
     },
     async replaceLog({ changed, attempts: all, learner: next }) {

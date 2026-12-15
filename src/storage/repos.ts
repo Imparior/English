@@ -84,7 +84,8 @@ export function createRepos(backend: Backend) {
     save: (rec: DiagnosticRecord, prev: LearnerState, next: LearnerState) =>
       backend.tx(['meta', 'progress', 'skills', 'seen'], 'rw', async (tx) => { await putMeta(tx, META_DIAGNOSTIC, rec); await writeLearner(tx, prev, next); }),
     /** Intermediate save (answers so far) so a reload does not lose them. */
-    savePartial: (rec: DiagnosticRecord) => backend.tx(['meta'], 'rw', (tx) => putMeta(tx, META_DIAGNOSTIC, rec)),
+    savePartial: (rec: DiagnosticRecord, attempt?: Attempt) =>
+      backend.tx(['meta', 'attempts'], 'rw', async (tx) => { await putMeta(tx, META_DIAGNOSTIC, rec); if (attempt) await tx.put('attempts', attempt); }),
   };
 
   /** The one write after every task: attempt + learner delta + session cursor, atomically (a crash cannot leave the attempt without the session step). */

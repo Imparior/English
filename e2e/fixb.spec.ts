@@ -121,3 +121,28 @@ test('self grade buttons: Почти is result 1 with its error tags, Верно
   expect(as[1]).toMatchObject({ selfGrade: 3, result: 2, graded: 'self', errorTags: [] });
   void v;
 });
+
+test('capsule buttons are tappable 8 px above and below the visible capsule (L4)', async ({ page }) => {
+  await page.goto('/#/stats');
+  const btn = page.locator('[data-capsule=period] button').first();
+  await expect(btn).toBeVisible();
+  const box = (await btn.boundingBox())!;
+  for (const dy of [-8, box.height + 8]) {
+    const hit = await page.evaluate(([x, y]) => { const el = document.elementFromPoint(x!, y!); return !!el?.closest('[data-capsule=period] button'); }, [box.x + box.width / 2, box.y + dy]);
+    expect(hit, `point ${dy}px from the top of the button`).toBe(true);
+  }
+});
+
+test('a tab whose database was closed by a newer version asks for a reload (L3)', async ({ page }) => {
+  await page.goto('/#/home');
+  await page.locator('main.page').waitFor();
+  await expect(page.getByTestId('db-stale')).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event('et-db-stale')));
+  await expect(page.getByTestId('db-stale')).toContainText('Перезагрузи страницу');
+});
+
+test('one update banner, honest text (L2)', async ({ page }) => {
+  await page.goto('/?update=1#/home');
+  await expect(page.getByText('Доступно обновление')).toHaveCount(1);
+  await expect(page.getByText('Новая версия')).toHaveCount(0);
+});

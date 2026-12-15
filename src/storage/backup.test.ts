@@ -210,6 +210,19 @@ describe('merge rebuilds progress and skills from the merged log (H1)', () => {
     expect(got.progress['used-to']!.startLevel).toBe(3);
   });
 
+  it('diagnostic answers in the log never move a level in the rebuild and survive the merge (M9)', async () => {
+    const one = await deviceWith(log1);
+    const diagAttempts = [mk(20, { phase: 'diagnostic', result: 0, answerText: 'wrong typed', autoVerdict: 'no-match', sessionId: 'diagnostic' }), mk(21, { phase: 'diagnostic', answerText: 'right typed', sessionId: 'diagnostic' })];
+    const other = await deviceWith(log2);
+    await other.r.attempts.putMany(diagAttempts);
+    const before = await one.r.learner.load();
+    await applyImport(one.db, buildBackup(await readStores(other.db), T0), 'merge');
+    expect((await one.r.attempts.all()).filter((a) => a.phase === 'diagnostic').map((a) => a.answerText)).toEqual(['wrong typed', 'right typed']);
+    const withoutDiag = replayLog((await one.r.attempts.all()).filter((a) => a.phase !== 'diagnostic'));
+    expect((await one.r.learner.load()).progress).toEqual(withoutDiag.progress);
+    expect(before.progress['used-to']!.level).toBe(4);
+  });
+
   it('a local progress row the log does not explain survives (merge never deletes)', async () => {
     const one = await deviceWith(log1);
     await one.db.tx(['progress', 'skills'], 'rw', async (t) => {

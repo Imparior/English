@@ -15,7 +15,7 @@ export interface WeakRow {
 
 export function weakModel(i: { content: ContentIndex; learner: LearnerState; attempts: Attempt[]; now: number }): { rows: WeakRow[]; total: number } {
   const since = i.now - 30 * DAY_MS;
-  const recent = i.attempts.filter((a) => a.phase !== 'learn' && a.ts >= since);
+  const recent = i.attempts.filter((a) => a.phase !== 'learn' && a.phase !== 'diagnostic' && a.ts >= since);
   const ids = new Set<string>();
   for (const a of recent) if (a.result <= 1) ids.add(a.constructionId);
   for (const p of Object.values(i.learner.progress)) if (isWeak(p)) ids.add(p.constructionId);

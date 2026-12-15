@@ -228,7 +228,8 @@ export function diagnosticStart(rec: DiagnosticRecord | undefined): { startLevel
 /** Progress and skills as the log says: `replayLog(attempts, startLevels)`. This is the one source of truth after a merge. */
 export function rebuildLearner(attempts: Attempt[], diagnostic: DiagnosticRecord | undefined): LearnerState {
   const { startLevels, at } = diagnosticStart(diagnostic);
-  return replayLog(attempts, startLevels, at);
+  // diagnostic answers sit in the log for review only: they never move a level (the start levels already carry them)
+  return replayLog(attempts.filter((a) => a.phase !== 'diagnostic'), startLevels, at);
 }
 
 // ---- apply ------------------------------------------------------------------------------------------------------------------------------

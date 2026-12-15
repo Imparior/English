@@ -221,8 +221,9 @@ button.r:active,a.r:active{background:var(--c3-line)}
 .chip[aria-pressed="true"] small{color:inherit;opacity:.7}
 .chip.sm{height:var(--ctl3-sm-h);padding:0 10px;border-radius:8px}
 /* a row of filter picks is ONE capsule (interaction.md 2026-12-04) */
-.capsule{display:flex;gap:2px;padding:3px;border-radius:var(--r3-ctl);background:var(--well);box-shadow:var(--well-sh);overflow-x:auto;scrollbar-width:none;
-  mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
+.capsule{display:flex;padding:3px;border-radius:var(--r3-ctl);background:var(--well);box-shadow:var(--well-sh)}
+/* the scroller is taller than the capsule (9px of transparent padding, pulled back by a negative margin): `overflow-x:auto` clips on both axes, and the 44 px tap area of the buttons must fit inside it (audit L4) */
+.capsule-in{display:flex;gap:2px;flex:1 1 auto;min-width:0;padding:9px 0;margin:-9px 0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
 .capsule button{flex:none;position:relative;height:26px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--c3-mut);font-size:13px;font-weight:600;white-space:nowrap}
 .capsule button::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
 .capsule button[aria-pressed="true"]{background:var(--bubble);box-shadow:var(--bubble-sh);color:var(--c3-ink)}
