@@ -3,7 +3,9 @@
 import { compare } from './dtw';
 import { energyDb, frameCount, hannEnergyDb } from './frames';
 import { octaveGuard, yin } from './pitch';
+import { removeDcAndRumble } from './prefilter';
 import { resample } from './resample';
+import { findStationary } from './stationary';
 import { syllableNuclei } from './syllables';
 import type { AnalysisResult, AnalyzeOptions, FinalMovement, Measure, NotMeasured, NotMeasuredCode, Pause, QualityFlag, Span, Syllable, Unit } from './types';
 import { ampToDb, lsSlope, mean, median, percentile, powerToDb, round } from './util';
@@ -16,6 +18,9 @@ const ENERGY_WIN = 400; // 25 ms
 const INTENSITY_WIN = 800; // 50 ms Hann, smooth enough for syllable peaks
 const YIN_WIN = 512; // 32 ms, >= 2 periods of 60 Hz
 const MIN_ANALYSIS_MS = 100;
+const LONG_TAKE_MS = 10_000; // from here on a take that is voiced almost all the time is not speech
+const MAX_VOICED_SHARE = 0.9;
+const STATIONARY_TAKE_SHARE = 0.5; // flat loud frames above this share of the take explain a "no speech" result
 const MIN_VOICED_FOR_RANGE = 20; // frames (200 ms)
 const MIN_VOICED_FOR_FINAL = 10; // frames (100 ms)
 const FINAL_WINDOW_FRAMES = 50; // 500 ms
@@ -83,15 +88,23 @@ export function analyze(samples: Float32Array, sampleRate: number, opts: Analyze
   }
 
   // Everything below runs at 16 kHz, so results do not depend on the input rate.
-  const y = resample(x, sampleRate, ANALYSIS_RATE);
+  const y = removeDcAndRumble(resample(x, sampleRate, ANALYSIS_RATE), ANALYSIS_RATE); // DC offset and rumble must not look like signal
   const nf = frameCount(y.length, HOP);
   const energy = energyDb(y, HOP, ENERGY_WIN);
   const intensity = hannEnergyDb(y, HOP, INTENSITY_WIN);
   const loud = percentile(energy, 95);
   const gate = Math.max(loud - 50, -90);
-  const track = yin(y, ANALYSIS_RATE, HOP, YIN_WIN, nf, (f) => energy[f]! >= gate);
+  // Periodicity alone is not speech: frames in a long flat stretch of the envelope (hum, fan) are never tracked or voiced.
+  const flat = findStationary(energy);
+  const track = yin(y, ANALYSIS_RATE, HOP, YIN_WIN, nf, (f) => energy[f]! >= gate && !flat.mask[f]);
   const f0 = octaveGuard(track.f0);
-  const v = vad(energy, f0, HOP_MS);
+  const v = vad(energy, f0, HOP_MS, flat.mask);
+  let voicedFrames = 0;
+  for (let f = 0; f < nf; f++) if (f0[f]! > 0) voicedFrames++;
+  // Human speech is never voiced nearly all the time (consonants, breaths, pauses). A long take that is voiced
+  // over 90 % of the time is a mechanical or synthetic periodic source; refuse to turn it into speech numbers.
+  const alwaysVoiced = durationMs >= LONG_TAKE_MS && voicedFrames > MAX_VOICED_SHARE * nf;
+  if (alwaysVoiced) { v.speech.fill(0); v.segments = []; v.mode = 'none'; }
   const speechFrames: number[] = [];
   for (let f = 0; f < nf; f++) if (v.speech[f]) speechFrames.push(f);
 
@@ -106,7 +119,8 @@ export function analyze(samples: Float32Array, sampleRate: number, opts: Analyze
   // Noise floor / speech level / SNR.
   const nonSpeech: number[] = [];
   for (let f = 0; f < nf; f++) if (!v.speech[f]) nonSpeech.push(energy[f]!);
-  if (nonSpeech.length >= 10) result.quality.noiseFloor = m(median(nonSpeech), 'dBFS');
+  if (alwaysVoiced) nm('quality.noiseFloor', 'continuous-voicing', 'no part of the take is a background to measure');
+  else if (nonSpeech.length >= 10) result.quality.noiseFloor = m(median(nonSpeech), 'dBFS');
   else nm('quality.noiseFloor', 'no-silence', 'less than 100 ms of non-speech to measure noise on');
   if (speechFrames.length) {
     result.quality.speechLevel = m(powerToDb(mean(speechFrames.map((f) => 10 ** (energy[f]! / 10)))), 'dBFS');
@@ -114,8 +128,16 @@ export function analyze(samples: Float32Array, sampleRate: number, opts: Analyze
 
   if (v.segments.length === 0) {
     flags.push('no-speech');
-    const why = 'no speech detected: level never rose 12 dB above the noise floor with voicing, and no loud voiced frames';
-    for (const f of allSpeechFields.slice(1)) if (f !== 'quality.noiseFloor') nm(f, 'no-speech', why);
+    let code: NotMeasuredCode = 'no-speech';
+    let why = 'no speech detected: level never rose 12 dB above the noise floor with voicing, and no loud voiced frames';
+    if (alwaysVoiced) {
+      code = 'continuous-voicing';
+      why = `voiced for ${Math.round((100 * voicedFrames) / nf)} % of a ${Math.round(durationMs / 1000)} s take: a steady periodic source, not speech`;
+    } else if (flat.loudFrames >= STATIONARY_TAKE_SHARE * nf) {
+      code = 'stationary-signal';
+      why = 'the signal is stationary (flat level for seconds, like mains hum or a fan): periodicity without modulation is not speech';
+    }
+    for (const f of allSpeechFields.slice(1)) if (f !== 'quality.noiseFloor') nm(f, code, why);
     finishComparison(result, opts, nm, true);
     return result;
   }
@@ -177,11 +199,16 @@ export function analyze(samples: Float32Array, sampleRate: number, opts: Analyze
 
   // Syllables, rate, prominence.
   const nuclei = syllableNuclei(intensity, v.segments, f0);
-  result.rate.syllableCount = m(nuclei.length, 'count', 0);
-  if (spanMs >= MIN_SPAN_FOR_RATE_MS) {
+  if (nuclei.length === 0) {
+    // Speech was found but not one syllable nucleus: that is "not measured", not a measured zero.
+    const why = 'no syllable nucleus found in the speech (level too flat or no clear voicing)';
+    for (const f of ['rate.syllableCount', 'rate.speechRate', 'rate.articulationRate']) nm(f, 'no-syllables', why);
+  } else if (spanMs >= MIN_SPAN_FOR_RATE_MS) {
+    result.rate.syllableCount = m(nuclei.length, 'count', 0);
     result.rate.speechRate = m(nuclei.length / (spanMs / 1000), 'syll/s', 2);
     result.rate.articulationRate = m(nuclei.length / (phonMs / 1000), 'syll/s', 2);
   } else {
+    result.rate.syllableCount = m(nuclei.length, 'count', 0);
     nm('rate.speechRate', 'too-short', `speech span shorter than ${MIN_SPAN_FOR_RATE_MS} ms`);
     nm('rate.articulationRate', 'too-short', `speech span shorter than ${MIN_SPAN_FOR_RATE_MS} ms`);
   }
