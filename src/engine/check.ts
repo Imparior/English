@@ -1,6 +1,6 @@
 // Answer check. Normalize (case, punctuation, contractions) and match against accepted variants -> auto result.
 // No match -> show the closest variant with a token diff and let the learner grade himself (4 buttons + quick error tags).
-import type { Result } from './types';
+import { type AiReview, type AiVerdict, type Attempt, type AutoVerdict, type Result } from './types';
 
 const PRONOUN_S = new Set(['he', 'she', 'it', 'that', 'there', 'here', 'what', 'who', 'where', 'how', 'when', 'why', 'everyone', 'someone', 'nobody', 'everything', 'something', 'nothing']);
 const WHOLE: Record<string, string[]> = {
@@ -198,4 +198,69 @@ export function gradeComprehension(blockCount: number, unclear: number[], o: { h
   if (share <= 1 / 3) return 2;
   if (share <= 2 / 3) return 1;
   return 0;
+}
+
+// ---- full answer record + AI review -------------------------------------------------------------------------
+
+export const MAX_ANSWER_CHARS = 1000;
+export const MAX_ACCEPTED_SNAPSHOT = 20;
+export const MAX_VARIANT_CHARS = 300;
+export const MAX_REVIEW_TEXT = 300;
+const ALLOWED_TAGS = new Set(ERROR_TAGS.map((t) => t.tag));
+/** The fixed list of error tags (the only ones an AI review may use). */
+export const ERROR_TAG_IDS: string[] = ERROR_TAGS.map((t) => t.tag);
+
+/** Keep only tags from the fixed list, lowercased, unique, in order (max 6). */
+export function sanitizeTags(tags: readonly unknown[] | undefined): string[] {
+  const out: string[] = [];
+  for (const t of tags ?? []) {
+    const x = typeof t === 'string' ? t.trim().toLowerCase() : '';
+    if (ALLOWED_TAGS.has(x) && !out.includes(x)) out.push(x);
+  }
+  return out.slice(0, 6);
+}
+
+/** The fields to save on an attempt for a typed answer: exact text, the variants compared to, what the checker said. Clipped to keep the log small. */
+export function answerFields(input: string, accepted: string[], outcome: CheckOutcome): Required<Pick<Attempt, 'answerText' | 'acceptedSnapshot' | 'autoVerdict'>> {
+  const autoVerdict: AutoVerdict = outcome.kind === 'match' ? 'match' : 'no-match';
+  return {
+    answerText: input.slice(0, MAX_ANSWER_CHARS),
+    acceptedSnapshot: accepted.slice(0, MAX_ACCEPTED_SNAPSHOT).map((v) => v.slice(0, MAX_VARIANT_CHARS)),
+    autoVerdict,
+  };
+}
+
+/** Result implied by an AI verdict. `prior` is the result before the review (auto or self grade). No scores: three verdicts map onto the 0..3 scale of the engine.
+ * correct -> keeps 2 or 3 (easy stays easy), a prior miss becomes 2; acceptable -> 2 (a pass that is never "easy");
+ * incorrect -> 0, or 1 when the only error is spelling (the construction itself was right). */
+export function verdictResult(verdict: AiVerdict, prior: Result, tags: readonly string[]): Result {
+  if (verdict === 'correct') return prior >= 2 ? prior : 2;
+  if (verdict === 'acceptable') return 2;
+  return tags.length > 0 && tags.every((t) => t === 'spelling') ? 1 : 0;
+}
+
+/** An AI review of one attempt, addressed by the attempt id. */
+export interface AttemptReview extends AiReview {
+  id: string;
+}
+
+const clip = (x: string | undefined, max: number): string | undefined => {
+  const t = typeof x === 'string' ? x.trim().slice(0, max) : '';
+  return t ? t : undefined;
+};
+
+/** A copy of the attempt with the AI review applied: result, errorTags and graded='ai' replace the auto / self ones (kept in `preReview`).
+ * A second review replaces the first one and is again computed from the original `preReview`. Pure. */
+export function reviewAttempt(a: Attempt, r: AiReview): Attempt {
+  const pre = a.preReview ?? { result: a.result, graded: a.graded, errorTags: [...a.errorTags] };
+  const tags = r.verdict === 'correct' ? [] : sanitizeTags(r.errorTags);
+  const correctedEn = clip(r.correctedEn, MAX_REVIEW_TEXT);
+  const noteRu = clip(r.noteRu, MAX_REVIEW_TEXT);
+  const reviewer = clip(r.reviewer, 40);
+  const aiReview: AiReview = {
+    verdict: r.verdict,
+    ...(correctedEn ? { correctedEn } : {}), ...(noteRu ? { noteRu } : {}), ...(tags.length ? { errorTags: tags } : {}),
+    reviewedAt: r.reviewedAt, ...(reviewer ? { reviewer } : {}),
+  };
+  return { ...a, result: verdictResult(r.verdict, pre.result, tags), errorTags: tags, graded: 'ai', aiReview, preReview: pre };
 }

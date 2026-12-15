@@ -89,6 +89,28 @@ export interface Indicators {
     meanLevel: number | null;
     byLevel: { level: number; count: number }[];
   };
+  /** How much of the grading was checked by an AI and how much rests on templates or the learner's own grade. */
+  verification: Verification;
+}
+
+export interface Verification {
+  /** Practice, check and delayed attempts (the answers that are graded). */
+  n: number;
+  /** Graded 'ai': an AI review was applied or the result came from an AI report. */
+  aiVerified: number;
+  /** Graded 'auto' (matched templates) or 'self' (learner's buttons). */
+  templateOrSelf: number;
+  /** templateOrSelf / n, 0..1; null when n = 0. */
+  unverifiedShare: number | null;
+  /** Attempts that saved the typed answer (they can be sent to an AI). */
+  withAnswerText: number;
+  /** With answer text, an id and no AI review yet: the review queue. */
+  awaitingReview: number;
+  /** Applied AI reviews by verdict. */
+  verdicts: { correct: number; acceptable: number; incorrect: number };
+  /** AI-reviewed attempts where the AI result passes and the earlier auto / self result did not, and the reverse. */
+  flippedToPass: number;
+  flippedToFail: number;
 }
 
 export interface Aggregates {
@@ -222,6 +244,23 @@ export function aggregate(attemptsIn: Attempt[], ctx: AggregateContext): Aggrega
   const ps = Object.values(ctx.progress ?? {});
   const byLevel = Array.from({ length: 9 }, (_, level) => ({ level, count: ps.filter((p) => p.level === level).length }));
 
+  // verification: template / self grading vs AI
+  const aiN = active.filter((a) => a.graded === 'ai').length;
+  const reviewed = attempts.filter((a) => a.aiReview);
+  const verification: Verification = {
+    n: active.length, aiVerified: aiN, templateOrSelf: active.length - aiN,
+    unverifiedShare: active.length ? round((active.length - aiN) / active.length) : null,
+    withAnswerText: attempts.filter((a) => a.answerText).length,
+    awaitingReview: attempts.filter((a) => a.answerText && a.id && !a.aiReview).length,
+    verdicts: {
+      correct: reviewed.filter((a) => a.aiReview?.verdict === 'correct').length,
+      acceptable: reviewed.filter((a) => a.aiReview?.verdict === 'acceptable').length,
+      incorrect: reviewed.filter((a) => a.aiReview?.verdict === 'incorrect').length,
+    },
+    flippedToPass: reviewed.filter((a) => a.preReview && !isPass(a.preReview) && isPass(a)).length,
+    flippedToFail: reviewed.filter((a) => a.preReview && isPass(a.preReview) && !isPass(a)).length,
+  };
+
   // days
   const dayMap = new Map<string, Attempt[]>();
   for (const a of attempts) {
@@ -263,6 +302,7 @@ export function aggregate(attemptsIn: Attempt[], ctx: AggregateContext): Aggrega
         introduced: ps.length, total: ctx.totalConstructions ?? null, owned: ps.filter(isOwned).length, weak: ps.filter(isWeak).length,
         meanLevel: ps.length ? round(ps.reduce((s, p) => s + p.level, 0) / ps.length, 2) : null, byLevel,
       },
+      verification,
     },
     tracks, constructions, days,
   };

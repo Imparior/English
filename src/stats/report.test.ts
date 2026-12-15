@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { REPORT_FORMAT, extractJson, parseAiReport, reportToAttempts } from './report';
+import type { Attempt } from '../engine';
+import { REPORT_FORMAT, extractJson, parseAiReport, previewAttemptReviews, reportToAttempts, toAttemptReviews } from './report';
 
 const good = {
   format: REPORT_FORMAT, v: 1, source: 'voice-practice', recordingId: 'rec-1', summary: 'Хорошо получилось.',
@@ -33,7 +34,7 @@ describe('AI report import', () => {
     expect(r.dropped).toEqual(expect.arrayContaining(['__proto__', 'constructor', 'extra', 'items[0].__proto__', 'items[0].evil']));
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
     expect(({} as Record<string, unknown>).admin).toBeUndefined();
-    expect(Object.keys(r.report as object).sort()).toEqual(['createdAt', 'format', 'items', 'nextFocus', 'recordingId', 'source', 'strengths', 'summary', 'v']);
+    expect(Object.keys(r.report as object).sort()).toEqual(['attemptReviews', 'createdAt', 'format', 'items', 'nextFocus', 'recordingId', 'reviewer', 'source', 'strengths', 'summary', 'v']);
     expect(Object.getPrototypeOf(r.report)).toBe(Object.prototype);
     expect(r.warnings.join(' ')).toContain('__proto__');
   });
@@ -75,5 +76,108 @@ describe('AI report import', () => {
     expect(as).toHaveLength(2);
     expect(as[0]).toMatchObject({ graded: 'ai', track: 'speak', phase: 'check', mode: 'G', attemptNo: 5, recordingId: 'rec-1', ts: 1000, difficulty: 2 });
     expect(as[1]?.attemptNo).toBe(1);
+  });
+});
+
+describe('attemptReviews import', () => {
+  const mk = (id: string, o: Partial<Attempt> = {}): Attempt => ({
+    id, ts: 1, sessionId: 's', constructionId: 'c1', mode: 'B', track: 'produce', phase: 'check', hints: 0, result: 2, graded: 'auto', errorTags: [],
+    latencyMs: 1000, durationMs: 2000, difficulty: 1, attemptNo: 1, answerText: 'I go', ...o,
+  });
+  const log = [mk('a1'), mk('a2', { result: 0, graded: 'self', selfGrade: 0 }), mk('a3', { result: 3 }), mk('a4', { aiReview: { verdict: 'correct', reviewedAt: 1 } })];
+  const rep = (attemptReviews: unknown[], extra: object = {}) => JSON.stringify({ format: REPORT_FORMAT, v: 1, source: 'answer-review', reviewer: 'ChatGPT', attemptReviews, ...extra });
+
+  it('validates, whitelists and previews', () => {
+    const r = parseAiReport(rep([
+      { id: 'a1', verdict: 'incorrect', correctedEn: 'I went.', noteRu: 'Время.', errorTags: ['Tense', 'made-up'] },
+      { id: 'a2', verdict: 'acceptable', noteRu: 'Нормально.', errorTags: [] },
+      { id: 'a3', verdict: 'CORRECT', errorTags: ['article'] },
+      { id: 'a4', verdict: 'incorrect', errorTags: ['vocab'] },
+    ]), { attempts: log });
+    expect(r.ok).toBe(true);
+    expect(r.report?.source).toBe('answer-review');
+    expect(r.report?.reviewer).toBe('ChatGPT');
+    expect(r.report?.attemptReviews).toEqual([
+      { id: 'a1', verdict: 'incorrect', correctedEn: 'I went.', noteRu: 'Время.', errorTags: ['tense'] },
+      { id: 'a2', verdict: 'acceptable', noteRu: 'Нормально.', errorTags: [] },
+      { id: 'a3', verdict: 'correct', errorTags: [] },
+      { id: 'a4', verdict: 'incorrect', errorTags: ['vocab'] },
+    ]);
+    expect(r.warnings.join(' ')).toContain('outside the fixed list');
+    const p = r.preview;
+    expect(p).toMatchObject({ total: 4, applicable: 4, alreadyReviewed: 1, passToFail: 2, failToPass: 1, byVerdict: { correct: 1, acceptable: 1, incorrect: 2 } });
+    expect(p?.changes.map((c) => [c.id, c.before, c.after, c.flip])).toEqual([['a1', 2, 0, 'pass-to-fail'], ['a2', 0, 2, 'fail-to-pass'], ['a4', 2, 0, 'pass-to-fail']]);
+    expect(p?.changes[0]?.answerText).toBe('I go');
+  });
+
+  it('drops unknown ids, bad verdicts, duplicates and unknown keys; caps strings', () => {
+    const r = parseAiReport(rep([
+      { id: 'zzz', verdict: 'correct' },
+      { id: 'a1', verdict: 'perfect' },
+      { id: 'a1', verdict: 'correct', score: 97, evil: 1, correctedEn: 'x'.repeat(900), noteRu: 'я'.repeat(900), __proto__x: 1 },
+      { id: 'a1', verdict: 'incorrect' },
+      { id: 'a2', verdict: 8 },
+      { verdict: 'correct' },
+      'str',
+      { id: '../../x', verdict: 'correct' },
+    ]), { attempts: log });
+    expect(r.ok).toBe(true);
+    expect(r.report?.attemptReviews).toHaveLength(1);
+    expect(r.report?.attemptReviews[0]?.correctedEn).toHaveLength(300);
+    expect(r.report?.attemptReviews[0]?.noteRu).toHaveLength(300);
+    expect(Object.keys(r.report?.attemptReviews[0] as object).sort()).toEqual(['correctedEn', 'errorTags', 'id', 'noteRu', 'verdict']);
+    expect(r.dropped).toEqual(expect.arrayContaining(['attemptReviews[0]', 'attemptReviews[1]', 'attemptReviews[2].score', 'attemptReviews[2].evil', 'attemptReviews[3]', 'attemptReviews[4]', 'attemptReviews[5]', 'attemptReviews[6]', 'attemptReviews[7]']));
+    expect(r.warnings.join(' ')).toContain('unknown attempt "zzz"');
+    expect(r.warnings.join(' ')).toContain('duplicate id');
+    expect(r.preview?.applicable).toBe(1);
+  });
+
+  it('drops __proto__ at both levels without polluting', () => {
+    const text = `{"format":"${REPORT_FORMAT}","v":1,"__proto__":{"polluted":1},"attemptReviews":[{"id":"a1","verdict":"correct","__proto__":{"admin":true},"constructor":{"x":1}}]}`;
+    const r = parseAiReport(text, { attempts: log });
+    expect(r.ok).toBe(true);
+    expect(r.dropped).toEqual(expect.arrayContaining(['__proto__', 'attemptReviews[0].__proto__', 'attemptReviews[0].constructor']));
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(({} as Record<string, unknown>).admin).toBeUndefined();
+    expect(Object.getPrototypeOf(r.report?.attemptReviews[0])).toBe(Object.prototype);
+  });
+
+  it('a review with an id "__proto__" is dropped as unknown, not matched', () => {
+    const r = parseAiReport(rep([{ id: '__proto__', verdict: 'correct' }, { id: 'constructor', verdict: 'correct' }]), { attempts: log });
+    expect(r.ok).toBe(false);
+  });
+
+  it('works without the log (no id check, no preview) and rejects an empty report', () => {
+    const r = parseAiReport(rep([{ id: 'whatever', verdict: 'correct' }]));
+    expect(r.ok).toBe(true);
+    expect(r.preview).toBeNull();
+    expect(parseAiReport(rep([])).ok).toBe(false);
+    expect(parseAiReport(rep('nope' as unknown as unknown[])).ok).toBe(false);
+  });
+
+  it('limits the number of reviews', () => {
+    const many = Array.from({ length: 300 }, (_, i) => ({ id: `a${i}`, verdict: 'correct' }));
+    expect(parseAiReport(rep(many)).report?.attemptReviews).toHaveLength(200);
+  });
+
+  it('previewAttemptReviews lists ids that are not in the log', () => {
+    const p = previewAttemptReviews([{ id: 'a1', verdict: 'correct', errorTags: [] }, { id: 'gone', verdict: 'correct', errorTags: [] }], log);
+    expect(p).toMatchObject({ total: 2, applicable: 1, unknownIds: ['gone'], changes: [] });
+  });
+
+  it('turns a report into engine reviews with the import time and the reviewer', () => {
+    const r = parseAiReport(rep([{ id: 'a1', verdict: 'incorrect', correctedEn: 'I went.', errorTags: ['tense'] }, { id: 'a2', verdict: 'correct', errorTags: [] }]), { attempts: log });
+    const rs = toAttemptReviews(r.report!, { now: 4242 });
+    expect(rs).toEqual([
+      { id: 'a1', verdict: 'incorrect', correctedEn: 'I went.', errorTags: ['tense'], reviewedAt: 4242, reviewer: 'ChatGPT' },
+      { id: 'a2', verdict: 'correct', reviewedAt: 4242, reviewer: 'ChatGPT' },
+    ]);
+    expect(toAttemptReviews(r.report!, { now: 1, reviewer: 'Me' })[0]?.reviewer).toBe('Me');
+  });
+
+  it('report attempts get ids', () => {
+    const rep0 = parseAiReport(JSON.stringify(good)).report!;
+    const as = reportToAttempts(rep0, { now: 1000, sessionId: 's9', firstCounter: 7 });
+    expect(as.map((a) => a.id)).toEqual(['a-1000-s9-7', 'a-1000-s9-8']);
   });
 });

@@ -1,4 +1,4 @@
-# Code map (stages 1, 2, 4, 5)
+# Code map (stages 1, 2, 4, 5, 5b)
 | Feature | Where |
 |---|---|
 | Screens (home, record, voice lab, storage), Back = history | `src/ui/App.tsx`, `Record.tsx`, `VoiceLab.tsx`, `Storage.tsx` |
@@ -22,12 +22,14 @@
 | Content types, schema check, lint | `src/content/types.ts`, `schema.ts`, `lint.ts`; test seed `src/content/seed/`; authoring guide `docs/CONTENT.md` |
 | SRS (intervals 1-60 d, skill per construction x track) | `src/engine/srs.ts` |
 | Ladder (8 stages), weak spots, same-difficulty rules | `src/engine/adaptive.ts` |
-| Learner state reducer (`applyAttempt`, diagnostic apply) | `src/engine/learner.ts` |
+| Learner state reducer (`applyAttempt`, diagnostic apply), replay (`replayLog`, `replayConstruction`), AI reviews (`applyAiReview(s)`) | `src/engine/learner.ts`, `learner.test.ts` |
+| Attempt type with the answer record and AI review, `makeAttemptId`, `ensureAttemptIds` | `src/engine/types.ts` |
 | Session planner (shares, MAX_OPEN, unlocks, wrap-up) | `src/engine/planner.ts` |
-| Answer check (normalize, variants, diff, self grade tags) | `src/engine/check.ts` |
+| Answer check (normalize, variants, diff, self grade tags), answer record (`answerFields`), AI verdict -> result (`verdictResult`, `reviewAttempt`, `sanitizeTags`) | `src/engine/check.ts` |
 | Diagnostic probes and start levels | `src/engine/diagnostic.ts` |
 | 30-day simulation harness (synthetic pack, simulated learners) | `src/engine/simulate.ts`, `simulate.test.ts` |
-| Aggregates (7 indicators), AI export + FIELDS, AI report import | `src/stats/aggregate.ts`, `export.ts`, `report.ts` |
+| Aggregates (7 indicators + `verification` = AI-verified vs template/self share), AI export + FIELDS + review queue (`buildReviewQueue`, `reviewQueueOnly`), AI report import (`parseAiReport`, `attemptReviews[]`, `previewAttemptReviews`, `toAttemptReviews`) | `src/stats/aggregate.ts`, `export.ts`, `report.ts` |
+| Answer review prompt for ChatGPT / Claude (`buildAnswerReviewPrompt`, schema, batch size), pure | `src/ai/answer-review.ts`, `index.ts`, `answer-review.test.ts` |
 
 Analyzer conventions: everything except level/clipping is computed at 16 kHz; frames are 10 ms, frame i centred at i*10 ms; every value is `{value, unit}` or null with a `notMeasured` entry (`field`, `code`, English `reason`; the UI translates `code`). No scores. About 1.5 s of worker time per minute of 48 kHz audio.
 | e2e with fake mic | `e2e/record.spec.ts`, `playwright.config.ts` (set `PW_CHROMIUM` to a local Chromium) |

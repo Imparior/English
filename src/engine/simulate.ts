@@ -7,7 +7,7 @@ import { type LearnerState, applyAttempt, emptyLearner } from './learner';
 import { MAX_OPEN, SETTLED_LEVEL, type Session, type SessionMinutes, type Task, openCount, planSession, planWrapup } from './planner';
 import { mulberry32 } from './rng';
 import { INTERVALS_DAYS } from './srs';
-import { type Attempt, DAY_MS, type Result, type Rnd, type Track, skillKey } from './types';
+import { type Attempt, DAY_MS, type Result, type Rnd, type Track, makeAttemptId, skillKey } from './types';
 
 // ---- synthetic content -------------------------------------------------------------------------------------
 
@@ -209,7 +209,7 @@ export function simulate(o: SimOptions): SimResult {
       const ans = brain.answer(t.constructionId, t.track, difficulty, now, t.phase === 'learn');
       attemptNo[t.constructionId] = (attemptNo[t.constructionId] ?? 0) + 1;
       const a: Attempt = {
-        ts: now, sessionId, constructionId: t.constructionId, ...(t.exampleId ? { exampleId: t.exampleId } : {}),
+        id: makeAttemptId(now, sessionId, log.length), ts: now, sessionId, constructionId: t.constructionId, ...(t.exampleId ? { exampleId: t.exampleId } : {}),
         ...(t.itemId ? { itemId: t.itemId } : {}), mode: t.mode, track: t.track, phase: t.phase, hints: ans.hints, result: ans.result,
         graded: t.mode === 'A' || t.mode === 'E' ? 'self' : 'auto', errorTags: ans.result <= 1 ? ['other'] : [], latencyMs: ans.latencyMs,
         durationMs: Math.round(ans.latencyMs * 1.5), difficulty, attemptNo: attemptNo[t.constructionId] as number,
