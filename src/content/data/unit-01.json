@@ -91,7 +91,9 @@
    "ru": "На улице темнеет.",
    "altEn": [
     "It's getting dark out.",
-    "It is starting to get dark outside."
+    "It is starting to get dark outside.",
+    "It is getting dark outside.",
+    "It is getting dark out."
    ],
    "blocks": [
     {
@@ -118,7 +120,6 @@
    "en": "The soup is getting cold.",
    "ru": "Суп остывает.",
    "altEn": [
-    "The soup is cooling down.",
     "The soup is getting cold now."
    ],
    "blocks": [
@@ -261,7 +262,8 @@
    "en": "There's a cat on the sofa.",
    "ru": "На диване кошка.",
    "altEn": [
-    "There is a cat on the couch."
+    "There is a cat on the couch.",
+    "There is a cat on the sofa."
    ],
    "blocks": [
     {
@@ -362,7 +364,8 @@
    "ru": "Почти на каждом углу в этом городе есть аптека CVS.",
    "altEn": [
     "There is a CVS pharmacy on almost every corner in this city.",
-    "In this city, there's a CVS pharmacy on almost every corner."
+    "In this city, there's a CVS pharmacy on almost every corner.",
+    "In this city, there is a CVS pharmacy on almost every corner."
    ],
    "blocks": [
     {
@@ -422,7 +425,8 @@
    "ru": "Не думаю, что есть хоть какая-то причина покупать новый телефон каждый год.",
    "altEn": [
     "I don't think there is any reason to buy a new phone every year.",
-    "I don't think there's any reason to buy a new phone every year."
+    "I don't think there's any reason to buy a new phone every year.",
+    "I don't think there is any reason to buy a new phone every single year."
    ],
    "blocks": [
     {
@@ -851,7 +855,7 @@
    "en": "Can I sit here?",
    "ru": "Можно мне здесь сесть?",
    "altEn": [
-    "May I sit here?"
+    "Can I sit here, please?"
    ],
    "blocks": [
     {
@@ -901,7 +905,6 @@
    "en": "Can you send me the file today?",
    "ru": "Можешь отправить мне файл сегодня?",
    "altEn": [
-    "Could you send me the file today?",
     "Can you email me the file today?"
    ],
    "blocks": [
@@ -993,8 +996,7 @@
    "en": "In most states, you can turn right on a red light after a full stop.",
    "ru": "В большинстве штатов можно повернуть направо на красный свет после полной остановки.",
    "altEn": [
-    "In most states, you can turn right on red after coming to a full stop.",
-    "In most states you are allowed to turn right on red after a full stop."
+    "In most states, you can turn right on red after coming to a full stop."
    ],
    "blocks": [
     {
@@ -1016,6 +1018,206 @@
    ],
    "topic": "usLife",
    "difficulty": 5
+  },
+  {
+   "id": "get-adj.07",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "My fingers get cold quickly when I play guitar outside in winter.",
+   "ru": "Мои пальцы быстро мёрзнут, когда я зимой играю на гитаре на улице.",
+   "altEn": [
+    "When I play guitar outside in winter, my fingers get cold quickly."
+   ],
+   "blocks": [
+    {
+     "en": "My fingers",
+     "ru": "мои пальцы"
+    },
+    {
+     "en": "get cold quickly",
+     "ru": "быстро мёрзнут"
+    },
+    {
+     "en": "when I play guitar",
+     "ru": "когда я играю на гитаре"
+    },
+    {
+     "en": "outside in winter.",
+     "ru": "на улице зимой"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
+  },
+  {
+   "id": "get-adj.08",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "en": "It gets hot in Texas in July.",
+   "ru": "В июле в Техасе становится жарко.",
+   "altEn": [
+    "In Texas it gets hot in July."
+   ],
+   "blocks": [
+    {
+     "en": "It gets hot",
+     "ru": "становится жарко"
+    },
+    {
+     "en": "in Texas",
+     "ru": "в Техасе"
+    },
+    {
+     "en": "in July.",
+     "ru": "в июле"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "there-is-are.08",
+   "constructionIds": [
+    "there-is-are"
+   ],
+   "en": "There aren't any clean towels left, so I need to do the laundry tonight.",
+   "ru": "Чистых полотенец не осталось, так что мне нужно сегодня вечером постирать.",
+   "altEn": [
+    "There are no clean towels left, so I need to do the laundry tonight."
+   ],
+   "blocks": [
+    {
+     "en": "There aren't any clean towels left,",
+     "ru": "чистых полотенец не осталось"
+    },
+    {
+     "en": "so I need to do the laundry tonight.",
+     "ru": "так что мне нужно вечером постирать"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "present-continuous.08",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "Our team is testing the new app this week.",
+   "ru": "На этой неделе наша команда тестирует новое приложение.",
+   "altEn": [
+    "This week our team is testing the new app."
+   ],
+   "blocks": [
+    {
+     "en": "Our team is testing",
+     "ru": "наша команда тестирует"
+    },
+    {
+     "en": "the new app",
+     "ru": "новое приложение"
+    },
+    {
+     "en": "this week.",
+     "ru": "на этой неделе"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "present-continuous.09",
+   "constructionIds": [
+    "present-continuous"
+   ],
+   "en": "She is writing an email.",
+   "ru": "Она пишет письмо.",
+   "altEn": [
+    "She's writing an email."
+   ],
+   "blocks": [
+    {
+     "en": "She is writing",
+     "ru": "она пишет"
+    },
+    {
+     "en": "an email.",
+     "ru": "письмо"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "have-got.07",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "We haven't got any milk, so I'm going to the store.",
+   "ru": "У нас нет молока, так что я иду в магазин.",
+   "altEn": [
+    "We don't have any milk, so I'm going to the store."
+   ],
+   "blocks": [
+    {
+     "en": "We haven't got any milk,",
+     "ru": "у нас нет молока"
+    },
+    {
+     "en": "so I'm going to the store.",
+     "ru": "так что я иду в магазин"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "have-got.08",
+   "constructionIds": [
+    "have-got"
+   ],
+   "en": "Do you have a Social Security number?",
+   "ru": "У вас есть номер социального страхования?",
+   "altEn": [
+    "Have you got a Social Security number?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you have",
+     "ru": "у вас есть"
+    },
+    {
+     "en": "a Social Security number?",
+     "ru": "номер социального страхования"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "can-cant.08",
+   "constructionIds": [
+    "can-cant"
+   ],
+   "en": "I can't play this song yet, but I can play the first part.",
+   "ru": "Эту песню я пока не умею играть, но первую часть сыграть могу.",
+   "altEn": [
+    "I can't play this song yet, but I can play the beginning."
+   ],
+   "blocks": [
+    {
+     "en": "I can't play this song yet,",
+     "ru": "эту песню я пока не умею играть"
+    },
+    {
+     "en": "but I can play the first part.",
+     "ru": "но первую часть могу сыграть"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 3
   }
  ],
  "transforms": [
@@ -1141,6 +1343,76 @@
       "I was able to swim."
      ],
      "explainRu": "Для умения в прошлом используют could (или was able to)."
+    }
+   ]
+  },
+  {
+   "id": "get-adj.t1",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "base": "It gets dark early in winter.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «зимой не темнеет рано».",
+     "answers": [
+      "It doesn't get dark early in winter.",
+      "It does not get dark early in winter."
+     ],
+     "explainRu": "Отрицание строится с doesn't: it doesn't get + прилагательное."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Зимой рано темнеет?»",
+     "answers": [
+      "Does it get dark early in winter?"
+     ],
+     "explainRu": "В вопросе вперёд выходит does, а get остаётся без -s."
+    },
+    {
+     "instructionRu": "Скажите, что это происходит прямо сейчас: «Сейчас темнеет».",
+     "answers": [
+      "It is getting dark now.",
+      "It's getting dark now.",
+      "It is getting dark.",
+      "It's getting dark."
+     ],
+     "explainRu": "Процесс в момент речи: is getting + прилагательное."
+    }
+   ]
+  },
+  {
+   "id": "have-got.t1",
+   "constructionIds": [
+    "have-got"
+   ],
+   "base": "I've got a new phone.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «у меня нет нового телефона».",
+     "answers": [
+      "I haven't got a new phone.",
+      "I have not got a new phone.",
+      "I don't have a new phone.",
+      "I do not have a new phone."
+     ],
+     "explainRu": "С have got отрицание: haven't got. Без got нужен don't have."
+    },
+    {
+     "instructionRu": "Задайте вопрос собеседнику: «У тебя есть новый телефон?»",
+     "answers": [
+      "Have you got a new phone?",
+      "Do you have a new phone?"
+     ],
+     "explainRu": "С have got вопрос строится перестановкой: Have you got...? Без got нужен do."
+    },
+    {
+     "instructionRu": "Скажите то же про неё (she).",
+     "answers": [
+      "She has got a new phone.",
+      "She's got a new phone.",
+      "She has a new phone."
+     ],
+     "explainRu": "С she форма have меняется на has."
     }
    ]
   }

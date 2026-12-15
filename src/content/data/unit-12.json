@@ -292,7 +292,6 @@
    "en": "I set an alarm in order to wake up early.",
    "ru": "Я завожу будильник, чтобы рано проснуться.",
    "altEn": [
-    "I set an alarm to wake up early.",
     "I set an alarm so as to wake up early.",
     "I set an alarm so that I can wake up early."
    ],
@@ -321,7 +320,6 @@
    "en": "I'm calling in order to confirm the meeting.",
    "ru": "Я звоню, чтобы подтвердить встречу.",
    "altEn": [
-    "I'm calling to confirm the meeting.",
     "I am calling so as to confirm the meeting.",
     "I'm calling so that I can confirm the meeting."
    ],
@@ -351,9 +349,7 @@
    "ru": "Мы вышли пораньше, чтобы не опоздать на поезд.",
    "altEn": [
     "We left early in order not to miss the train.",
-    "We left early so as not to miss the train.",
-    "We left early so we wouldn't miss the train.",
-    "We left early to avoid missing the train."
+    "We left early so as not to miss the train."
    ],
    "blocks": [
     {
@@ -381,8 +377,7 @@
    "ru": "Многие американцы берут вторую работу, чтобы выплатить студенческие кредиты.",
    "altEn": [
     "Many Americans take a second job so that they can pay off their student loans.",
-    "Many Americans take a second job so as to pay off their student loans.",
-    "Many Americans work a second job to pay off their student loans."
+    "Many Americans take a second job so as to pay off their student loans."
    ],
    "blocks": [
     {
@@ -409,7 +404,6 @@
    "en": "We use a shared calendar so that everyone knows the schedule.",
    "ru": "Мы пользуемся общим календарём, чтобы все знали расписание.",
    "altEn": [
-    "We use a shared calendar so everyone knows the schedule.",
     "We use a shared calendar so that everybody knows the schedule.",
     "We use a shared calendar in order for everyone to know the schedule."
    ],
@@ -438,7 +432,6 @@
    "en": "He practices every day in order to improve his technique before the competition.",
    "ru": "Он тренируется каждый день, чтобы улучшить технику к соревнованиям.",
    "altEn": [
-    "He practices every day to improve his technique before the competition.",
     "He practices every day so as to improve his technique before the competition.",
     "He practices every day so that he can improve his technique before the competition."
    ],
@@ -472,8 +465,7 @@
    "ru": "Она говорила тихо, чтобы не разбудить ребёнка, который наконец уснул.",
    "altEn": [
     "She spoke quietly in order not to wake the baby, who had finally fallen asleep.",
-    "She spoke quietly so that she wouldn't wake the baby, who had finally fallen asleep.",
-    "She spoke quietly so she wouldn't wake the baby, who had finally fallen asleep."
+    "She spoke quietly so that she wouldn't wake the baby, who had finally fallen asleep."
    ],
    "blocks": [
     {
@@ -709,7 +701,10 @@
    "altEn": [
     "I'd say that it's too expensive.",
     "It's too expensive, I'd say.",
-    "I would say that it's too expensive."
+    "I would say that it's too expensive.",
+    "I would say it is too expensive.",
+    "I would say that it is too expensive.",
+    "It is too expensive, I would say."
    ],
    "blocks": [
     {
@@ -734,7 +729,8 @@
    "altEn": [
     "It seems to me you are working too hard.",
     "It seems to me that you work too hard.",
-    "I'd say you're working too hard."
+    "I'd say you're working too hard.",
+    "I would say you're working too hard."
    ],
    "blocks": [
     {
@@ -791,7 +787,7 @@
    "ru": "По-моему, новое меню лучше, чем старое.",
    "altEn": [
     "It seems to me the new menu is better than the old one.",
-    "In my opinion, the new menu is better than the old one."
+    "I would say the new menu is better than the old one."
    ],
    "blocks": [
     {
@@ -823,7 +819,8 @@
    "ru": "Мне кажется, нам нужно больше времени на тестирование.",
    "altEn": [
     "I'd say we need more time for testing.",
-    "It seems to me we need more time for testing."
+    "It seems to me we need more time for testing.",
+    "I would say we need more time for testing."
    ],
    "blocks": [
     {
@@ -855,7 +852,8 @@
    "ru": "Я бы сказал, что машина — необходимость в большинстве американских пригородов, а не роскошь.",
    "altEn": [
     "It seems to me a car is a necessity in most American suburbs, not a luxury.",
-    "As far as I'm concerned, a car is a necessity in most American suburbs, not a luxury."
+    "As far as I'm concerned, a car is a necessity in most American suburbs, not a luxury.",
+    "I would say a car is a necessity in most American suburbs, not a luxury."
    ],
    "blocks": [
     {
@@ -887,7 +885,7 @@
    "ru": "Мне кажется, что люди сегодня чувствуют себя более одинокими, хотя связаться так легко.",
    "altEn": [
     "I'd say people feel lonelier today, even though it's so easy to connect.",
-    "As far as I can tell, people feel lonelier today, even though we can connect so easily."
+    "I would say people feel lonelier today, even though it is so easy to connect."
    ],
    "blocks": [
     {
@@ -971,7 +969,9 @@
    "ru": "Слишком холодно, чтобы плавать.",
    "altEn": [
     "It's too cold for swimming.",
-    "It is too cold to swim."
+    "It is too cold to swim.",
+    "It is too cold to go swimming.",
+    "It is too cold for swimming."
    ],
    "blocks": [
     {
@@ -1087,7 +1087,10 @@
    "ru": "Телефоны стали такой важной частью жизни, что трудно представить жизнь без них.",
    "altEn": [
     "Phones are so important in our lives that it's hard to imagine living without them.",
-    "Phones are such a big part of our lives that it's hard to imagine living without them."
+    "Phones are such a big part of our lives that it's hard to imagine living without them.",
+    "Phones are such a big part of life that it is hard to imagine living without them.",
+    "Phones are so important in our lives that it is hard to imagine living without them.",
+    "Phones are such a big part of our lives that it is hard to imagine living without them."
    ],
    "blocks": [
     {
@@ -1109,6 +1112,127 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "although-despite.08",
+   "constructionIds": [
+    "although-despite"
+   ],
+   "en": "Although I was tired, I cooked dinner.",
+   "ru": "Хотя я устал, я приготовил ужин.",
+   "altEn": [
+    "I cooked dinner although I was tired."
+   ],
+   "blocks": [
+    {
+     "en": "Although I was tired,",
+     "ru": "хотя я устал"
+    },
+    {
+     "en": "I cooked dinner.",
+     "ru": "я приготовил ужин"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "in-order-to.08",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "en": "I'm taking notes in order to remember the details.",
+   "ru": "Я делаю записи, чтобы запомнить детали.",
+   "altEn": [
+    "I'm taking notes so as to remember the details."
+   ],
+   "blocks": [
+    {
+     "en": "I'm taking notes",
+     "ru": "я делаю записи"
+    },
+    {
+     "en": "in order to remember the details.",
+     "ru": "чтобы запомнить детали"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "the-more-the-more.08",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "en": "The more I cook at home, the less money I spend on food.",
+   "ru": "Чем больше я готовлю дома, тем меньше денег трачу на еду.",
+   "altEn": [
+    "The more I cook at home, the less I spend on food."
+   ],
+   "blocks": [
+    {
+     "en": "The more I cook at home,",
+     "ru": "чем больше я готовлю дома"
+    },
+    {
+     "en": "the less money I spend on food.",
+     "ru": "тем меньше денег трачу на еду"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "opinion-phrases.08",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "en": "As far as I'm concerned, it's fine to eat dinner late.",
+   "ru": "Что касается меня, ужинать поздно нормально.",
+   "altEn": [
+    "I'd say it's fine to eat dinner late.",
+    "As far as I'm concerned, it is fine to eat dinner late.",
+    "I would say it is fine to eat dinner late."
+   ],
+   "blocks": [
+    {
+     "en": "As far as I'm concerned,",
+     "ru": "что касается меня,"
+    },
+    {
+     "en": "it's fine to eat dinner late.",
+     "ru": "ужинать поздно нормально"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "so-such-enough.08",
+   "constructionIds": [
+    "so-such-enough"
+   ],
+   "en": "It was such a long day that I fell asleep on the couch.",
+   "ru": "День был таким длинным, что я заснул на диване.",
+   "altEn": [
+    "The day was so long that I fell asleep on the couch."
+   ],
+   "blocks": [
+    {
+     "en": "It was such a long day",
+     "ru": "день был таким длинным"
+    },
+    {
+     "en": "that I fell asleep",
+     "ru": "что я заснул"
+    },
+    {
+     "en": "on the couch.",
+     "ru": "на диване"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
   }
  ],
  "transforms": [
@@ -1203,6 +1327,109 @@
      "explainRu": "Such + a + прилагательное + существительное (a hot day)."
     }
    ]
+  },
+  {
+   "id": "in-order-to.t1",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "base": "I got up early in order to catch the bus.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через so as to.",
+     "answers": [
+      "I got up early so as to catch the bus."
+     ],
+     "explainRu": "So as to = in order to."
+    },
+    {
+     "instructionRu": "Скажите через so that: «чтобы я мог успеть на автобус» (could).",
+     "answers": [
+      "I got up early so that I could catch the bus."
+     ],
+     "explainRu": "После so that идёт целое предложение, часто с could или can."
+    },
+    {
+     "instructionRu": "Скажите: «Я встал рано, чтобы не опоздать» (not to be late).",
+     "answers": [
+      "I got up early in order not to be late.",
+      "I got up early so as not to be late.",
+      "I got up early so that I wouldn't be late.",
+      "I got up early so that I would not be late."
+     ],
+     "explainRu": "Отрицание: in order not to, so as not to."
+    }
+   ]
+  },
+  {
+   "id": "the-more-the-more.t1",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "base": "The more I practice, the better I play.",
+   "steps": [
+    {
+     "instructionRu": "Составьте по образцу: «Чем больше я сплю, тем лучше себя чувствую» (sleep, feel).",
+     "answers": [
+      "The more I sleep, the better I feel."
+     ],
+     "explainRu": "The + сравнительная степень, the + сравнительная степень."
+    },
+    {
+     "instructionRu": "Составьте по образцу: «Чем раньше, тем лучше» (sooner).",
+     "answers": [
+      "The sooner, the better."
+     ],
+     "explainRu": "Сокращённая форма: The + сравнительная, the + сравнительная."
+    },
+    {
+     "instructionRu": "Составьте по образцу: «Чем больше я ем, тем меньше у меня энергии» (eat, less energy).",
+     "answers": [
+      "The more I eat, the less energy I have."
+     ],
+     "explainRu": "Используем the more ... the less."
+    }
+   ]
+  },
+  {
+   "id": "opinion-phrases.t1",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "base": "I'd say it's too late.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через it seems to me.",
+     "answers": [
+      "It seems to me that it's too late.",
+      "It seems to me that it is too late.",
+      "It seems to me it's too late.",
+      "It seems to me it is too late."
+     ],
+     "explainRu": "It seems to me (that) + предложение."
+    },
+    {
+     "instructionRu": "Скажите через as far as I'm concerned.",
+     "answers": [
+      "As far as I'm concerned, it's too late.",
+      "As far as I'm concerned, it is too late.",
+      "As far as I am concerned, it is too late.",
+      "It's too late as far as I'm concerned.",
+      "It is too late as far as I'm concerned."
+     ],
+     "explainRu": "As far as I'm concerned — в начале через запятую."
+    },
+    {
+     "instructionRu": "Скажите: «Я бы сказал, что шоу слишком длинное» (the show, too long).",
+     "answers": [
+      "I'd say the show is too long.",
+      "I would say the show is too long.",
+      "I'd say that the show is too long.",
+      "I would say that the show is too long."
+     ],
+     "explainRu": "I'd say + предложение: that можно опустить."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1282,6 +1509,20 @@
    "ru": "Выскажите мнение: где лучше жить, в большом городе или в небольшом городке. Используйте I'd say, it seems to me, as far as I'm concerned.",
    "targets": [
     "opinion-phrases"
+   ]
+  },
+  {
+   "id": "the-more-the-more.s1",
+   "ru": "Расскажите о привычках, где результат зависит от усилий: спорт, учёба, сон. Что вы замечали: чем больше вы делаете, тем лучше или хуже становится результат?",
+   "targets": [
+    "the-more-the-more"
+   ]
+  },
+  {
+   "id": "so-such-enough.s1",
+   "ru": "Расскажите о самом утомительном, красивом или дорогом месте, где вы были, и объясните, почему оно произвело такое впечатление.",
+   "targets": [
+    "so-such-enough"
    ]
   }
  ]

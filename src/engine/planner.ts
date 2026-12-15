@@ -9,7 +9,7 @@ import type { ContentIndex } from './content-index';
 import type { LearnerState } from './learner';
 import { weightedIndex } from './rng';
 import { dueStates } from './srs';
-import { type Attempt, DAY_MS, type Mode, type Phase, type Rnd, type Track, skillKey } from './types';
+import { type Attempt, DAY_MS, type Mode, type Phase, type Rnd, type Track, isDelayedMode, skillKey } from './types';
 
 export type SessionMinutes = 5 | 10 | 20 | 30 | 60 | 'unlimited';
 export const SESSION_OPTIONS: SessionMinutes[] = [5, 10, 20, 30, 60, 'unlimited'];
@@ -126,8 +126,16 @@ class Builder {
     if (exampleId) this.used.add(exampleId);
   }
 
-  example(cid: string, target: Difficulty, prog: ConstructionProgress | undefined, avoidTopics: boolean): Example | undefined {
-    const xs = this.p.content.examplesOf.get(cid) ?? [];
+  /** Best example for a task. Check tasks never repeat an example of this session (the ladder's "two clean at the same difficulty" must be two
+   * different sentences, M8); other tasks only prefer a fresh one. At stage 6 (`avoidTopics`) only examples outside the home topics are served
+   * while there are any: a topic penalty is smaller than one difficulty step, so ranking alone kept serving ignored home-topic examples (H5). */
+  example(cid: string, target: Difficulty, prog: ConstructionProgress | undefined, avoidTopics: boolean, phase: Phase = 'practice'): Example | undefined {
+    let xs = this.p.content.examplesOf.get(cid) ?? [];
+    if (avoidTopics && prog?.homeTopics.length) {
+      const other = xs.filter((e) => !prog.homeTopics.includes(e.topic));
+      if (other.length) xs = other;
+    }
+    if (phase === 'check' || phase === 'delayed') xs = xs.filter((e) => !this.used.has(e.id));
     let best: Example | undefined;
     let bestScore = Infinity;
     for (const e of xs) {
@@ -135,7 +143,6 @@ class Builder {
       if (this.used.has(e.id)) s += 6; // reuse an example before leaving the target difficulty (same-difficulty rule)
       const seen = this.p.state.seen[e.id];
       if (seen !== undefined) s += 3 + 2 / (1 + (this.p.now - seen) / DAY_MS);
-      if (avoidTopics && prog?.homeTopics.includes(e.topic)) s += 8;
       s += this.p.rnd() * 0.5;
       if (s < bestScore) { bestScore = s; best = e; }
     }
@@ -171,7 +178,7 @@ class Builder {
       if (!t) return this.make({ ...o, mode: 'F' });
       task.itemId = t.id;
     } else {
-      const e = this.example(o.cid, target, o.prog, o.prog !== undefined && stageOf(o.prog) === 6);
+      const e = this.example(o.cid, target, o.prog, o.prog !== undefined && stageOf(o.prog) === 6, o.phase);
       if (!e) return null;
       task.exampleId = e.id;
       task.difficulty = e.difficulty;
@@ -199,8 +206,9 @@ export function planSession(input: PlanInput): Session {
   for (const p of Object.values(state.progress)) {
     if (p.level === 7 && now - p.enteredAt >= DELAYED_MIN_DAYS * DAY_MS) {
       const track: Track = content.questionsOf.get(p.constructionId)?.length ? 'speak' : 'produce';
+      const picked = chooseMode(content, p.constructionId, track, 8, rnd, true);
       const t = b.make({
-        kind: 'review', cid: p.constructionId, track, mode: chooseMode(content, p.constructionId, track, 8, rnd, true), phase: 'delayed',
+        kind: 'review', cid: p.constructionId, track, mode: isDelayedMode(picked) ? picked : 'B', phase: 'delayed',
         stage: 8, prog: p, dueAt: p.enteredAt + DELAYED_MIN_DAYS * DAY_MS, reason: 'delayed check (3+ days, no hints)',
       });
       if (t) reviewPool.push(t);
@@ -211,7 +219,8 @@ export function planSession(input: PlanInput): Session {
     const stage = p ? stageOf(p) : 2;
     const mode = chooseMode(content, s.constructionId, s.track, isOwned(p ?? { level: 0 }) ? 8 : stage, rnd, true);
     const longGap = now - s.last >= DELAYED_MIN_DAYS * DAY_MS;
-    const phase: Phase = p && p.level >= 7 && longGap ? 'delayed' : 'check';
+    // only a task where the learner produces the sentence can be the final delayed check; reading / listening / shadowing again is a plain review (M6)
+    const phase: Phase = p && p.level >= 7 && longGap && isDelayedMode(mode) ? 'delayed' : 'check';
     const t = b.make({
       kind: 'review', cid: s.constructionId, track: s.track, mode, phase, stage, dueAt: s.due, ...(p ? { prog: p } : {}),
       reason: `SRS due, interval step ${s.intervalIdx + 1}`,
@@ -245,6 +254,7 @@ export function planSession(input: PlanInput): Session {
     const mode = stage === 4 ? 'C' : chooseMode(content, p.constructionId, track, stage, rnd, false);
     return b.make({ kind: 'new', cid: p.constructionId, track, mode, phase: 'check', stage, prog: p, reason: `ladder stage ${stage}` });
   };
+  const requires = new Map<Task, Task>(); // a recognize check needs the meaning screen of its construction in the same plan (L1)
   const byBlock = new Map<Section, Task[]>();
   const addBlock = (t: Task | null) => {
     if (!t) return;
@@ -252,20 +262,28 @@ export function planSession(input: PlanInput): Session {
     l.push(t);
     byBlock.set(t.section, l);
   };
+  /** The meaning screen of a construction + two recognize checks that depend on it. */
+  function introduction(cid: string, prog: ConstructionProgress | undefined, reason: string) {
+    const learn = b.make({ kind: 'new', cid, track: 'read', mode: 'A', phase: 'learn', stage: 1, section: 'new', ...(prog ? { prog } : {}), reason });
+    if (!learn) return;
+    addBlock(learn);
+    for (let i = 0; i < 2; i++) {
+      const check = b.make({ kind: 'new', cid, track: 'read', mode: 'A', phase: 'check', stage: 2, section: 'new', ...(prog ? { prog } : {}), reason: 'recognize' });
+      if (!check) continue;
+      requires.set(check, learn);
+      addBlock(check);
+    }
+  }
   for (const p of open) {
     if (stageOf(p) === 1) {
       // learn already confirmed? level 0 means meaning not yet confirmed
-      addBlock(b.make({ kind: 'new', cid: p.constructionId, track: 'read', mode: 'A', phase: 'learn', stage: 1, section: 'new', prog: p, reason: 'meaning (not confirmed yet)' }));
-      for (let i = 0; i < 2; i++) addBlock(b.make({ kind: 'new', cid: p.constructionId, track: 'read', mode: 'A', phase: 'check', stage: 2, section: 'new', prog: p, reason: 'recognize' }));
+      introduction(p.constructionId, p, 'meaning (not confirmed yet)');
       continue;
     }
     const n = stageOf(p) === 7 ? 1 : 2;
     for (let i = 0; i < n; i++) addBlock(stageTask(p));
   }
-  for (const cid of unlockable(content, state, maxOpen)) {
-    addBlock(b.make({ kind: 'new', cid, track: 'read', mode: 'A', phase: 'learn', stage: 1, section: 'new', reason: 'new construction: meaning' }));
-    for (let i = 0; i < 2; i++) addBlock(b.make({ kind: 'new', cid, track: 'read', mode: 'A', phase: 'check', stage: 2, section: 'new', reason: 'recognize' }));
-  }
+  for (const cid of unlockable(content, state, maxOpen)) introduction(cid, undefined, 'new construction: meaning');
   // shadowing: constructions that passed recognition and have no fresh speak practice
   for (const p of Object.values(state.progress).filter((q) => q.level >= 2 && !isOwned(q))) {
     const s = state.skills[skillKey(p.constructionId, 'speak')];
@@ -283,6 +301,9 @@ export function planSession(input: PlanInput): Session {
   const cap = minutes === 'unlimited' ? MAX_UNLIMITED_TASKS : Infinity;
   const add = (t: Task, respectSection: boolean): boolean => {
     if (added.has(t) || queue.length >= cap) return false;
+    const need = requires.get(t);
+    if (need && !added.has(need) && !add(need, respectSection)) return false;
+    if (queue.length >= cap) return false;
     const budget = sectionSeconds(minutes, t.kind === 'review' ? 'review' : t.section);
     const key = t.kind === 'review' ? 'review' : t.section;
     if (respectSection && usedBySection[key] >= budget) return false;
@@ -305,7 +326,7 @@ export function planWrapup(input: PlanInput, session: Pick<Session, 'wrapupSecon
   const b = new Builder(input);
   const failed = new Map<string, Attempt>();
   for (const a of attempts) {
-    if (a.phase === 'learn') continue;
+    if (a.phase === 'learn' || a.phase === 'diagnostic') continue;
     if (a.result <= 1 || (a.hints > 0 && a.mode !== 'C')) failed.set(a.constructionId, a);
   }
   const out: Task[] = [];

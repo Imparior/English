@@ -257,8 +257,7 @@
    "en": "On Sundays, we would visit Grandma.",
    "ru": "По воскресеньям мы ездили к бабушке.",
    "altEn": [
-    "We would visit Grandma on Sundays.",
-    "On Sundays we used to visit Grandma."
+    "We would visit Grandma on Sundays."
    ],
    "blocks": [
     {
@@ -489,7 +488,9 @@
    "ru": "Она привыкла рано вставать.",
    "altEn": [
     "She is used to waking up early.",
-    "She's used to getting up early in the morning."
+    "She's used to getting up early in the morning.",
+    "She is used to getting up early.",
+    "She is used to getting up early in the morning."
    ],
    "blocks": [
     {
@@ -545,7 +546,8 @@
    "ru": "Он привык бегать по пять миль каждое утро.",
    "altEn": [
     "He is used to running five miles every morning.",
-    "He's used to running five miles each morning."
+    "He's used to running five miles each morning.",
+    "He is used to running five miles each morning."
    ],
    "blocks": [
     {
@@ -996,6 +998,244 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "used-to.07",
+   "constructionIds": [
+    "used-to"
+   ],
+   "en": "We used to live near the beach.",
+   "ru": "Раньше мы жили рядом с пляжем.",
+   "altEn": [
+    "We used to live close to the beach."
+   ],
+   "blocks": [
+    {
+     "en": "We used to live",
+     "ru": "раньше мы жили"
+    },
+    {
+     "en": "near the beach.",
+     "ru": "рядом с пляжем"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "used-to.08",
+   "constructionIds": [
+    "used-to"
+   ],
+   "en": "I used to work at a bank.",
+   "ru": "Раньше я работал в банке.",
+   "altEn": [
+    "I used to work in a bank."
+   ],
+   "blocks": [
+    {
+     "en": "I used to work",
+     "ru": "раньше я работал"
+    },
+    {
+     "en": "at a bank.",
+     "ru": "в банке"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "would-habit.08",
+   "constructionIds": [
+    "would-habit"
+   ],
+   "en": "Every Fourth of July, we would watch the fireworks from the roof.",
+   "ru": "Каждое Четвёртое июля мы смотрели фейерверк с крыши.",
+   "altEn": [
+    "We would watch the fireworks from the roof every Fourth of July."
+   ],
+   "blocks": [
+    {
+     "en": "Every Fourth of July,",
+     "ru": "каждое Четвёртое июля"
+    },
+    {
+     "en": "we would watch the fireworks",
+     "ru": "мы смотрели фейерверк"
+    },
+    {
+     "en": "from the roof.",
+     "ru": "с крыши"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 2
+  },
+  {
+   "id": "would-habit.09",
+   "constructionIds": [
+    "would-habit"
+   ],
+   "en": "My boss would always bring donuts on Fridays.",
+   "ru": "Мой начальник всегда приносил пончики по пятницам.",
+   "altEn": [
+    "On Fridays my boss would always bring donuts."
+   ],
+   "blocks": [
+    {
+     "en": "My boss would always bring",
+     "ru": "мой начальник всегда приносил"
+    },
+    {
+     "en": "donuts",
+     "ru": "пончики"
+    },
+    {
+     "en": "on Fridays.",
+     "ru": "по пятницам"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "be-used-to.07",
+   "constructionIds": [
+    "be-used-to"
+   ],
+   "en": "I'm used to practicing in front of people.",
+   "ru": "Я привык репетировать при людях.",
+   "altEn": [
+    "I am used to practicing in front of an audience."
+   ],
+   "blocks": [
+    {
+     "en": "I'm used to practicing",
+     "ru": "я привык репетировать"
+    },
+    {
+     "en": "in front of people.",
+     "ru": "при людях"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 2
+  },
+  {
+   "id": "be-used-to.08",
+   "constructionIds": [
+    "be-used-to"
+   ],
+   "en": "I'm not used to big cities.",
+   "ru": "Я не привык к большим городам.",
+   "altEn": [
+    "I am not used to big cities."
+   ],
+   "blocks": [
+    {
+     "en": "I'm not used to",
+     "ru": "я не привык к"
+    },
+    {
+     "en": "big cities.",
+     "ru": "большим городам"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 1
+  },
+  {
+   "id": "get-used-to.07",
+   "constructionIds": [
+    "get-used-to"
+   ],
+   "en": "I'm getting used to working from home.",
+   "ru": "Я привыкаю работать из дома.",
+   "altEn": [
+    "I am getting used to working remotely."
+   ],
+   "blocks": [
+    {
+     "en": "I'm getting used to",
+     "ru": "я привыкаю"
+    },
+    {
+     "en": "working from home.",
+     "ru": "работать из дома"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "get-used-to.08",
+   "constructionIds": [
+    "get-used-to"
+   ],
+   "en": "You'll get used to the tipping.",
+   "ru": "Вы привыкнете к чаевым.",
+   "altEn": [
+    "You will get used to the tipping."
+   ],
+   "blocks": [
+    {
+     "en": "You'll get used to",
+     "ru": "вы привыкнете к"
+    },
+    {
+     "en": "the tipping.",
+     "ru": "чаевым"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
+  },
+  {
+   "id": "past-simple-vs-continuous.08",
+   "constructionIds": [
+    "past-simple-vs-continuous"
+   ],
+   "en": "I was talking to a client when my phone died.",
+   "ru": "Я разговаривал с клиентом, когда у меня сел телефон.",
+   "altEn": [
+    "When my phone died, I was talking to a client."
+   ],
+   "blocks": [
+    {
+     "en": "I was talking to a client",
+     "ru": "я разговаривал с клиентом"
+    },
+    {
+     "en": "when my phone died.",
+     "ru": "когда сел телефон"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "past-simple-vs-continuous.09",
+   "constructionIds": [
+    "past-simple-vs-continuous"
+   ],
+   "en": "It was snowing when we got to Denver.",
+   "ru": "Шёл снег, когда мы приехали в Денвер.",
+   "altEn": [
+    "When we got to Denver, it was snowing."
+   ],
+   "blocks": [
+    {
+     "en": "It was snowing",
+     "ru": "шёл снег"
+    },
+    {
+     "en": "when we got to Denver.",
+     "ru": "когда мы приехали в Денвер"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 1
   }
  ],
  "transforms": [
@@ -1073,6 +1313,104 @@
       "What were you doing when she called?"
      ],
      "explainRu": "Вопросительное слово, затем were you doing, потом when + Past Simple."
+    }
+   ]
+  },
+  {
+   "id": "would-habit.t1",
+   "constructionIds": [
+    "would-habit"
+   ],
+   "base": "As a kid, I would play outside every day.",
+   "steps": [
+    {
+     "instructionRu": "Задайте вопрос: «В детстве ты каждый день играл на улице?»",
+     "answers": [
+      "As a kid, would you play outside every day?",
+      "Would you play outside every day as a kid?"
+     ],
+     "explainRu": "В вопросе would выходит вперёд: Would you + V?"
+    },
+    {
+     "instructionRu": "Скажите то же про моего брата (my brother).",
+     "answers": [
+      "As a kid, my brother would play outside every day.",
+      "My brother would play outside every day as a kid."
+     ],
+     "explainRu": "Would не меняется по лицам."
+    },
+    {
+     "instructionRu": "Добавьте: «а потом приходил домой ужинать».",
+     "answers": [
+      "As a kid, I would play outside every day and then come home for dinner.",
+      "As a kid, I would play outside every day and come home for dinner."
+     ],
+     "explainRu": "Would относится к обоим глаголам: would play ... and (would) come."
+    }
+   ]
+  },
+  {
+   "id": "be-used-to.t1",
+   "constructionIds": [
+    "be-used-to"
+   ],
+   "base": "I'm used to the cold.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «я не привык к холоду».",
+     "answers": [
+      "I'm not used to the cold.",
+      "I am not used to the cold."
+     ],
+     "explainRu": "Отрицание: be not used to."
+    },
+    {
+     "instructionRu": "Скажите то же про неё (she).",
+     "answers": [
+      "She's used to the cold.",
+      "She is used to the cold."
+     ],
+     "explainRu": "С she нужно is used to."
+    },
+    {
+     "instructionRu": "Скажите: «Я привык рано вставать» (getting up early).",
+     "answers": [
+      "I'm used to getting up early.",
+      "I am used to getting up early."
+     ],
+     "explainRu": "После be used to идёт существительное или глагол с -ing."
+    }
+   ]
+  },
+  {
+   "id": "get-used-to.t1",
+   "constructionIds": [
+    "get-used-to"
+   ],
+   "base": "I'm getting used to the noise.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «я не привыкаю к шуму».",
+     "answers": [
+      "I'm not getting used to the noise.",
+      "I am not getting used to the noise."
+     ],
+     "explainRu": "Отрицание: am not getting used to."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Ты привыкаешь к шуму?»",
+     "answers": [
+      "Are you getting used to the noise?"
+     ],
+     "explainRu": "В вопросе are выходит вперёд: Are you getting used to...?"
+    },
+    {
+     "instructionRu": "Скажите про будущее: «Ты привыкнешь к шуму».",
+     "answers": [
+      "You'll get used to the noise.",
+      "You will get used to the noise."
+     ],
+     "explainRu": "Будущее: will get used to."
     }
    ]
   }

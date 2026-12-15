@@ -2,8 +2,8 @@
 // a plain description (FIELDS) of every field, so a person or an AI can analyze it without the source code.
 // Every path of the document must be described in FIELDS (arrays are written as `[]`); export.test.ts enforces it.
 import {
-  type Attempt, type ConstructionProgress, DELAYED_MIN_DAYS, INTERVALS_DAYS, MAX_OPEN, MODES, type SkillMap, SETTLED_LEVEL, SHARES, STAGES,
-  TRACK_OF_MODE, TRACKS, isPassive,
+  type Attempt, type AttemptStep, type AutoVerdict, type ConstructionProgress, DELAYED_MIN_DAYS, INTERVALS_DAYS, MAX_OPEN, MODES, type SkillMap, SETTLED_LEVEL, SHARES, STAGES,
+  TRACK_OF_MODE, TRACKS, type Result, isPassive,
 } from '../engine';
 import { type Aggregates, aggregate } from './aggregate';
 
@@ -24,6 +24,43 @@ export interface ExportInput {
   now: number;
   appVersion?: string;
   tzOffsetMin?: number;
+  /** Write only the review queue into `log` (attempts with an answer and no AI review yet). Aggregates still cover the whole log. */
+  reviewQueueOnly?: boolean;
+}
+
+/** One saved answer waiting for an AI check: the minimum an AI needs to judge it. */
+export interface ReviewQueueItem {
+  id: string;
+  constructionId: string;
+  mode: string;
+  promptRu?: string;
+  promptEn?: string;
+  answerText: string;
+  /** Per step answers of a multi-step task. */
+  steps?: AttemptStep[];
+  acceptedSnapshot?: string[];
+  autoVerdict?: AutoVerdict;
+  /** The result the learner gave after seeing the variants. */
+  selfGrade?: Result;
+  /** Result now in the log (0..3). */
+  result: Result;
+  hints: number;
+}
+
+/** Attempts that still need an AI check: an id, a typed answer, no AI review. */
+export const needsReview = (a: Attempt): a is Attempt & { id: string; answerText: string } => !!a.id && !!a.answerText?.trim() && !a.aiReview;
+
+/** The review queue, oldest first, but answers the checker could not match (`no-match`) come before matched ones. Max `limit` (default: all). */
+export function buildReviewQueue(attempts: Attempt[], opts: { limit?: number } = {}): ReviewQueueItem[] {
+  const rank = (a: Attempt) => (a.autoVerdict === 'match' ? 1 : 0);
+  const q = attempts.filter(needsReview).sort((a, b) => rank(a) - rank(b) || a.ts - b.ts);
+  return (opts.limit !== undefined ? q.slice(0, Math.max(0, opts.limit)) : q).map((a) => ({
+    id: a.id, constructionId: a.constructionId, mode: a.mode,
+    ...(a.promptRu ? { promptRu: a.promptRu } : {}), ...(a.promptEn ? { promptEn: a.promptEn } : {}),
+    answerText: a.answerText, ...(a.steps?.length ? { steps: a.steps } : {}),
+    ...(a.acceptedSnapshot ? { acceptedSnapshot: a.acceptedSnapshot } : {}), ...(a.autoVerdict ? { autoVerdict: a.autoVerdict } : {}),
+    ...(a.selfGrade !== undefined ? { selfGrade: a.selfGrade } : {}), result: a.result, hints: a.hints,
+  }));
 }
 
 const MODE_NAMES: Record<string, string> = {
@@ -35,6 +72,7 @@ export const FIELDS: Record<string, string> = {
   v: 'Export schema version (integer).',
   exportedAt: 'Export time, ms since 1970 (UTC). All other timestamps (ts, due, last, lastTs, firstTs) use the same unit.',
   appVersion: 'App version that wrote the file, when known.',
+  logFilter: 'all = the whole log; review-queue = only attempts with a saved answer that no AI has reviewed yet (the file is meant for answer review).',
   fields: 'This dictionary: path -> description. `[]` in a path means "each element of the array".',
 
   engine: 'Rules the app used to decide what to show. Use them to judge whether the data fits the rules.',
@@ -69,7 +107,7 @@ export const FIELDS: Record<string, string> = {
   'totals.graded.self': 'Attempts graded by the learner with the 4 buttons.',
   'totals.graded.ai': 'Attempts graded from an imported AI report.',
 
-  indicators: 'The 7 indicators, computed from the log: passive, active, grammar, speed, noHint, retention, coverage. Accuracy uses check and delayed attempts only unless noted.',
+  indicators: 'The 7 indicators, computed from the log: passive, active, grammar, speed, noHint, retention, coverage, plus verification (how much grading was checked by an AI). Accuracy uses check and delayed attempts only unless noted.',
   'indicators.passive': 'Recognition: read + listen tracks.',
   'indicators.passive.n': 'Counted attempts.',
   'indicators.passive.pass': 'Attempts with result >= 2.',
@@ -124,6 +162,20 @@ export const FIELDS: Record<string, string> = {
   'indicators.coverage.byLevel[].level': 'Level 0..8 (stages passed).',
   'indicators.coverage.byLevel[].count': 'Constructions at this level.',
 
+  'indicators.verification': 'How trustworthy the grading is: answers checked by an AI vs answers that only matched templates (auto) or were graded by the learner (self). Counts practice, check and delayed attempts.',
+  'indicators.verification.n': 'Graded attempts (practice, check, delayed).',
+  'indicators.verification.aiVerified': 'Attempts with graded = ai (an AI review was applied, or the result came from an AI report).',
+  'indicators.verification.templateOrSelf': 'Attempts with graded = auto or self.',
+  'indicators.verification.unverifiedShare': 'templateOrSelf / n, 0..1 (null when n = 0). The closer to 1, the more the numbers rest on templates and self grades only.',
+  'indicators.verification.withAnswerText': 'Attempts that saved the exact typed answer (log[].answerText).',
+  'indicators.verification.awaitingReview': 'Attempts with a saved answer and an id but no AI review yet (the review queue).',
+  'indicators.verification.verdicts': 'Applied AI reviews by verdict.',
+  'indicators.verification.verdicts.correct': 'Reviews with verdict correct.',
+  'indicators.verification.verdicts.acceptable': 'Reviews with verdict acceptable.',
+  'indicators.verification.verdicts.incorrect': 'Reviews with verdict incorrect.',
+  'indicators.verification.flippedToPass': 'Reviewed attempts that failed before the review (result < 2) and pass after it.',
+  'indicators.verification.flippedToFail': 'Reviewed attempts that passed before the review (result >= 2) and fail after it: the template or the learner was too generous.',
+
   tracks: 'Per skill track.',
   'tracks[].track': 'read, listen, produce or speak.',
   'tracks[].attempts': 'All attempts of the track, every phase.',
@@ -164,7 +216,7 @@ export const FIELDS: Record<string, string> = {
   'days[].minutes': 'Sum of durationMs, minutes.',
   'days[].accuracy': 'Share of check/delayed attempts with result >= 2.',
 
-  log: 'Every attempt, oldest first. Nothing is dropped.',
+  log: 'Every attempt, oldest first. Nothing is dropped, unless logFilter is review-queue.',
   'log[].ts': 'Attempt time.',
   'log[].sessionId': 'Session the attempt belongs to.',
   'log[].constructionId': 'Construction practiced.',
@@ -183,6 +235,33 @@ export const FIELDS: Record<string, string> = {
   'log[].attemptNo': 'Running number of attempts for this construction.',
   'log[].recordingId': 'Id of the saved voice recording, when there is one.',
   'log[].topic': 'Topic of the example: daily, work, usLife, hobby, opinion.',
+  'log[].id': 'Stable unique attempt id (ts + session + counter). AI reviews refer to it. Old attempts may have none.',
+  'log[].promptRu': 'Russian text shown to the learner, as it was at that time.',
+  'log[].promptEn': 'English text shown to the learner (for example the base sentence of a transformation, or the question of a quick answer).',
+  'log[].answerText': 'The exact text the learner typed (or confirmed after speech recognition). Not normalized. Judge this, not the templates.',
+  'log[].steps': 'Multi-step task (transformation): one entry per step with the learner answer.',
+  'log[].steps[].promptRu': 'Instruction of the step in Russian.',
+  'log[].steps[].promptEn': 'English text of the step.',
+  'log[].steps[].answerText': 'What the learner typed in this step.',
+  'log[].steps[].acceptedSnapshot': 'Accepted variants of this step at that time.',
+  'log[].steps[].autoVerdict': 'match or no-match for this step.',
+  'log[].acceptedSnapshot': 'The accepted variants the answer was compared to. They are examples, not a complete list: a different answer can still be correct.',
+  'log[].autoVerdict': 'match = the checker found the answer among the accepted variants (after normalizing case, punctuation, contractions); no-match = it did not, the learner graded himself.',
+  'log[].selfGrade': 'Self-grade button the learner pressed after seeing the variants: 0 Неверно, 1 С ошибкой, 2 Почти, 3 Верно (they give result 0, 1, 1, 2). Stays when an AI review replaces result.',
+  'log[].hintsUsed': 'Hints that were used, one entry each.',
+  'log[].hintsUsed[].kind': 'Kind of hint, e.g. pattern, first-words, translation, explanation, audio.',
+  'log[].hintsUsed[].text': 'Text of the hint that was shown, when known.',
+  'log[].aiReview': 'Verdict of an AI reviewer about this answer. When present, result, errorTags and graded come from it.',
+  'log[].aiReview.verdict': 'correct (right and natural), acceptable (understandable and grammatical, not the natural choice), incorrect (wrong).',
+  'log[].aiReview.correctedEn': 'Natural correction in English, when the verdict is not correct.',
+  'log[].aiReview.noteRu': 'Short explanation in Russian.',
+  'log[].aiReview.errorTags': 'Error tags from the fixed list, see indicators.grammar.byTag[].tag.',
+  'log[].aiReview.reviewedAt': 'When the review was applied.',
+  'log[].aiReview.reviewer': 'Who reviewed, e.g. ChatGPT or Claude.',
+  'log[].preReview': 'Values before the AI review replaced them.',
+  'log[].preReview.result': 'Result before the review (template match or self grade).',
+  'log[].preReview.graded': 'How it was graded before the review: auto or self.',
+  'log[].preReview.errorTags': 'Error tags before the review.',
 };
 
 export interface ExportDoc {
@@ -190,6 +269,7 @@ export interface ExportDoc {
   v: number;
   exportedAt: number;
   appVersion?: string;
+  logFilter: 'all' | 'review-queue';
   fields: Record<string, string>;
   engine: {
     intervalsDays: number[];
@@ -225,6 +305,7 @@ export function buildExport(i: ExportInput): ExportDoc {
     v: EXPORT_VERSION,
     exportedAt: i.now,
     ...(i.appVersion ? { appVersion: i.appVersion } : {}),
+    logFilter: i.reviewQueueOnly ? 'review-queue' : 'all',
     fields: FIELDS,
     engine: {
       intervalsDays: [...INTERVALS_DAYS],
@@ -246,7 +327,7 @@ export function buildExport(i: ExportInput): ExportDoc {
       }),
     })),
     days: agg.days,
-    log: [...i.attempts].sort((a, b) => a.ts - b.ts),
+    log: [...(i.reviewQueueOnly ? i.attempts.filter(needsReview) : i.attempts)].sort((a, b) => a.ts - b.ts),
   };
 }
 

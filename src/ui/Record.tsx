@@ -54,30 +54,30 @@ export function Record({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <main>
+    <div className="lmain">
       <header><button className="back" onClick={onBack} aria-label="Назад">‹</button><h1>Запись голоса</h1></header>
-      <div className="timer" data-testid="timer">{fmt(elapsed)}</div>
+      <div className="ltimer" data-testid="timer">{fmt(elapsed)}</div>
       {err && <p className="err" role="alert">{err}</p>}
       <div className="row">
-        {state === 'idle' && <button className="tile primary" onClick={start}>{take ? 'Записать заново' : 'Запись'}</button>}
-        {state === 'recording' && <><button className="tile" onClick={pause}>Пауза</button><button className="tile primary" onClick={stop}>Стоп</button></>}
-        {state === 'paused' && <><button className="tile" onClick={resume}>Продолжить</button><button className="tile primary" onClick={stop}>Стоп</button></>}
+        {state === 'idle' && <button className="ltile primary" onClick={start}>{take ? 'Записать заново' : 'Запись'}</button>}
+        {state === 'recording' && <><button className="ltile" onClick={pause}>Пауза</button><button className="ltile primary" onClick={stop}>Стоп</button></>}
+        {state === 'paused' && <><button className="ltile" onClick={resume}>Продолжить</button><button className="ltile primary" onClick={stop}>Стоп</button></>}
       </div>
       {take && (
         <section data-testid="take">
           <audio controls src={url} />
           <p className="meta">{take.mime} · {(take.blob.size / 1024).toFixed(0)} КБ</p>
           <div className="row">
-            <button className="tile primary" onClick={save}>Сохранить</button>
-            <button className="tile" onClick={() => download(take.blob, take.mime, Date.now())}>Скачать</button>
-            <button className="tile" onClick={() => share(take.blob, take.mime, Date.now())}>Поделиться</button>
+            <button className="ltile primary" onClick={save}>Сохранить</button>
+            <button className="ltile" onClick={() => download(take.blob, take.mime, Date.now())}>Скачать</button>
+            <button className="ltile" onClick={() => share(take.blob, take.mime, Date.now())}>Поделиться</button>
           </div>
         </section>
       )}
       <h2>Сохранённые</h2>
       {rows.length === 0 && <p className="meta">Пока пусто.</p>}
       {rows.map((r) => <Saved key={r.id} r={r} onDownload={download} onShare={share} onDelete={async () => { await deleteRecording(r.id); await refresh(); }} />)}
-    </main>
+    </div>
   );
 }
 
@@ -89,9 +89,9 @@ function Saved({ r, onDownload, onShare, onDelete }: { r: RecordingRow; onDownlo
       <p className="meta">{new Date(r.ts).toLocaleString('ru-RU')} · {fmt(r.durationMs)} · {(r.size / 1024).toFixed(0)} КБ</p>
       <audio controls src={url} />
       <div className="row">
-        <button className="tile" onClick={() => onDownload(r.blob, r.mime, r.ts)}>Скачать</button>
-        <button className="tile" onClick={() => onShare(r.blob, r.mime, r.ts)}>Поделиться</button>
-        <button className="tile" onClick={onDelete}>Удалить</button>
+        <button className="ltile" onClick={() => onDownload(r.blob, r.mime, r.ts)}>Скачать</button>
+        <button className="ltile" onClick={() => onShare(r.blob, r.mime, r.ts)}>Поделиться</button>
+        <button className="ltile" onClick={onDelete}>Удалить</button>
       </div>
     </section>
   );

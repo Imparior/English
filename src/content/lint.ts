@@ -1,4 +1,6 @@
 // Semantic lint of authored content. Pure. Rules are documented in docs/CONTENT.md; keep both in sync.
+import { CONSTRUCTION_MARKERS } from './markers';
+import { ambiguities, literalTokens, resolvedTokens } from './readings';
 import { type ContentPack, TOPICS, TOPIC_MIX, UNIT_MAX, UNIT_MIN } from './types';
 
 export type LintSeverity = 'error' | 'warn';
@@ -21,10 +23,17 @@ export interface LintOptions {
   minAltEn: number;
   /** Every unit 1..12 must have at least one construction. */
   requireAllUnits: boolean;
+  /** Per-construction markers every accepted variant must match (`alt-bypass`). Default: the authored pack's markers; constructions without one are skipped. */
+  markers: Record<string, RegExp[]>;
+  /** Examples needed at each difficulty 1..3 so the ladder's "two clean at the same difficulty" can use two different sentences (`difficulty-thin`). 0 = off. */
+  minPerDifficulty: number;
+  /** Topics needed among the examples of difficulty 3-4, so stage 6 ("another topic") has a third one (`topic-spread`). 0 = off. */
+  minTopicsMid: number;
 }
 
 export const DEFAULT_LINT: LintOptions = {
   minExamples: 5, topicTolerance: 0.05, minExamplesForMix: 20, minAltEn: 1, requireAllUnits: true,
+  markers: CONSTRUCTION_MARKERS, minPerDifficulty: 0, minTopicsMid: 0,
 };
 
 const ID_RE = /^[a-z0-9][a-z0-9._-]*$/;
@@ -124,6 +133,52 @@ export function lintContent(pack: ContentPack, options: Partial<LintOptions> = {
     if (n < o.minExamples) err('examples-few', `construction ${c.id} has ${n} example(s), needs ${o.minExamples}`, c.id);
     const diffs = new Set(pack.examples.filter((e) => e.constructionIds.includes(c.id)).map((e) => e.difficulty));
     if (n >= 3 && diffs.size < 2) warn('difficulty-flat', `construction ${c.id}: all examples have the same difficulty`, c.id);
+  }
+
+  // accepted variants: unresolved 's / 'd (H3) and variants that skip the construction (H4)
+  const variantChecks = (owner: string, variants: string[], constructionIds: string[]) => {
+    const lits = variants.map((v) => literalTokens(v).join(' '));
+    variants.forEach((v, i) => {
+      const amb = ambiguities(v);
+      if (amb.length) {
+        const right = resolvedTokens(v).join(' ');
+        if (!lits.some((l, k) => k !== i && l === right)) {
+          err('contraction-unresolved', `${owner}: "${v}" has an ambiguous ${amb.map((a) => a.token).join(', ')}; add the variant "${right}" (the checker reads 's / 'd only on the typed side)`, owner);
+        }
+        // a sibling that spells out another reading of one token is a wrong answer in the accepted set
+        for (const a of amb) {
+          a.readings.slice(1).forEach((r) => {
+            const other = resolvedTokens(v, (x) => (x.at === a.at ? r : x.readings[0] as string[])).join(' ');
+            if (lits.some((l, k) => k !== i && l === other)) err('contraction-wrong', `${owner}: variant "${other}" spells out ${a.token} as "${r.join(' ')}", but the sentence needs "${(a.readings[0] as string[]).join(' ')}"`, owner);
+          });
+        }
+      }
+    });
+    for (const cid of new Set(constructionIds)) {
+      const rules = o.markers[cid];
+      if (!rules) continue;
+      variants.forEach((v) => {
+        const flatV = resolvedTokens(v).join(' ');
+        if (!rules.every((re) => re.test(flatV))) err('alt-bypass', `${owner}: "${v}" does not show ${cid} (accepted variants must use the target construction)`, owner);
+      });
+    }
+  };
+  for (const e of pack.examples) variantChecks(e.id, [e.en, ...e.altEn], e.constructionIds);
+  // transform steps move between neighbouring constructions on purpose (a question, a negative, "use let instead"), so only the contraction rules apply to them
+  for (const t of pack.transforms) t.steps.forEach((s, i) => variantChecks(`${t.id}[${i}]`, s.answers, []));
+  if (Object.keys(o.markers).length) {
+    for (const c of pack.constructions) if (!o.markers[c.id] && pack.examples.some((e) => e.constructionIds.includes(c.id))) warn('marker-missing', `construction ${c.id} has no marker (src/content/markers.ts)`, c.id);
+  }
+  // ladder supply: two different sentences at each easy difficulty, a third topic for stage 6 (H5, M8)
+  for (const c of pack.constructions) {
+    const xs = pack.examples.filter((e) => e.constructionIds.includes(c.id));
+    if (!xs.length) continue;
+    for (let d = 1; d <= 3 && o.minPerDifficulty > 0; d++) {
+      const n = xs.filter((e) => e.difficulty === d).length;
+      if (n < o.minPerDifficulty) err('difficulty-thin', `construction ${c.id}: ${n} example(s) at difficulty ${d}, needs ${o.minPerDifficulty}`, c.id);
+    }
+    const mid = new Set(xs.filter((e) => e.difficulty === 3 || e.difficulty === 4).map((e) => e.topic));
+    if (o.minTopicsMid > 0 && mid.size < o.minTopicsMid) err('topic-spread', `construction ${c.id}: examples of difficulty 3-4 cover ${mid.size} topic(s), needs ${o.minTopicsMid} (stage 6 asks for a topic outside the two used at stage 5)`, c.id);
   }
 
   // topic mix

@@ -101,8 +101,7 @@
    "en": "English is spoken here.",
    "ru": "Здесь говорят по-английски.",
    "altEn": [
-    "People speak English here.",
-    "We speak English here."
+    "Here, English is spoken."
    ],
    "blocks": [
     {
@@ -129,8 +128,7 @@
    "en": "My car was stolen last night.",
    "ru": "Мою машину угнали прошлой ночью.",
    "altEn": [
-    "Someone stole my car last night.",
-    "My car got stolen last night."
+    "Last night my car was stolen."
    ],
    "blocks": [
     {
@@ -225,8 +223,7 @@
    "en": "Thanksgiving is celebrated on the fourth Thursday of November.",
    "ru": "День благодарения отмечают в четвёртый четверг ноября.",
    "altEn": [
-    "Thanksgiving is celebrated on the fourth Thursday in November.",
-    "Americans celebrate Thanksgiving on the fourth Thursday of November."
+    "Thanksgiving is celebrated on the fourth Thursday in November."
    ],
    "blocks": [
     {
@@ -257,7 +254,6 @@
    "en": "All new employees are given a laptop on their first day.",
    "ru": "Всем новым сотрудникам выдают ноутбук в первый рабочий день.",
    "altEn": [
-    "All new employees get a laptop on their first day.",
     "A laptop is given to all new employees on their first day.",
     "New employees are given a laptop on their first day."
    ],
@@ -290,8 +286,7 @@
    "en": "Too many decisions are made by people who never use the product.",
    "ru": "Слишком много решений принимают люди, которые сами никогда не пользуются продуктом.",
    "altEn": [
-    "Too many decisions are made by people who have never used the product.",
-    "Too many decisions get made by people who never use the product."
+    "Too many decisions are made by people who have never used the product."
    ],
    "blocks": [
     {
@@ -322,7 +317,6 @@
    "en": "The room has been cleaned.",
    "ru": "Комнату уже убрали.",
    "altEn": [
-    "Someone has cleaned the room.",
     "The room has been cleaned already."
    ],
    "blocks": [
@@ -346,7 +340,6 @@
    "en": "The form can be downloaded online.",
    "ru": "Форму можно скачать в интернете.",
    "altEn": [
-    "You can download the form online.",
     "The form can be downloaded from the website."
    ],
    "blocks": [
@@ -374,7 +367,6 @@
    "en": "The files have been moved to a new folder.",
    "ru": "Файлы перенесли в новую папку.",
    "altEn": [
-    "Someone has moved the files to a new folder.",
     "The files have been transferred to a new folder."
    ],
    "blocks": [
@@ -402,7 +394,6 @@
    "en": "The trail has been closed because of the storm.",
    "ru": "Тропу закрыли из-за бури.",
    "altEn": [
-    "They have closed the trail because of the storm.",
     "The trail has been closed due to the storm."
    ],
    "blocks": [
@@ -430,8 +421,7 @@
    "en": "Your tax return must be filed by April 15th.",
    "ru": "Налоговую декларацию нужно подать до 15 апреля.",
    "altEn": [
-    "Your tax return has to be filed by April 15th.",
-    "You must file your tax return by April 15th."
+    "Your tax return has to be filed by April 15th."
    ],
    "blocks": [
     {
@@ -522,8 +512,7 @@
    "en": "I need to get my hair cut.",
    "ru": "Мне нужно подстричься.",
    "altEn": [
-    "I need to have my hair cut.",
-    "I need to get a haircut."
+    "I need to have my hair cut."
    ],
    "blocks": [
     {
@@ -636,8 +625,7 @@
    "ru": "В этом году налоги мне делал бухгалтер.",
    "altEn": [
     "This year I got my taxes done by an accountant.",
-    "I had my taxes done by an accountant this year.",
-    "This year an accountant did my taxes."
+    "I had my taxes done by an accountant this year."
    ],
    "blocks": [
     {
@@ -665,8 +653,7 @@
    "ru": "На прошлой неделе у меня украли телефон в метро.",
    "altEn": [
     "I had my phone stolen on the subway last week.",
-    "Last week I got my phone stolen on the subway.",
-    "My phone was stolen on the subway last week."
+    "Last week I got my phone stolen on the subway."
    ],
    "blocks": [
     {
@@ -725,7 +712,6 @@
    "en": "My mom let me stay up late.",
    "ru": "Мама разрешала мне не ложиться допоздна.",
    "altEn": [
-    "My mom allowed me to stay up late.",
     "My mother let me stay up late."
    ],
    "blocks": [
@@ -781,8 +767,7 @@
    "en": "My boss had me rewrite the report.",
    "ru": "Начальник велел мне переписать отчёт.",
    "altEn": [
-    "My boss made me rewrite the report.",
-    "My boss told me to rewrite the report."
+    "My boss made me rewrite the report."
    ],
    "blocks": [
     {
@@ -810,7 +795,8 @@
    "ru": "Дай мне знать, если тебе что-нибудь понадобится.",
    "altEn": [
     "Let me know if there's anything you need.",
-    "Let me know if you need something."
+    "Let me know if you need something.",
+    "Let me know if there is anything you need."
    ],
    "blocks": [
     {
@@ -929,8 +915,7 @@
    "en": "It is said that laughter is the best medicine.",
    "ru": "Говорят, что смех — лучшее лекарство.",
    "altEn": [
-    "Laughter is said to be the best medicine.",
-    "They say that laughter is the best medicine."
+    "Laughter is said to be the best medicine."
    ],
    "blocks": [
     {
@@ -957,8 +942,7 @@
    "en": "Our new manager is said to be very strict.",
    "ru": "Наш новый менеджер, говорят, очень строгий.",
    "altEn": [
-    "It is said that our new manager is very strict.",
-    "They say our new manager is very strict."
+    "It is said that our new manager is very strict."
    ],
    "blocks": [
     {
@@ -985,8 +969,7 @@
    "en": "New York is said to be the city that never sleeps.",
    "ru": "Нью-Йорк, говорят, это город, который никогда не спит.",
    "altEn": [
-    "It is said that New York is the city that never sleeps.",
-    "They say New York is the city that never sleeps."
+    "It is said that New York is the city that never sleeps."
    ],
    "blocks": [
     {
@@ -1013,8 +996,7 @@
    "en": "The company is said to be hiring dozens of engineers this year.",
    "ru": "Компания, говорят, нанимает десятки инженеров в этом году.",
    "altEn": [
-    "It is said that the company is hiring dozens of engineers this year.",
-    "They say the company is hiring dozens of engineers this year."
+    "It is said that the company is hiring dozens of engineers this year."
    ],
    "blocks": [
     {
@@ -1128,6 +1110,121 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "passive-simple.08",
+   "constructionIds": [
+    "passive-simple"
+   ],
+   "en": "The meeting was canceled.",
+   "ru": "Встречу отменили.",
+   "altEn": [
+    "The meeting was called off."
+   ],
+   "blocks": [
+    {
+     "en": "The meeting",
+     "ru": "встречу"
+    },
+    {
+     "en": "was canceled.",
+     "ru": "отменили"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "passive-perfect-modal.08",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "en": "The email has been sent.",
+   "ru": "Письмо отправлено.",
+   "altEn": [
+    "The email has been sent already."
+   ],
+   "blocks": [
+    {
+     "en": "The email",
+     "ru": "письмо"
+    },
+    {
+     "en": "has been sent.",
+     "ru": "отправлено"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
+  },
+  {
+   "id": "get-something-done.08",
+   "constructionIds": [
+    "get-something-done"
+   ],
+   "en": "I got my bike fixed.",
+   "ru": "Мне починили велосипед.",
+   "altEn": [
+    "I had my bike fixed."
+   ],
+   "blocks": [
+    {
+     "en": "I got",
+     "ru": "я устроил, чтобы"
+    },
+    {
+     "en": "my bike fixed.",
+     "ru": "велосипед починили"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "have-sb-do.08",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "en": "My parents never let me stay out past ten when I was a teenager.",
+   "ru": "Родители никогда не разрешали мне гулять после десяти, когда я был подростком.",
+   "altEn": [
+    "My parents never let me stay out after ten when I was a teenager."
+   ],
+   "blocks": [
+    {
+     "en": "My parents never let me stay out past ten",
+     "ru": "родители никогда не разрешали мне гулять после десяти"
+    },
+    {
+     "en": "when I was a teenager.",
+     "ru": "когда я был подростком"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "it-is-said-that.08",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "en": "It is said that carrots are good for your eyes.",
+   "ru": "Говорят, что морковь полезна для глаз.",
+   "altEn": [
+    "Carrots are said to be good for your eyes."
+   ],
+   "blocks": [
+    {
+     "en": "It is said that",
+     "ru": "говорят, что"
+    },
+    {
+     "en": "carrots are good for your eyes.",
+     "ru": "морковь полезна для глаз"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
   }
  ],
  "transforms": [
@@ -1225,6 +1322,103 @@
      "explainRu": "Haven't had my hair cut — полная конструкция в present perfect с for / in."
     }
    ]
+  },
+  {
+   "id": "passive-perfect-modal.t1",
+   "constructionIds": [
+    "passive-perfect-modal"
+   ],
+   "base": "The room has been cleaned.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что комната ещё НЕ убрана.",
+     "answers": [
+      "The room hasn't been cleaned.",
+      "The room has not been cleaned.",
+      "The room hasn't been cleaned yet.",
+      "The room has not been cleaned yet."
+     ],
+     "explainRu": "Отрицание: has not been + V3."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Комната уже убрана?»",
+     "answers": [
+      "Has the room been cleaned?",
+      "Has the room been cleaned yet?"
+     ],
+     "explainRu": "В вопросе has выходит вперёд."
+    },
+    {
+     "instructionRu": "Скажите: «Комнату можно убрать» (can).",
+     "answers": [
+      "The room can be cleaned.",
+      "The room can be cleaned now."
+     ],
+     "explainRu": "С модальным глаголом: can be + V3."
+    }
+   ]
+  },
+  {
+   "id": "have-sb-do.t1",
+   "constructionIds": [
+    "have-sb-do"
+   ],
+   "base": "My boss made me work late.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через let: «Начальник разрешил мне уйти пораньше» (leave early).",
+     "answers": [
+      "My boss let me leave early."
+     ],
+     "explainRu": "Let + человек + глагол без to."
+    },
+    {
+     "instructionRu": "Скажите, что он НЕ заставлял меня.",
+     "answers": [
+      "My boss didn't make me work late.",
+      "My boss did not make me work late."
+     ],
+     "explainRu": "Отрицание: didn't make me + V."
+    },
+    {
+     "instructionRu": "Скажите через had: «Начальник попросил меня переписать отчёт» (rewrite the report).",
+     "answers": [
+      "My boss had me rewrite the report."
+     ],
+     "explainRu": "Have + человек + глагол без to."
+    }
+   ]
+  },
+  {
+   "id": "it-is-said-that.t1",
+   "constructionIds": [
+    "it-is-said-that"
+   ],
+   "base": "It is said that the café is very good.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через is said to be.",
+     "answers": [
+      "The café is said to be very good."
+     ],
+     "explainRu": "Подлежащее выносится вперёд: X is said to be..."
+    },
+    {
+     "instructionRu": "Скажите через believed: «Считается, что...».",
+     "answers": [
+      "It is believed that the café is very good."
+     ],
+     "explainRu": "It is believed that + предложение."
+    },
+    {
+     "instructionRu": "Скажите в прошедшем: «Говорили, что кафе очень хорошее».",
+     "answers": [
+      "It was said that the café was very good.",
+      "It was said that the café is very good."
+     ],
+     "explainRu": "В прошедшем: it was said that."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1311,6 +1505,13 @@
    "ru": "Расскажите о легенде, примете или слухе, который известен в вашем городе или стране. Используйте It is said that... или ... is said to be.",
    "targets": [
     "it-is-said-that"
+   ]
+  },
+  {
+   "id": "passive-perfect-modal.s1",
+   "ru": "Расскажите, что уже сделано в вашем доме или на работе, а что ещё должно быть сделано. Что можно поручить только мастеру?",
+   "targets": [
+    "passive-perfect-modal"
    ]
   }
  ]

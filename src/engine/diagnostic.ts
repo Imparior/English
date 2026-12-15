@@ -2,7 +2,7 @@
 // Results are mapped to ladder start levels: owned constructions skip stages and go straight to checks.
 import { UNIT_MAX, UNIT_MIN } from '../content/types';
 import type { ContentIndex } from './content-index';
-import { EST_SECONDS } from './planner';
+import { EST_SECONDS, MAX_OPEN, SETTLED_LEVEL } from './planner';
 import { shuffled } from './rng';
 import type { Result, Rnd, Track } from './types';
 
@@ -28,8 +28,10 @@ export interface DiagnosticPlan {
 
 /** Start level of a probed construction: stages 1+2 / 3 / 4 (hinted) / 5 passed. */
 export const LEVEL_AFTER = { none: 0, read: 2, listen: 3, produceHint: 4, produce: 5 } as const;
-/** Start level cap for constructions of a probed unit that were not probed themselves. */
-export const UNPROBED_CAP = LEVEL_AFTER.read;
+/** Start level of the constructions of a probed unit that were not probed themselves: none. One easy probe says nothing about the other
+ * constructions of its unit (the audit's all-pass run opened 60 constructions against MAX_OPEN = 4 and nothing could unlock), so they are
+ * not introduced; they unlock in teaching order like any new construction, with their prerequisites settled and a free slot. */
+export const UNPROBED_CAP = 0;
 /** Difficulty probes aim at: typical, not trivial and not the hardest sentences. */
 export const PROBE_DIFFICULTY = 2;
 
@@ -86,8 +88,11 @@ export function shouldSkipProbe(probe: Probe, plan: Probe[], results: ProbeResul
 export interface UnitOutcome {
   unit: number;
   constructionId: string;
+  /** What the probes showed (0..5). */
   level: number;
   hintedProduce: boolean;
+  /** false when the level was measured but the construction is not started now: the open cap (MAX_OPEN unsettled constructions) was already used by earlier units. */
+  introduced?: boolean;
 }
 export interface DiagnosticOutcome {
   /** Only constructions with a start level above 0. */
@@ -97,7 +102,9 @@ export interface DiagnosticOutcome {
   skippedStages: number;
 }
 
-export function mapDiagnostic(content: ContentIndex, plan: Probe[], results: ProbeResult[]): DiagnosticOutcome {
+export function mapDiagnostic(content: ContentIndex, plan: Probe[], results: ProbeResult[], opts: { maxOpen?: number } = {}): DiagnosticOutcome {
+  const maxOpen = opts.maxOpen ?? MAX_OPEN;
+  let unsettled = 0;
   const byId = new Map(results.map((r) => [r.probeId, r]));
   const startLevels: Record<string, number> = {};
   const units: UnitOutcome[] = [];
@@ -124,12 +131,12 @@ export function mapDiagnostic(content: ContentIndex, plan: Probe[], results: Pro
       }
     }
     const probed = (ps[0] as Probe).constructionId;
-    units.push({ unit, constructionId: probed, level, hintedProduce: hinted });
-    if (level <= 0) continue;
-    for (const c of content.constructions.filter((x) => x.unit === unit)) {
-      const l = c.id === probed ? level : Math.min(level, UNPROBED_CAP);
-      if (l > 0) startLevels[c.id] = l;
-    }
+    // only the probed construction gets its level; a level below "settled" takes one of the open slots, so the earliest units get them first
+    const open = level > 0 && level < SETTLED_LEVEL;
+    const introduced = level > 0 && (!open || unsettled < maxOpen);
+    if (open && introduced) unsettled++;
+    units.push({ unit, constructionId: probed, level, hintedProduce: hinted, introduced });
+    if (introduced) startLevels[probed] = level;
   }
   return { startLevels, units, skippedStages: Object.values(startLevels).reduce((a, b) => a + b, 0) };
 }

@@ -95,7 +95,9 @@
    "altEn": [
     "I would rather stay home tonight.",
     "Tonight I'd rather stay home.",
-    "I'd rather stay at home tonight."
+    "I'd rather stay at home tonight.",
+    "Tonight I would rather stay home.",
+    "I would rather stay at home tonight."
    ],
    "blocks": [
     {
@@ -173,7 +175,9 @@
    "altEn": [
     "I would rather pay by card than carry cash.",
     "I'd rather pay with a card than carry cash.",
-    "I'd rather pay with my card than carry cash around."
+    "I'd rather pay with my card than carry cash around.",
+    "I would rather pay with a card than carry cash.",
+    "I would rather pay with my card than carry cash around."
    ],
    "blocks": [
     {
@@ -202,7 +206,9 @@
    "altEn": [
     "After work he'd rather play guitar than watch TV.",
     "He would rather play the guitar than watch TV after work.",
-    "After work he would rather play the guitar than watch TV."
+    "After work he would rather play the guitar than watch TV.",
+    "He would rather play guitar than watch TV after work.",
+    "After work he would rather play guitar than watch TV."
    ],
    "blocks": [
     {
@@ -231,7 +237,10 @@
    "altEn": [
     "Honestly, I would rather work for a small company than for a huge corporation.",
     "To be honest, I'd rather work for a small company than a huge corporation.",
-    "Honestly, I'd rather work at a small company than at a huge corporation."
+    "Honestly, I'd rather work at a small company than at a huge corporation.",
+    "Honestly, I would rather work for a small company than a huge corporation.",
+    "To be honest, I would rather work for a small company than a huge corporation.",
+    "Honestly, I would rather work at a small company than at a huge corporation."
    ],
    "blocks": [
     {
@@ -264,7 +273,9 @@
    "altEn": [
     "I would rather you sent me the final numbers before the meeting starts.",
     "I'd rather you sent me the final numbers before the meeting begins.",
-    "I'd rather you sent me the final figures before the meeting starts."
+    "I'd rather you sent me the final figures before the meeting starts.",
+    "I would rather you sent me the final numbers before the meeting begins.",
+    "I would rather you sent me the final figures before the meeting starts."
    ],
    "blocks": [
     {
@@ -318,7 +329,9 @@
    "altEn": [
     "We had better leave now.",
     "We'd better go now.",
-    "We'd better leave right now."
+    "We'd better leave right now.",
+    "We had better go now.",
+    "We had better leave right now."
    ],
    "blocks": [
     {
@@ -343,7 +356,9 @@
    "altEn": [
     "You had better take an umbrella.",
     "You'd better bring an umbrella.",
-    "You'd better take your umbrella."
+    "You'd better take your umbrella.",
+    "You had better bring an umbrella.",
+    "You had better take your umbrella."
    ],
    "blocks": [
     {
@@ -368,7 +383,9 @@
    "altEn": [
     "You had better not be late for the interview.",
     "You'd better not be late to the interview.",
-    "You'd better not be late for your interview."
+    "You'd better not be late for your interview.",
+    "You had better not be late to the interview.",
+    "You had better not be late for your interview."
    ],
    "blocks": [
     {
@@ -397,7 +414,10 @@
    "altEn": [
     "We had better call the client before he hears it from someone else.",
     "We'd better call the client before he hears about it from someone else.",
-    "We'd better call the client before someone else tells him."
+    "We'd better call the client before someone else tells him.",
+    "We had better call the client before he finds out from someone else.",
+    "We had better call the client before he hears about it from someone else.",
+    "We had better call the client before someone else tells him."
    ],
    "blocks": [
     {
@@ -430,7 +450,9 @@
    "altEn": [
     "You had better keep your receipt, or the store won't take it back.",
     "You'd better keep your receipt, otherwise the store won't take it back.",
-    "You'd better hold on to your receipt, or the store won't take it back."
+    "You'd better hold on to your receipt, or the store won't take it back.",
+    "You had better keep your receipt, otherwise the store won't take it back.",
+    "You had better hold on to your receipt, or the store won't take it back."
    ],
    "blocks": [
     {
@@ -875,7 +897,9 @@
    "altEn": [
     "It is time to go home.",
     "It's time to head home.",
-    "It's time to go back home."
+    "It's time to go back home.",
+    "It is time to head home.",
+    "It is time to go back home."
    ],
    "blocks": [
     {
@@ -900,7 +924,9 @@
    "altEn": [
     "It's time to take the trash out.",
     "It's time to take the garbage out.",
-    "It is time to take out the trash."
+    "It is time to take out the trash.",
+    "It is time to take the trash out.",
+    "It is time to take the garbage out."
    ],
    "blocks": [
     {
@@ -929,7 +955,9 @@
    "altEn": [
     "It is time to restring my guitar.",
     "It's time to put new strings on my guitar.",
-    "It's time to change the strings on my guitar."
+    "It's time to change the strings on my guitar.",
+    "It is time to put new strings on my guitar.",
+    "It is time to change the strings on my guitar."
    ],
    "blocks": [
     {
@@ -958,7 +986,9 @@
    "altEn": [
     "It is time to talk about next year's budget.",
     "It's time to discuss next year's budget.",
-    "It's time to discuss the budget for next year."
+    "It's time to discuss the budget for next year.",
+    "It is time to discuss next year's budget.",
+    "It is time to discuss the budget for next year."
    ],
    "blocks": [
     {
@@ -987,7 +1017,9 @@
    "altEn": [
     "It is time to renew your driver's license before the DMV gets busy.",
     "It's time to renew your driver's license before the DMV gets crowded.",
-    "It's time to renew your driver's license before the DMV gets packed."
+    "It's time to renew your driver's license before the DMV gets packed.",
+    "It is time to renew your driver's license before the DMV gets crowded.",
+    "It is time to renew your driver's license before the DMV gets packed."
    ],
    "blocks": [
     {
@@ -1020,7 +1052,9 @@
    "altEn": [
     "It's time to stop pretending burnout is just a personal weakness.",
     "It is time to stop pretending that burnout is only a personal weakness.",
-    "It's time to stop pretending that burnout is only a personal weakness."
+    "It's time to stop pretending that burnout is only a personal weakness.",
+    "It is time to stop pretending that burnout is just a personal weakness.",
+    "It is time to stop pretending burnout is just a personal weakness."
    ],
    "blocks": [
     {
@@ -1042,6 +1076,220 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "would-rather.08",
+   "constructionIds": [
+    "would-rather"
+   ],
+   "en": "I'd rather play chess.",
+   "ru": "Я лучше сыграю в шахматы.",
+   "altEn": [
+    "I would rather play chess."
+   ],
+   "blocks": [
+    {
+     "en": "I'd rather play",
+     "ru": "я лучше сыграю в"
+    },
+    {
+     "en": "chess.",
+     "ru": "шахматы"
+    }
+   ],
+   "topic": "hobby",
+   "difficulty": 1
+  },
+  {
+   "id": "had-better.07",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better wear a coat, because it's freezing outside.",
+   "ru": "Лучше надень пальто, на улице холодина.",
+   "altEn": [
+    "You'd better put on a coat, because it's freezing outside.",
+    "You had better wear a coat, because it is freezing outside.",
+    "You had better put on a coat, because it is freezing outside."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better wear a coat,",
+     "ru": "тебе лучше надеть пальто"
+    },
+    {
+     "en": "because it's freezing outside.",
+     "ru": "потому что на улице мороз"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "had-better.08",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "We'd better not wait too long.",
+   "ru": "Нам лучше не ждать слишком долго.",
+   "altEn": [
+    "We had better not wait too long."
+   ],
+   "blocks": [
+    {
+     "en": "We'd better not wait",
+     "ru": "нам лучше не ждать"
+    },
+    {
+     "en": "too long.",
+     "ru": "слишком долго"
+    }
+   ],
+   "topic": "opinion",
+   "difficulty": 2
+  },
+  {
+   "id": "had-better.09",
+   "constructionIds": [
+    "had-better"
+   ],
+   "en": "You'd better carry some cash, because not every food truck takes cards.",
+   "ru": "Лучше возьми немного наличных, потому что не все фудтраки принимают карты.",
+   "altEn": [
+    "You'd better bring some cash, because not every food truck takes cards.",
+    "You had better carry some cash, because not every food truck takes cards.",
+    "You had better bring some cash, because not every food truck takes cards."
+   ],
+   "blocks": [
+    {
+     "en": "You'd better carry some cash,",
+     "ru": "лучше возьми наличных"
+    },
+    {
+     "en": "because not every food truck takes cards.",
+     "ru": "потому что не все фудтраки принимают карты"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "should-ought-to.08",
+   "constructionIds": [
+    "should-ought-to"
+   ],
+   "en": "You should wash your hands before dinner.",
+   "ru": "Тебе стоит вымыть руки перед ужином.",
+   "altEn": [
+    "You ought to wash your hands before dinner."
+   ],
+   "blocks": [
+    {
+     "en": "You should wash your hands",
+     "ru": "тебе стоит вымыть руки"
+    },
+    {
+     "en": "before dinner.",
+     "ru": "перед ужином"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "why-dont-we.08",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we meet before lunch?",
+   "ru": "Почему бы нам не встретиться до обеда?",
+   "altEn": [
+    "Let's meet before lunch."
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we meet",
+     "ru": "почему бы нам не встретиться"
+    },
+    {
+     "en": "before lunch?",
+     "ru": "до обеда"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 2
+  },
+  {
+   "id": "why-dont-we.09",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "en": "Why don't we cook at home tonight and save some money?",
+   "ru": "Почему бы нам сегодня не приготовить дома и не сэкономить немного денег?",
+   "altEn": [
+    "Let's cook at home tonight and save some money."
+   ],
+   "blocks": [
+    {
+     "en": "Why don't we cook at home tonight",
+     "ru": "почему бы нам не приготовить дома сегодня"
+    },
+    {
+     "en": "and save some money?",
+     "ru": "и не сэкономить немного денег"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "its-time-to.07",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to start dinner, because everyone will be hungry soon.",
+   "ru": "Пора начинать готовить ужин, потому что скоро все проголодаются.",
+   "altEn": [
+    "It's time to start cooking dinner, because everyone will be hungry soon.",
+    "It is time to start dinner, because everyone will be hungry soon.",
+    "It is time to start cooking dinner, because everyone will be hungry soon."
+   ],
+   "blocks": [
+    {
+     "en": "It's time to start dinner,",
+     "ru": "пора начинать готовить ужин"
+    },
+    {
+     "en": "because everyone will be hungry soon.",
+     "ru": "потому что скоро все проголодаются"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "its-time-to.08",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "en": "It's time to start the meeting.",
+   "ru": "Пора начинать встречу.",
+   "altEn": [
+    "It is time to begin the meeting.",
+    "It is time to start the meeting."
+   ],
+   "blocks": [
+    {
+     "en": "It's time",
+     "ru": "пора"
+    },
+    {
+     "en": "to start the meeting.",
+     "ru": "начинать встречу"
+    }
+   ],
+   "topic": "work",
+   "difficulty": 1
   }
  ],
  "transforms": [
@@ -1073,7 +1321,8 @@
      "answers": [
       "I'd rather stay home tonight than go out.",
       "I would rather stay home tonight than go out.",
-      "I'd rather stay home than go out tonight."
+      "I'd rather stay home than go out tonight.",
+      "I would rather stay home than go out tonight."
      ],
      "explainRu": "Для сравнения ставим than и снова глагол без to: would rather A than B."
     }
@@ -1116,6 +1365,76 @@
       "You had better call your sister."
      ],
      "explainRu": "Had better — это уже предупреждение: если не позвонишь, будут проблемы. После него глагол без to."
+    }
+   ]
+  },
+  {
+   "id": "why-dont-we.t1",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "base": "Why don't we take a walk?",
+   "steps": [
+    {
+     "instructionRu": "Скажите то же через let's.",
+     "answers": [
+      "Let's take a walk.",
+      "Let us take a walk."
+     ],
+     "explainRu": "Let's + глагол без to — то же предложение."
+    },
+    {
+     "instructionRu": "Предложите НЕ идти: «давайте не пойдём гулять».",
+     "answers": [
+      "Let's not take a walk.",
+      "Let us not take a walk."
+     ],
+     "explainRu": "Отрицание: let's not + V."
+    },
+    {
+     "instructionRu": "Добавьте время: «после обеда» (after lunch).",
+     "answers": [
+      "Why don't we take a walk after lunch?",
+      "After lunch, why don't we take a walk?",
+      "Let's take a walk after lunch.",
+      "Let us take a walk after lunch."
+     ],
+     "explainRu": "Время ставим в конец или в начало."
+    }
+   ]
+  },
+  {
+   "id": "its-time-to.t1",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "base": "It's time to go.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что ещё НЕ пора.",
+     "answers": [
+      "It's not time to go.",
+      "It is not time to go.",
+      "It isn't time to go."
+     ],
+     "explainRu": "Отрицание: it's not time to + V."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Пора идти?»",
+     "answers": [
+      "Is it time to go?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд: Is it time to + V?"
+    },
+    {
+     "instructionRu": "Скажите: «Пора ужинать» (have dinner).",
+     "answers": [
+      "It's time to have dinner.",
+      "It is time to have dinner.",
+      "It's time to eat dinner.",
+      "It is time to eat dinner."
+     ],
+     "explainRu": "It's time to + глагол без изменений."
     }
    ]
   }
@@ -1197,6 +1516,20 @@
    "ru": "Вы планируете вечер с друзьями. Предложите несколько вариантов: куда пойти и что сделать вместе.",
    "targets": [
     "why-dont-we"
+   ]
+  },
+  {
+   "id": "had-better.s1",
+   "ru": "Дайте совет другу, который собирается в долгую поездку на машине: что ему лучше сделать до выезда и чего лучше не делать. Что бы вы проверили в первую очередь?",
+   "targets": [
+    "had-better"
+   ]
+  },
+  {
+   "id": "its-time-to.s1",
+   "ru": "Расскажите, что вам пора сделать в ближайшее время: дома, на работе или в жизни. Что давно пора было изменить?",
+   "targets": [
+    "its-time-to"
    ]
   }
  ]

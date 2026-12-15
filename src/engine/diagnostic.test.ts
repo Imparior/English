@@ -40,10 +40,10 @@ describe('diagnostic', () => {
     expect(lvl(4)).toBe(LEVEL_AFTER.produceHint);
     expect(lvl(5)).toBe(0);
     expect(lvl(6)).toBe(0);
-    // probed construction gets the level, its unit mates are capped
+    // only the probed construction gets its level; its unit mates are not introduced (M9)
     const u1 = content.constructions.filter((c) => c.unit === 1).map((c) => out.startLevels[c.id]);
-    expect(Math.max(...(u1 as number[]))).toBe(5);
-    expect(Math.min(...(u1 as number[]))).toBe(UNPROBED_CAP);
+    expect(u1.filter((x) => x !== undefined)).toEqual([5]);
+    expect(UNPROBED_CAP).toBe(0);
     expect(out.startLevels[content.constructions.find((c) => c.unit === 5)!.id]).toBeUndefined();
     expect(out.skippedStages).toBe(Object.values(out.startLevels).reduce((a, b) => a + b, 0));
   });

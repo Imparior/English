@@ -20,6 +20,9 @@ export type NotMeasuredCode =
   | 'no-pauses' // speech has no silent gap >= 200 ms
   | 'digital-silence' // background is exact zeros: noise-based ratios are unbounded
   | 'flat-contour' // contour varies too little for a correlation to mean anything
+  | 'stationary-signal' // flat, loud envelope for seconds (mains hum, fan, held tone): periodicity without modulation is not speech
+  | 'continuous-voicing' // a take of 10 s or more that is voiced over 90 % of the time: not human speech, no number is trusted
+  | 'no-syllables' // speech was found but no syllable nucleus was: a count of 0 would be a measurement of nothing
   | 'no-reference' // comparison needs a reference AnalysisResult
   | 'reference-unusable'; // reference has no speech / no contours
 

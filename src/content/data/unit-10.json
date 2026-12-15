@@ -605,7 +605,9 @@
    "ru": "Я хотел бы узнать, одобрил ли клиент бюджет.",
    "altEn": [
     "I'd like to know if the client has approved the budget.",
-    "Could you tell me whether the client has approved the budget?"
+    "Could you tell me whether the client has approved the budget?",
+    "I would like to know whether the client has approved the budget.",
+    "I would like to know if the client has approved the budget."
    ],
    "blocks": [
     {
@@ -697,7 +699,8 @@
    "ru": "Интересно, будет ли дождь завтра.",
    "altEn": [
     "I wonder whether it will rain tomorrow.",
-    "I wonder if it's going to rain tomorrow."
+    "I wonder if it's going to rain tomorrow.",
+    "I wonder if it is going to rain tomorrow."
    ],
    "blocks": [
     {
@@ -776,7 +779,8 @@
    "ru": "Я хотел спросить, не могли бы вы меня подвезти.",
    "altEn": [
     "I was wondering whether you could give me a ride.",
-    "I was wondering if you'd be able to give me a ride."
+    "I was wondering if you'd be able to give me a ride.",
+    "I was wondering if you would be able to give me a ride."
    ],
    "blocks": [
     {
@@ -897,7 +901,8 @@
    "ru": "Она пообещала позвонить мне сегодня вечером.",
    "altEn": [
     "She promised that she would call me tonight.",
-    "She promised she'd call me tonight."
+    "She promised she'd call me tonight.",
+    "She promised she would call me tonight."
    ],
    "blocks": [
     {
@@ -1093,6 +1098,152 @@
    ],
    "topic": "opinion",
    "difficulty": 5
+  },
+  {
+   "id": "say-tell.08",
+   "constructionIds": [
+    "say-tell"
+   ],
+   "en": "She told me she was running late.",
+   "ru": "Она сказала мне, что опаздывает.",
+   "altEn": [
+    "She said that she was running late."
+   ],
+   "blocks": [
+    {
+     "en": "She told me",
+     "ru": "она сказала мне"
+    },
+    {
+     "en": "she was running late.",
+     "ru": "что опаздывает"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "reported-questions.08",
+   "constructionIds": [
+    "reported-questions"
+   ],
+   "en": "He asked me where I had parked the car.",
+   "ru": "Он спросил меня, где я припарковал машину.",
+   "altEn": [
+    "He asked where I had parked the car."
+   ],
+   "blocks": [
+    {
+     "en": "He asked me",
+     "ru": "он спросил меня"
+    },
+    {
+     "en": "where I had parked the car.",
+     "ru": "где я припарковал машину"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "indirect-questions.08",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Do you know if the bakery on the corner is open on Sundays?",
+   "ru": "Вы не знаете, открыта ли пекарня на углу по воскресеньям?",
+   "altEn": [
+    "Could you tell me if the bakery on the corner is open on Sundays?"
+   ],
+   "blocks": [
+    {
+     "en": "Do you know if",
+     "ru": "вы не знаете,"
+    },
+    {
+     "en": "the bakery on the corner is open",
+     "ru": "открыта ли пекарня на углу"
+    },
+    {
+     "en": "on Sundays?",
+     "ru": "по воскресеньям"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 3
+  },
+  {
+   "id": "indirect-questions.09",
+   "constructionIds": [
+    "indirect-questions"
+   ],
+   "en": "Could you tell me whether this bus goes to the airport or only downtown?",
+   "ru": "Не подскажете, этот автобус идёт в аэропорт или только до центра?",
+   "altEn": [
+    "Do you know whether this bus goes to the airport or only downtown?"
+   ],
+   "blocks": [
+    {
+     "en": "Could you tell me",
+     "ru": "не подскажете"
+    },
+    {
+     "en": "whether this bus goes to the airport",
+     "ru": "идёт ли этот автобус в аэропорт"
+    },
+    {
+     "en": "or only downtown?",
+     "ru": "или только до центра"
+    }
+   ],
+   "topic": "usLife",
+   "difficulty": 3
+  },
+  {
+   "id": "i-wonder-if.08",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "en": "I wonder if the store is still open.",
+   "ru": "Интересно, магазин ещё открыт?",
+   "altEn": [
+    "I wonder whether the store is still open."
+   ],
+   "blocks": [
+    {
+     "en": "I wonder if",
+     "ru": "интересно,"
+    },
+    {
+     "en": "the store is still open.",
+     "ru": "магазин ещё открыт"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
+  },
+  {
+   "id": "reporting-verbs.08",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "en": "She apologized for being late.",
+   "ru": "Она извинилась за опоздание.",
+   "altEn": [
+    "She apologized for coming late."
+   ],
+   "blocks": [
+    {
+     "en": "She apologized",
+     "ru": "она извинилась"
+    },
+    {
+     "en": "for being late.",
+     "ru": "за опоздание"
+    }
+   ],
+   "topic": "daily",
+   "difficulty": 2
   }
  ],
  "transforms": [
@@ -1229,6 +1380,77 @@
      "explainRu": "Did исчезает, глагол остаётся в прошедшем: cost."
     }
    ]
+  },
+  {
+   "id": "i-wonder-if.t1",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "base": "I wonder if he is home.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через whether.",
+     "answers": [
+      "I wonder whether he is home.",
+      "I wonder whether he's home."
+     ],
+     "explainRu": "Whether можно использовать вместо if."
+    },
+    {
+     "instructionRu": "Скажите: «Интересно, где он».",
+     "answers": [
+      "I wonder where he is."
+     ],
+     "explainRu": "После wonder порядок слов прямой: where he is."
+    },
+    {
+     "instructionRu": "Скажите мягче: «Мне было интересно, дома ли он» (I was wondering).",
+     "answers": [
+      "I was wondering if he was home.",
+      "I was wondering whether he was home.",
+      "I was wondering if he is home.",
+      "I was wondering whether he is home."
+     ],
+     "explainRu": "I was wondering — более мягкий вариант."
+    }
+   ]
+  },
+  {
+   "id": "reporting-verbs.t1",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "base": "She promised to call me.",
+   "steps": [
+    {
+     "instructionRu": "Скажите: «Она призналась, что звонила мне» (admitted).",
+     "answers": [
+      "She admitted calling me.",
+      "She admitted that she called me.",
+      "She admitted that she had called me.",
+      "She admitted to calling me."
+     ],
+     "explainRu": "После admit — глагол с -ing или that-предложение."
+    },
+    {
+     "instructionRu": "Скажите: «Она отрицала, что звонила мне» (denied).",
+     "answers": [
+      "She denied calling me.",
+      "She denied that she called me.",
+      "She denied that she had called me."
+     ],
+     "explainRu": "После deny — глагол с -ing или that-предложение."
+    },
+    {
+     "instructionRu": "Скажите: «Она обещала, что позвонит мне» (that she would).",
+     "answers": [
+      "She promised that she would call me.",
+      "She promised she would call me.",
+      "She promised she'd call me."
+     ],
+     "explainRu": "После promise можно сказать that + would + глагол."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1315,6 +1537,13 @@
    "ru": "Расскажите о случае, когда кто-то что-то вам предложил, пообещал или признал. Используйте suggested, promised, admitted, denied.",
    "targets": [
     "reporting-verbs"
+   ]
+  },
+  {
+   "id": "indirect-questions.s1",
+   "ru": "Вы приехали в незнакомый город. Придумайте несколько вежливых вопросов прохожему: как пройти, когда работает музей, где можно поесть.",
+   "targets": [
+    "indirect-questions"
    ]
   }
  ]

@@ -90,3 +90,26 @@ describe('aggregate', () => {
     expect(a.days[0]).toMatchObject({ attempts: 2, sessions: 2 });
   });
 });
+
+describe('verification (AI vs template / self grading)', () => {
+  it('is empty for an empty log', () => {
+    expect(aggregate([], { now: T0 }).indicators.verification).toEqual({
+      n: 0, aiVerified: 0, templateOrSelf: 0, unverifiedShare: null, withAnswerText: 0, awaitingReview: 0,
+      verdicts: { correct: 0, acceptable: 0, incorrect: 0 }, flippedToPass: 0, flippedToFail: 0,
+    });
+  });
+  it('counts AI-graded vs template/self-graded answers and the review queue', () => {
+    const reviewed = att({ mode: 'B', phase: 'check', result: 0, graded: 'ai', id: 'r1', answerText: 'x', aiReview: { verdict: 'incorrect', reviewedAt: 1 }, preReview: { result: 2, graded: 'auto', errorTags: [] } });
+    const up = att({ mode: 'B', phase: 'check', result: 2, graded: 'ai', id: 'r2', answerText: 'y', aiReview: { verdict: 'acceptable', reviewedAt: 1 }, preReview: { result: 0, graded: 'self', errorTags: [] } });
+    const v = aggregate([
+      att({ mode: 'B', phase: 'check', result: 2, id: 'u1', answerText: 'a' }), att({ mode: 'B', phase: 'check', result: 1, graded: 'self', id: 'u2', answerText: 'b' }),
+      att({ mode: 'B', phase: 'practice', result: 2 }), att({ mode: 'A', phase: 'learn', result: 2, graded: 'self' }), reviewed, up,
+    ], { now: T0 }).indicators.verification;
+    expect(v).toMatchObject({ n: 5, aiVerified: 2, templateOrSelf: 3, unverifiedShare: 0.6, withAnswerText: 4, awaitingReview: 2, verdicts: { correct: 0, acceptable: 1, incorrect: 1 }, flippedToPass: 1, flippedToFail: 1 });
+  });
+  it('reviewed attempts count as graded ai in totals and drive accuracy with the AI result', () => {
+    const a = aggregate([att({ mode: 'B', phase: 'check', result: 0, graded: 'ai', aiReview: { verdict: 'incorrect', reviewedAt: 1 } }), att({ mode: 'B', phase: 'check', result: 2 })], { now: T0 });
+    expect(a.totals.graded).toEqual({ auto: 1, self: 0, ai: 1 });
+    expect(a.indicators.active).toMatchObject({ n: 2, pass: 1, accuracy: 0.5 });
+  });
+});
