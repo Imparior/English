@@ -1,38 +1,18 @@
-// IndexedDB wrapper. Schema is versioned; add migrations in `upgrade`.
+// Recordings store (blobs). Schema version and migrations: backend.ts; IndexedDB connection: idb.ts.
+import { defaultBackend } from './idb';
+
 export interface RecordingMeta {
   id: string; ts: number; durationMs: number; mime: string; size: number; label: string;
 }
 export interface RecordingRow extends RecordingMeta { blob: Blob }
 
-const DB_NAME = 'english-trainer';
-const DB_VERSION = 1;
+const tx = <T>(mode: 'r' | 'rw', fn: (t: import('./backend').Tx) => Promise<T>) => defaultBackend.tx(['recordings'], mode, fn);
 
-function open(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains('recordings')) db.createObjectStore('recordings', { keyPath: 'id' });
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  const db = await open();
-  return new Promise<T>((resolve, reject) => {
-    const r = fn(db.transaction('recordings', mode).objectStore('recordings'));
-    r.onsuccess = () => { resolve(r.result); db.close(); };
-    r.onerror = () => { reject(r.error); db.close(); };
-  });
-}
-
-export const saveRecording = (row: RecordingRow) => tx('readwrite', (s) => s.put(row)).then(() => undefined);
-export const getRecording = (id: string) => tx<RecordingRow | undefined>('readonly', (s) => s.get(id));
-export const deleteRecording = (id: string) => tx('readwrite', (s) => s.delete(id)).then(() => undefined);
+export const saveRecording = (row: RecordingRow) => tx('rw', (t) => t.put('recordings', row));
+export const getRecording = (id: string) => tx('r', (t) => t.get<RecordingRow>('recordings', id));
+export const deleteRecording = (id: string) => tx('rw', (t) => t.delete('recordings', id));
 export async function listRecordings(): Promise<RecordingRow[]> {
-  const all = await tx<RecordingRow[]>('readonly', (s) => s.getAll());
+  const all = await tx('r', (t) => t.getAll<RecordingRow>('recordings'));
   return all.sort((a, b) => b.ts - a.ts);
 }
 
