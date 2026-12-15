@@ -7,7 +7,7 @@ export const secs = (ms: number) => fmtNum(ms / 1000, 1);
 export const kb = (bytes: number) => (bytes >= 1_000_000 ? `${fmtNum(bytes / 1_000_000, 1)} МБ` : `${Math.max(1, Math.round(bytes / 1000))} КБ`);
 
 export const REASON_RU: Record<string, string> = {
-  empty: 'запись пустая', 'too-short': 'запись слишком короткая', 'no-speech': 'речь не найдена', 'no-silence': 'нет тишины, чтобы измерить шум',
+  empty: 'запись пустая', 'too-short': 'запись слишком короткая', 'no-speech': 'речь не найдена', 'stationary-signal': 'ровный гул без речи', 'continuous-voicing': 'звук без пауз, это не речь', 'no-syllables': 'слоги не найдены', 'no-silence': 'нет тишины, чтобы измерить шум',
   'too-few-voiced': 'слишком мало звонкой речи', 'too-few-syllables': 'меньше трёх слогов', 'no-pauses': 'пауз нет', 'no-reference': 'нет эталона',
   'reference-unusable': 'в эталоне не найдена речь', 'digital-silence': 'фон — полная цифровая тишина', 'flat-contour': 'мелодия почти ровная, сравнивать форму нечего',
 };

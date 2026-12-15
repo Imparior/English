@@ -180,12 +180,17 @@ describe('session runner', () => {
   });
 
   it('a device with no English voice gets no listening task E (M10)', () => {
-    const withE = startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1) });
-    expect(withE.queue.some((t) => t.mode === 'E')).toBe(true); // the fixture plan has listening tasks
-    const noE = startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1), caps: { listening: false } });
+    // A learner who is at stage 3 (listening) with one construction: that is the only place a listening task comes from.
+    const first = [...learner.skills ? Object.keys(learner.progress) : []][0]!;
+    const atListening: LearnerState = { ...learner, progress: { ...learner.progress, [first]: { ...learner.progress[first]!, level: 2, startLevel: 1 } } };
+    const plan = (rnd: () => number, caps?: { listening: boolean }) => startSession({ content, learner: atListening, minutes: 60, now: T0, rnd, caps });
+    const seed = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].find((n) => plan(mulberry32(n)).queue.some((t) => t.mode === 'E'));
+    expect(seed, 'some seed plans a listening task').toBeDefined();
+    const withE = plan(mulberry32(seed!));
+    const noE = plan(mulberry32(seed!), { listening: false });
     expect(noE.queue.some((t) => t.mode === 'E')).toBe(false);
     expect(noE.queue.length).toBe(withE.queue.filter((t) => t.mode !== 'E').length);
-    expect(startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1), caps: { listening: true } }).queue).toEqual(withE.queue);
+    expect(plan(mulberry32(seed!), { listening: true }).queue).toEqual(withE.queue);
   });
 
   it('a whole session: every task becomes a full attempt, the learner state advances, the wrap-up is added once, it finishes', () => {
