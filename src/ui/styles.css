@@ -11,3 +11,11 @@ header { display:flex; align-items:center; gap:8px; } h1 { font-size:22px; margi
 .row { display:flex; gap:8px; flex-wrap:wrap; } .timer { font-size:48px; text-align:center; font-variant-numeric:tabular-nums; }
 audio { width:100%; } .err { color:#e88; } .saved { background:var(--card); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; }
 @media (prefers-reduced-motion: no-preference) { .tile { transition: transform .15s; } .tile:active { transform: scale(.98); } }
+.field { display:flex; flex-direction:column; gap:4px; color:var(--dim); font-size:13px; }
+select { min-height:44px; padding:8px 12px; border:0; border-radius:14px; background:var(--card); color:var(--fg); font:16px/1.4 system-ui,-apple-system,sans-serif; }
+.lab { display:flex; flex-direction:column; gap:4px; }
+.kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--card); } .kv b { font-weight:600; font-variant-numeric:tabular-nums; text-align:right; }
+.flags { margin:0; padding:10px 12px 10px 28px; background:var(--card); border-radius:14px; color:var(--accent); } .nm { margin:0; padding-left:20px; color:var(--dim); font-size:14px; }
+.plot { width:100%; height:auto; background:var(--card); border-radius:14px; }
+.plot .seg { fill:var(--fg); opacity:.06; } .plot .energy { fill:var(--dim); opacity:.45; } .plot .f0 { fill:var(--accent); }
+.plot .syl { stroke:var(--fg); stroke-width:2; } .plot .axis { fill:var(--dim); font-size:10px; }

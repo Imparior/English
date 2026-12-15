@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Record as RecordScreen } from './Record';
 import { Storage } from './Storage';
+import { VoiceLab } from './VoiceLab';
 
-type Screen = 'home' | 'record' | 'storage';
+type Screen = 'home' | 'record' | 'storage' | 'lab';
 
 const SOON = ['Продолжить обучение', 'Сегодняшняя тренировка', 'Повторение', 'Разговорная практика', 'Мои слабые места', 'Статистика', 'Библиотека изученного'];
 
@@ -18,10 +19,12 @@ export function App() {
 
   if (screen === 'record') return <RecordScreen onBack={() => history.back()} />;
   if (screen === 'storage') return <Storage onBack={() => history.back()} />;
+  if (screen === 'lab') return <VoiceLab onBack={() => history.back()} />;
   return (
     <main>
       <h1>English Trainer</h1>
       <button className="tile primary" onClick={() => go('record')}>Запись голоса</button>
+      <button className="tile" onClick={() => go('lab')}>Лаборатория голоса</button>
       {SOON.map((s) => <button key={s} className="tile" disabled>{s}<small>скоро</small></button>)}
       <button className="tile" onClick={() => go('storage')}>Хранилище</button>
     </main>
