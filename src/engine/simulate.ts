@@ -141,6 +141,10 @@ export interface SimResult {
   levelSum: number;
   maxOpen: number;
   skips: number;
+  /** Ladder tasks (kind `new`, phase `check`) whose attempt did not count for the ladder (decision `ignored`) although the construction was still at the planned stage. A sound planner serves none: audit H5 served 14 of 14. */
+  ladderIgnored: { day: number; constructionId: string; stage: number; mode: string; topic?: string }[];
+  /** Longest run of sessions in which a construction was served ladder tasks and its level did not change. */
+  maxStuck: { constructionId: string; level: number; sessions: number };
 }
 
 export interface SimOptions {
@@ -169,8 +173,9 @@ export function simulate(o: SimOptions): SimResult {
   const attemptNo: Record<string, number> = {};
   const res: SimResult = {
     profile: o.profile.name, seed: o.seed, log, state, sessions: [], days: [], unlocks: [], violations: [], reviews: 0, weakTasks: 0,
-    lapses: 0, introduced: 0, owned: 0, levelSum: 0, maxOpen: 0, skips: 0,
+    lapses: 0, introduced: 0, owned: 0, levelSum: 0, maxOpen: 0, skips: 0, ladderIgnored: [], maxStuck: { constructionId: '', level: 0, sessions: 0 },
   };
+  const stuck = new Map<string, { level: number; sessions: number }>();
 
   for (let day = 0; day < days; day++) {
     if (o.offDays?.includes(day)) continue;
@@ -217,8 +222,11 @@ export function simulate(o: SimOptions): SimResult {
         ...(ex ? { topic: ex.topic } : {}),
       };
       const before = state.skills[skillKey(a.constructionId, a.track)];
+      const levelBefore = state.progress[t.constructionId]?.level ?? 0;
       const out = applyAttempt(state, a);
       state = out.state;
+      // a second planned task of a stage the first one just finished is obsolete, not a defect: only count tasks that were still timely
+      if (t.kind === 'new' && t.phase === 'check' && out.decision === 'ignored' && levelBefore === t.stage - 1) res.ladderIgnored.push({ day, constructionId: a.constructionId, stage: t.stage, mode: t.mode, ...(a.topic ? { topic: a.topic } : {}) });
       log.push(a);
       sessionAttempts.push(a);
       if (out.srs) {
@@ -241,6 +249,14 @@ export function simulate(o: SimOptions): SimResult {
 
     res.reviews += session.queue.filter((t) => t.kind === 'review').length;
     res.weakTasks += session.queue.filter((t) => t.kind === 'weak').length;
+    // stuck check: constructions served ladder tasks today whose level is the same as at the end of their previous served day
+    for (const cid of new Set(session.queue.filter((t) => t.kind === 'new' && t.phase === 'check').map((t) => t.constructionId))) {
+      const level = state.progress[cid]?.level ?? 0;
+      const prev = stuck.get(cid);
+      const cur = prev && prev.level === level ? { level, sessions: prev.sessions + 1 } : { level, sessions: 1 };
+      stuck.set(cid, cur);
+      if (cur.sessions > res.maxStuck.sessions) res.maxStuck = { constructionId: cid, level, sessions: cur.sessions };
+    }
     const ps = Object.values(state.progress);
     res.days.push({
       day, tasks: session.queue.length, reviews: session.queue.filter((t) => t.kind === 'review').length,
