@@ -5,6 +5,7 @@ import { type Attempt, type ContentIndex, type LearnerState, emptyLearner, index
 import { type DiagnosticRecord, type Settings, type StoredSession, DB_STALE_EVENT, DEFAULT_SETTINGS, repos } from '../storage';
 import { CrashScreen } from './ErrorBoundary';
 import { abandon as abandonSession, startSession } from '../session';
+import { deviceEnglishVoice } from '../voice';
 import { applyMotion, applyTheme } from './theme';
 
 export interface AppData {
@@ -89,7 +90,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const now = Date.now();
       const old = live.current.sessions.find((s) => s.status === 'active');
       if (old) { const a = abandonSession(old, now); await repos.sessions.put(a); upsertSession(a); }
-      const s = startSession({ content, learner: live.current.learner, minutes, now, rnd: mulberry32(now) });
+      const s = startSession({ content, learner: live.current.learner, minutes, now, rnd: mulberry32(now), caps: { listening: deviceEnglishVoice() !== 'no' } });
       await repos.sessions.put(s);
       upsertSession(s);
       return s;

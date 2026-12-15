@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { applyAttempt, mulberry32, stageOf } from '../../../engine';
 import { type Outcome, singleFlight, currentIsRecorded, currentTask, finishNow, inDays, mmss, moveNext, recordTask, remainingSeconds, resolveTask, toAttempt } from '../../../session';
 import type { StoredSession, TaskResult } from '../../../storage';
+import { deviceEnglishVoice } from '../../../voice';
 import { useApp } from '../../app-data';
 import { Block, BlockBody, Button, Buttons, Dialog, Hint, SessionBar, TopBack } from '../../components';
 import { navigate, useBackGuard, useNav, useRoute } from '../../router';
@@ -46,7 +47,7 @@ export function TaskScreen({ mode }: { mode: string }) {
   useEffect(() => { setDirty(false); savedTask.current = null; latest.current = null; saveFlight.current.reset(); advanceFlight.current.reset(); pending.current = null; setBusy(false); setSaveError(null); }, [task?.id]);
 
   const goNext = useCallback(async (s: StoredSession, learner: typeof app.learner, attempts: typeof app.attempts) => {
-    const moved = moveNext({ session: s, now: Date.now(), content: app.content, learner, attempts, rnd: mulberry32(Date.now()) });
+    const moved = moveNext({ session: s, now: Date.now(), content: app.content, learner, attempts, rnd: mulberry32(Date.now()), caps: { listening: deviceEnglishVoice() !== 'no' } });
     leaving.current = moved.status !== 'active';
     await app.saveSession(moved);
     const t = currentTask(moved);

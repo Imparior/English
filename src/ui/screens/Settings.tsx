@@ -41,8 +41,7 @@ export function Settings() {
         <Block head="ОЗВУЧКА">
           <BlockBody tight>
             <span className="sec">Голос</span>
-            <Segmented items={[{ value: 'neural', label: 'Нейронный' }, { value: 'system', label: 'Системный' }]} value={s.ttsVoice} onChange={(v) => void app.patchSettings({ ttsVoice: v })} label="Голос" name="voice" />
-            <p className="meta">Нейронный голос появится вместе с готовой озвучкой фраз. Пока всегда играет системный.</p>
+            <p className="meta" data-testid="voice-note">Системный голос устройства. Нейронный голос: скоро, пока его нет.</p>
             <span className="sec">Скорость фраз</span>
             <SpeedPicker rate={s.ttsRate} onChange={(r) => void app.patchSettings({ ttsRate: r })} />
             <div className="btns">
@@ -57,7 +56,7 @@ export function Settings() {
             <Segmented items={MINUTE_ITEMS} value={String(s.defaultMinutes)} onChange={(v) => void app.patchSettings({ defaultMinutes: v === 'unlimited' ? 'unlimited' : (Number(v) as 5) })} label="Время по умолчанию" name="defmin" />
           </BlockBody>
           <Rows>
-            <Row title="Показывать текст при аудировании" sub="Сразу, без прослушивания" sw={s.showListeningText} onClick={() => void app.patchSettings({ showListeningText: !s.showListeningText })} />
+            <Row title="Показывать текст при аудировании" sub="Сразу, без прослушивания. Считается подсказкой" sw={s.showListeningText} onClick={() => void app.patchSettings({ showListeningText: !s.showListeningText })} />
             <Row title="Пройти диагностику заново" sub={d && !d.partial && !d.skipped ? `Последняя: ${shortDate(d.at)}` : d?.skipped ? 'Пропущена' : 'Ещё не проходил'} onClick={() => go('diag')} />
           </Rows>
         </Block>

@@ -2,11 +2,12 @@
 import { useState } from 'react';
 import type { HintUse } from '../../../engine';
 import { FAST_MS, evaluateBlocks } from '../../../session';
+import { deviceEnglishVoice } from '../../../voice';
 import { Block, BlockBody, BigPlay, Button, ConstructionCard, Foot, Hint, MeaningBlocks, ModeHead, SpeedPicker, TaskCard, TaskLayout, Verdict, AnswerLine } from '../../components';
 import { MODE_META, stageName, useSpeech, useTaskClock } from './shared';
 import type { SaveInfo, TrainerProps } from './types';
 
-export function TrainerE({ rt, settings, queue, save, next, busy }: TrainerProps) {
+export function TrainerE({ rt, settings, queue, save, next, skip, busy }: TrainerProps) {
   const { example, construction: c } = rt;
   const ex = example!;
   const clock = useTaskClock();
@@ -15,20 +16,27 @@ export function TrainerE({ rt, settings, queue, save, next, busy }: TrainerProps
   const [plays, setPlays] = useState(0);
   const [slow, setSlow] = useState(false);
   const [revealed, setRevealed] = useState(settings.showListeningText);
+  // the English text was on screen while he listened (shown before the first play, or the "show the text at once" setting): that is a hint, not listening
+  const [textShown, setTextShown] = useState(settings.showListeningText);
+  const noVoice = !speech.available || deviceEnglishVoice() === 'no';
   const [marked, setMarked] = useState<Set<number>>(new Set());
   const [done, setDone] = useState<{ result: number; info: SaveInfo } | null>(null);
 
   async function play() {
     clock.markInput();
     if (speech.playing) { speech.stop(); return; }
+    if (!speech.available) return;
     if (rate < 0.9) setSlow(true);
     setPlays((n) => n + 1);
     await speech.speak(ex.en, rate);
   }
   async function finish() {
     const t = clock.take();
-    const hintsUsed: HintUse[] = slow ? [{ kind: 'slow-playback', text: `rate ${rate}` }] : [];
-    const o = evaluateBlocks(ex, [...marked], { hintsUsed, latencyMs: t.latencyMs, durationMs: t.durationMs, fastMs: FAST_MS.E });
+    const hintsUsed: HintUse[] = [
+      ...(slow ? [{ kind: 'slow-playback', text: `rate ${rate}` }] : []),
+      ...(textShown ? [{ kind: 'text-shown', text: plays === 0 ? 'shown before the first play' : 'shown while listening' }] : []),
+    ];
+    const o = { ...evaluateBlocks(ex, [...marked], { hintsUsed, latencyMs: t.latencyMs, durationMs: t.durationMs, fastMs: FAST_MS.E }), plays, textShown };
     setDone({ result: o.result, info: await save(o) });
   }
   const toggle = (i: number) => setMarked((m) => { const n = new Set(m); if (n.has(i)) n.delete(i); else n.add(i); return n; });
@@ -45,7 +53,7 @@ export function TrainerE({ rt, settings, queue, save, next, busy }: TrainerProps
       {!revealed
         ? <p className="meta" style={{ textAlign: 'center' }}>Текст скрыт. Сначала послушай.</p>
         : <MeaningBlocks blocks={ex.blocks} marked={marked} onToggle={review ? undefined : toggle} showRu={review ? 'all' : 'marked'} disabled={review} />}
-      {!speech.available && !revealed && <Hint icon="info">Без озвучки удобнее сразу открыть текст.</Hint>}
+      {noVoice && !revealed && <Hint icon="info">На устройстве нет английского голоса: послушать фразу не получится. Это задание можно пропустить, текст без слуха засчитывается как подсказка.</Hint>}
     </TaskCard>
   );
   let b;
@@ -62,10 +70,10 @@ export function TrainerE({ rt, settings, queue, save, next, busy }: TrainerProps
       </>
     );
   } else {
-    b = <Block head="СКОРОСТЬ"><BlockBody tight><p className="sec">0,6–1,15 от обычной. Высота голоса не меняется. Замедление ниже 0,9 отмечается как подсказка.</p></BlockBody></Block>;
+    b = <Block head="СКОРОСТЬ"><BlockBody tight><p className="sec">0,6–1,15 от обычной. Высота голоса не меняется. Замедление ниже 0,9 и текст, открытый до прослушивания, отмечаются как подсказка.</p></BlockBody></Block>;
   }
   const foot = done ? <Foot><Button kind="p" data-testid="next" disabled={busy} onClick={() => void next()}>Дальше</Button></Foot>
-    : !revealed ? <Foot><Button kind="p" data-testid="reveal" onClick={() => { clock.markInput(); setRevealed(true); }}>Показать текст</Button></Foot>
+    : !revealed ? <Foot>{noVoice && skip && <Button data-testid="skip" disabled={busy} onClick={() => void skip()}>Пропустить</Button>}<Button kind="p" data-testid="reveal" onClick={() => { clock.markInput(); setRevealed(true); if (plays === 0) setTextShown(true); }}>Показать текст</Button></Foot>
       : marked.size === 0
         ? <Foot><Button kind="p" data-testid="done" disabled={busy} onClick={() => void finish()}>Всё расслышал</Button></Foot>
         : <Foot><Button kind="p" data-testid="done" disabled={busy} onClick={() => void finish()}>Готово</Button></Foot>;

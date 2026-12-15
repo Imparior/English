@@ -5,6 +5,7 @@ import {
   answerFields, autoResult, checkAnswer, gradeComprehension, makeAttemptId, sanitizeTags,
 } from '../engine';
 import type { Example } from '../content';
+import type { ListeningFacts } from '../storage';
 import { inDays } from './format';
 import { FAST_MS, type ResolvedTask } from './task';
 
@@ -25,6 +26,9 @@ export interface Outcome {
   promptEn?: string;
   /** Voice tasks (F, G, H): the saved recording. */
   recordingId?: string;
+  /** Listening (E): number of plays and whether the text was shown while listening. */
+  plays?: number;
+  textShown?: boolean;
   latencyMs: number;
   durationMs: number;
 }
@@ -38,9 +42,9 @@ export interface AttemptCtx {
   attemptNo: number;
 }
 
-export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt {
+export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt & ListeningFacts {
   const { task, example } = rt;
-  const a: Attempt = {
+  const a: Attempt & ListeningFacts = {
     id: makeAttemptId(c.ts, c.sessionId, c.counter), ts: c.ts, sessionId: c.sessionId, constructionId: task.constructionId,
     mode: task.mode, track: task.track, phase: task.phase, hints: o.hintsUsed.length, result: o.result, graded: o.graded,
     errorTags: sanitizeTags(o.errorTags), latencyMs: Math.max(0, Math.round(o.latencyMs)), durationMs: Math.max(0, Math.round(o.durationMs)),
@@ -51,6 +55,8 @@ export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt 
   if (o.promptRu !== undefined) a.promptRu = o.promptRu;
   if (o.promptEn !== undefined) a.promptEn = o.promptEn;
   if (o.recordingId !== undefined) a.recordingId = o.recordingId;
+  if (o.plays !== undefined) a.plays = Math.max(0, Math.min(1000, Math.round(o.plays)));
+  if (o.textShown !== undefined) a.textShown = o.textShown;
   if (o.answerText !== undefined) a.answerText = o.answerText;
   if (o.acceptedSnapshot) a.acceptedSnapshot = o.acceptedSnapshot;
   if (o.autoVerdict) a.autoVerdict = o.autoVerdict;

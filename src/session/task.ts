@@ -4,7 +4,9 @@ import { type ContentIndex, type Mode, type Task, mulberry32 } from '../engine';
 
 /** Modes the app can play: all eight (voice F, G, H since stage 8). */
 export const PLAYABLE_MODES: readonly Mode[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-export const isPlayable = (m: Mode) => PLAYABLE_MODES.includes(m);
+/** What this device can do. A device with no English voice cannot play the listening task E (M10). */
+export interface DeviceCaps { listening: boolean }
+export const isPlayable = (m: Mode, caps?: DeviceCaps) => PLAYABLE_MODES.includes(m) && !(m === 'E' && caps?.listening === false);
 
 export interface ResolvedTask {
   task: Task;

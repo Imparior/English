@@ -6,7 +6,7 @@ import {
   AI_VERDICTS, type AiReview, type Attempt, type AttemptStep, type ConstructionProgress, type HintUse, MAX_ACCEPTED_SNAPSHOT, MAX_ANSWER_CHARS, MAX_IDX, MAX_REVIEW_TEXT,
   MAX_VARIANT_CHARS, MODES, type Phase, type PreReview, SHARES, type SkillState, TRACKS, TRACK_OF_MODE, type Result, type Task, sanitizeTags,
 } from '../engine';
-import type { DiagnosticAnswer, DiagnosticRecord, Settings, StoredSession, TaskResult } from './types';
+import type { DiagnosticAnswer, DiagnosticRecord, ListeningFacts, Settings, StoredSession, TaskResult } from './types';
 import type { RecordingMeta } from './db';
 
 export type Rec = Record<string, unknown>;
@@ -88,7 +88,7 @@ function preReview(v: unknown): PreReview | undefined {
   return { result: v.result as Result, graded: v.graded, errorTags: Array.isArray(v.errorTags) ? sanitizeTags(v.errorTags) : [] };
 }
 
-export function attemptRow(r: Rec): Attempt | null {
+export function attemptRow(r: Rec): (Attempt & ListeningFacts) | null {
   if (!id(r.id) || !ts(r.ts) || !id(r.sessionId) || !id(r.constructionId)) return null;
   if (!oneOf(MODES, r.mode) || !oneOf(TRACKS, r.track) || TRACK_OF_MODE[r.mode] !== r.track || !oneOf(PHASES, r.phase)) return null;
   if (!int(r.result, 0, 3) || !oneOf(GRADED, r.graded)) return null;
@@ -103,9 +103,10 @@ export function attemptRow(r: Rec): Attempt | null {
   if (r.topic !== undefined && !oneOf(TOPICS, r.topic)) return null;
   if (r.autoVerdict !== undefined && !oneOf(VERDICTS, r.autoVerdict)) return null;
   if (r.selfGrade !== undefined && !int(r.selfGrade, 0, 3)) return null;
+  if ((r.plays !== undefined && !int(r.plays, 0, 1000)) || (r.textShown !== undefined && typeof r.textShown !== 'boolean')) return null;
   const ai = r.aiReview === undefined ? undefined : aiReview(r.aiReview);
   const pre = r.preReview === undefined ? undefined : preReview(r.preReview);
-  const out: Attempt = {
+  const out: Attempt & ListeningFacts = {
     id: r.id, ts: r.ts, sessionId: r.sessionId, constructionId: r.constructionId, mode: r.mode, track: r.track, phase: r.phase, hints: r.hints, result: r.result as Result,
     graded: r.graded, errorTags: sanitizeTags(r.errorTags), latencyMs: r.latencyMs, durationMs: r.durationMs, difficulty: r.difficulty as Attempt['difficulty'], attemptNo: r.attemptNo,
   };
@@ -122,6 +123,8 @@ export function attemptRow(r: Rec): Attempt | null {
   if (unclear !== undefined) out.unclearBlocks = unclear as string[];
   if (r.selfGrade !== undefined) out.selfGrade = r.selfGrade as Result;
   if (hu !== undefined) out.hintsUsed = hu as HintUse[];
+  if (r.plays !== undefined) out.plays = r.plays as number;
+  if (r.textShown !== undefined) out.textShown = r.textShown as boolean;
   if (ai) out.aiReview = ai;
   if (pre) out.preReview = pre;
   return out;

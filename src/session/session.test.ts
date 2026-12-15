@@ -92,6 +92,15 @@ describe('answer record', () => {
     });
     expect(a.errorTags).toEqual(['tense']); // only tags of the fixed list
   });
+  it('listening (E) saves plays and whether the text was shown; shown text is a hint (M10)', () => {
+    const task = { ...rt.task, mode: 'E' as const, track: 'listen' as const, phase: 'check' as const };
+    const e = evaluateBlocks(ex, [], { hintsUsed: [{ kind: 'text-shown', text: 'shown before the first play' }], latencyMs: 1000, durationMs: 4000, fastMs: 6000 });
+    const a = toAttempt({ ...rt, task }, { ...e, plays: 2, textShown: true }, { sessionId: 's1', counter: 0, ts: T0, attemptNo: 1 });
+    expect(a).toMatchObject({ mode: 'E', plays: 2, textShown: true, hints: 1, hintsUsed: [{ kind: 'text-shown' }] });
+    expect(a.result).toBeLessThanOrEqual(2); // a hinted answer is never "easy"
+    expect(toAttempt({ ...rt, task }, e, { sessionId: 's1', counter: 1, ts: T0, attemptNo: 2 }).plays).toBeUndefined();
+  });
+
   it('blocks (A, E): tapped blocks are saved as text; the learn confirmation counts as understood', () => {
     const o = evaluateBlocks(ex, [0, 0, 99], { hintsUsed: [], latencyMs: 1000, durationMs: 2000, fastMs: 6000 });
     expect(o.unclearBlocks).toEqual([ex.blocks[0]!.en]);
@@ -168,6 +177,15 @@ describe('session runner', () => {
     expect(s.queue.every((t) => PLAYABLE_MODES.includes(t.mode))).toBe(true);
     expect(s.status).toBe('active');
     expect(currentTask(s)).toBe(s.queue[0]);
+  });
+
+  it('a device with no English voice gets no listening task E (M10)', () => {
+    const withE = startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1) });
+    expect(withE.queue.some((t) => t.mode === 'E')).toBe(true); // the fixture plan has listening tasks
+    const noE = startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1), caps: { listening: false } });
+    expect(noE.queue.some((t) => t.mode === 'E')).toBe(false);
+    expect(noE.queue.length).toBe(withE.queue.filter((t) => t.mode !== 'E').length);
+    expect(startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1), caps: { listening: true } }).queue).toEqual(withE.queue);
   });
 
   it('a whole session: every task becomes a full attempt, the learner state advances, the wrap-up is added once, it finishes', () => {

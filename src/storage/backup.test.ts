@@ -310,12 +310,13 @@ describe('validation', () => {
     expect(r.dropped.meta).toBe(1);
   });
 
-  it('phase diagnostic is a valid attempt row', () => {
+  it('phase diagnostic is a valid attempt row; listening plays and textShown survive, bad ones drop the row', () => {
     const f = good();
-    f.stores.attempts.push(attempt(40, { phase: 'diagnostic', mode: 'B' }));
+    f.stores.attempts.push(attempt(40, { phase: 'diagnostic', mode: 'B' }), { ...attempt(41, { mode: 'E', track: 'listen' }), plays: 3, textShown: true }, { ...attempt(42, { mode: 'E', track: 'listen' }), plays: -1 });
     const r = parseBackup(JSON.stringify(f));
     if (!r.ok) throw new Error('parse');
-    expect(r.dropped.attempts).toBe(0);
+    expect(r.dropped.attempts).toBe(1);
+    expect(r.file.stores.attempts.find((a) => a.id === makeAttemptId(T0 + 41, 's1', 41))).toMatchObject({ plays: 3, textShown: true });
   });
 
   it('duplicate ids in the file collapse to one', () => {
