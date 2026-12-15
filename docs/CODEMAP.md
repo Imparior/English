@@ -35,7 +35,7 @@
 | PWA, base path, worker format | `vite.config.ts` (BASE_PATH, default `/English/`) |
 | Pages deploy (on push to main) | `.github/workflows/pages.yml` |
 | e2e with fake mic | `e2e/record.spec.ts`, `e2e/voicelab.spec.ts` (fake mic from a generated WAV), `playwright.config.ts` (set `PW_CHROMIUM` to a local Chromium) |
-| Content types, schema check, lint | `src/content/types.ts`, `schema.ts`, `lint.ts`; test seed `src/content/seed/`; authoring guide `docs/CONTENT.md` |
+| Content types, schema check, lint (contractions, per-construction markers, ladder supply) | `src/content/types.ts`, `schema.ts`, `lint.ts`, `readings.ts` (right reading of 's / 'd), `markers.ts`; test seed `src/content/seed/`; authoring guide `docs/CONTENT.md` |
 | SRS (intervals 1-60 d, skill per construction x track) | `src/engine/srs.ts` |
 | Ladder (8 stages), weak spots, same-difficulty rules | `src/engine/adaptive.ts` |
 | Learner state reducer (`applyAttempt`, diagnostic apply), replay (`replayLog`, `replayConstruction`), AI reviews (`applyAiReview(s)`) | `src/engine/learner.ts`, `learner.test.ts` |
@@ -43,7 +43,7 @@
 | Session planner (shares, MAX_OPEN, unlocks, wrap-up) | `src/engine/planner.ts` |
 | Answer check (normalize, variants, diff, self grade tags), answer record (`answerFields`), AI verdict -> result (`verdictResult`, `reviewAttempt`, `sanitizeTags`) | `src/engine/check.ts` |
 | Diagnostic probes and start levels | `src/engine/diagnostic.ts` |
-| 30-day simulation harness (synthetic pack, simulated learners) | `src/engine/simulate.ts`, `simulate.test.ts` |
+| 30-day simulation harness (synthetic pack and the authored pack, simulated learners) | `src/engine/simulate.ts`, `simulate.test.ts`, `simulate-authored.test.ts`; audit regressions `audit-fixes.test.ts` |
 | Aggregates (7 indicators + `verification` = AI-verified vs template/self share), AI export + FIELDS + review queue (`buildReviewQueue`, `reviewQueueOnly`), AI report import (`parseAiReport`, `attemptReviews[]`, `previewAttemptReviews`, `toAttemptReviews`) | `src/stats/aggregate.ts`, `export.ts`, `report.ts` |
 | Answer review prompt for ChatGPT / Claude (`buildAnswerReviewPrompt`, schema, batch size), pure | `src/ai/answer-review.ts`, `index.ts`, `answer-review.test.ts` |
 
