@@ -12,6 +12,8 @@ export class Recorder {
   private pausedAt = 0;
   private pausedTotal = 0;
   state: RecState = 'idle';
+  /** The live microphone stream (for a level meter); undefined when not recording. */
+  get media(): MediaStream | undefined { return this.state === 'idle' ? undefined : this.stream; }
 
   async start(): Promise<void> {
     this.stream = await navigator.mediaDevices.getUserMedia({

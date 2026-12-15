@@ -1,7 +1,9 @@
 // Recordings store (blobs). Schema version and migrations: backend.ts; IndexedDB connection: idb.ts.
 import { defaultBackend } from './idb';
+import type { RecordingExtra } from './recording-types';
+export type { AnalysisSummary, RecordingExtra } from './recording-types';
 
-export interface RecordingMeta {
+export interface RecordingMeta extends RecordingExtra {
   id: string; ts: number; durationMs: number; mime: string; size: number; label: string;
 }
 export interface RecordingRow extends RecordingMeta { blob: Blob }
@@ -22,4 +24,20 @@ export async function requestPersistence(): Promise<boolean> {
 export async function storageUsage(): Promise<{ usage: number; quota: number; persisted: boolean }> {
   const e = (await navigator.storage?.estimate?.()) ?? {};
   return { usage: e.usage ?? 0, quota: e.quota ?? 0, persisted: (await navigator.storage?.persisted?.()) ?? false };
+}
+
+/** Merge fields into a saved recording (e.g. the analysis summary, the attempt id). Returns the new row, or undefined when it is gone. */
+export async function patchRecording(id: string, patch: Partial<RecordingMeta>): Promise<RecordingRow | undefined> {
+  return tx('rw', async (t) => {
+    const row = await t.get<RecordingRow>('recordings', id);
+    if (!row) return undefined;
+    const next = { ...row, ...patch, id };
+    await t.put('recordings', next);
+    return next;
+  });
+}
+
+/** Newest saved recording of a task type whose `referenceText` equals the text (F shadowing: the learner's own earlier take of the same phrase). */
+export async function findRecordingByReference(mode: string, referenceText: string): Promise<RecordingRow | undefined> {
+  return (await listRecordings()).find((r) => r.mode === mode && r.referenceText === referenceText);
 }
