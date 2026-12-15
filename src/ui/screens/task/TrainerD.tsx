@@ -20,42 +20,50 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
   const [hint, setHint] = useState(false);
   const [timing, setTiming] = useState({ latencyMs: 0, durationMs: 0 });
   const [info, setInfo] = useState<SaveInfo | null>(null);
+  const [finished, setFinished] = useState(false);
   const step = set.steps[i]!;
   const last = i === set.steps.length - 1;
   const hintsUsed: HintUse[] = hint ? [{ kind: 'construction', text: `${c.pattern} — ${c.meaningRu}` }] : [];
   // the previous answer is the base of the next step (the learner's own, or the accepted one when he missed)
-  useEffect(() => { setDirty((text.trim().length > 0 && !ev) || done.length > 0); }, [text, ev, done.length, setDirty]);
+  useEffect(() => { setDirty(!finished && ((text.trim().length > 0 && !ev) || done.length > 0)); }, [text, ev, done.length, finished, setDirty]);
 
   const evalStep = (selfGrade?: Result) => evaluateTyped({
     text, accepted: step.answers, hintsUsed, ...timing, fastMs: fastFor(task), promptRu: step.instructionRu, promptEn: set.base,
     ...(selfGrade !== undefined ? { selfGrade, errorTags: tags } : {}),
   });
-  function check(skip: boolean) {
+  const stepRecord = (e: TypedEvaluation, answer: string): StepRecord => {
+    const o = e.outcome!;
+    return {
+      promptRu: step.instructionRu, answerText: answer, accepted: step.answers, result: o.result, graded: o.graded, errorTags: o.errorTags,
+      autoVerdict: e.check.kind === 'match' ? 'match' : 'no-match', ...(o.selfGrade !== undefined ? { selfGrade: o.selfGrade } : {}),
+    };
+  };
+  /** The last step is done: save the whole attempt (all steps) once. */
+  async function saveAll(e: TypedEvaluation, answer: string, t = clock.take()) {
+    const all = [...done, stepRecord(e, answer)];
+    const outcome = evaluateSteps(set.base, all, { hintsUsed, latencyMs: timing.latencyMs || t.latencyMs, durationMs: t.durationMs });
+    setInfo(await save(outcome));
+    setDone(all);
+    setFinished(true);
+  }
+  async function check(skip: boolean) {
     const t = clock.take();
     setTiming(t);
-    const e = evaluateTyped({ text: skip ? '' : text, accepted: step.answers, hintsUsed, ...t, fastMs: fastFor(task), promptRu: step.instructionRu, promptEn: set.base });
+    const answer = skip ? '' : text;
+    const e = evaluateTyped({ text: answer, accepted: step.answers, hintsUsed, ...t, fastMs: fastFor(task), promptRu: step.instructionRu, promptEn: set.base });
     if (skip) setText('');
     setEv(e);
     setTags(suggestedQuick(e.check));
+    if (last && e.outcome) await saveAll(e, answer, t);
   }
   async function nextStep() {
+    if (finished) { await next(); return; }
     if (!ev) return;
     const e = ev.outcome ? ev : evalStep(grade ?? 0);
-    const o = e.outcome!;
-    const rec: StepRecord = {
-      promptRu: step.instructionRu, answerText: text, accepted: step.answers, result: o.result, graded: o.graded, errorTags: o.errorTags,
-      autoVerdict: e.check.kind === 'match' ? 'match' : 'no-match', ...(o.selfGrade !== undefined ? { selfGrade: o.selfGrade } : {}),
-    };
-    const all = [...done, rec];
-    if (!last) { setDone(all); setI(i + 1); setText(''); setEv(null); setGrade(null); setTags([]); return; }
-    const t = clock.take();
-    const outcome = evaluateSteps(set.base, all, { hintsUsed, latencyMs: timing.latencyMs, durationMs: t.durationMs });
-    setInfo(await save(outcome));
-    setDone(all);
-    setDirty(false);
-    setFinished(true);
+    if (last) { await saveAll(e, text); await next(); return; }
+    setDone([...done, stepRecord(e, text)]);
+    setI(i + 1); setText(''); setEv(null); setGrade(null); setTags([]);
   }
-  const [finished, setFinished] = useState(false);
 
   const head = <ModeHead mode="D" name={MODE_META.D.name} help="Измени фразу по шагам" />;
   const a = (
@@ -66,7 +74,7 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
           {set.steps.map((s, k) => k === i && !finished ? (
             <div key={k} className="r" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
               <span className="tx"><span className="t w">{k + 1}. {s.instructionRu}</span></span>
-              <Field value={text} onChange={setText} readOnly={!!ev} rows={1} placeholder="По-английски" onFirstInput={clock.markInput} testId="answer" autoFocus />
+              <Field value={text} onChange={setText} readOnly={!!ev} rows={1} placeholder="По-английски" onFirstInput={clock.markInput} testId="answer" />
             </div>
           ) : (
             <Row key={k} wrap title={`${k + 1}. ${s.instructionRu}`} sub={done[k]?.answerText || ' '} dimmed={k > i}
@@ -88,18 +96,17 @@ export function TrainerD({ rt, learner, queue, save, next, setDirty }: TrainerPr
     )
     : <HintPanel shown={hint} onShow={() => setHint(true)}>{hintCard}</HintPanel>;
   let foot;
-  if (finished) foot = <Foot><Button kind="p" data-testid="next" onClick={() => void next()}>Дальше</Button></Foot>;
-  else if (!ev) {
+  if (!ev) {
     foot = (
       <Foot>
         <Button iconOnly icon="bulb" aria-label="Подсказка" title="Подсказка" onClick={() => setHint(true)} disabled={hint} />
-        <Button onClick={() => check(true)}>Не знаю</Button>
-        <Button kind="p" data-testid="check" disabled={!text.trim()} onClick={() => check(false)}>{text.trim() ? 'Проверить' : 'Напиши ответ'}</Button>
+        <Button onClick={() => void check(true)}>Не знаю</Button>
+        <Button kind="p" data-testid="check" disabled={!text.trim()} onClick={() => void check(false)}>{text.trim() ? 'Проверить' : 'Напиши ответ'}</Button>
       </Foot>
     );
   } else {
     const needGrade = !ev.outcome && grade === null;
-    foot = <Foot><Button kind="p" data-testid="next" disabled={needGrade} title={needGrade ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void nextStep()}>{needGrade ? 'Оцени ответ' : last ? 'Дальше' : 'Следующий шаг'}</Button></Foot>;
+    foot = <Foot><Button kind="p" data-testid="next" disabled={needGrade} title={needGrade ? 'Выбери одну из четырёх оценок' : ''} onClick={() => void nextStep()}>{needGrade ? 'Оцени ответ' : last || finished ? 'Дальше' : 'Следующий шаг'}</Button></Foot>;
   }
   return <TaskLayout head={head} a={a} b={b} c={queue} foot={foot} reviewSplitOnly={!ev} />;
 }

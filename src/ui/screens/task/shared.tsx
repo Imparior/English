@@ -119,12 +119,21 @@ export function TypedReview(p: TypedReviewProps) {
         <Verdict kind="mid">Не совпало с вариантами</Verdict>
         <AnswerLine label="Твой ответ · отличия от ближайшего варианта" diff testId="your-answer">{p.text.trim() ? <DiffText segs={segs} /> : <span className="mut">Ответа нет</span>}</AnswerLine>
         <Variants label="Верные варианты" items={p.accepted.slice(0, 5)} numbered />
-        {p.explain && <Hint icon="info">{p.explain}</Hint>}
+        {p.explain && <Hint icon="info">{typeof p.explain === 'string' ? shortExplain(p.explain) : p.explain}</Hint>}
         <GradeBar options={p.gradeOptions} value={p.grade} onPick={p.onGrade} />
         {(p.grade === null || p.grade < 3) && <ErrorTagPicker tags={SELF_TAGS} value={p.tags} onToggle={p.onTag} />}
       </BlockBody>
     </Block>
   );
+}
+
+/** First sentences of a long explanation (up to ~220 characters) for the review hint line. */
+export function shortExplain(text: string, max = 220): string {
+  if (text.length <= max) return text;
+  const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text];
+  let out = '';
+  for (const s of parts) { if (out && (out + s).length > max) break; out += s; }
+  return (out || text.slice(0, max)).trim();
 }
 
 /** Tags the checker suggested, limited to the 7 quick tags. */

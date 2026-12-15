@@ -48,13 +48,14 @@ export function BottomBar({ cur, due }: { cur: string; due: number }) {
 /** "New version" strip on every screen when the service worker has an update waiting; tap reloads. */
 export function UpdateBanner() {
   const { needRefresh, update } = useUpdate();
-  if (!needRefresh) return null;
+  // `?update=1` shows the strip without a waiting worker (design check, as in the mockup)
+  if (!needRefresh && new URLSearchParams(location.search).get('update') !== '1') return null;
   return <button type="button" className="upd" onClick={update}><i className="dot" />Новая версия {__APP_VERSION__}<span className="go">Обновить</span></button>;
 }
 
 /** One screen: shell + header + page. Flows (no tab) hide the bottom bar. Layers (Card, Dialog, Toast) go in `layers`. */
-export function Screen({ route, top, flow, children, layers, due = 0, weakCount = 0, screen, state }: {
-  route: Route; top: ReactNode; flow?: boolean; children: ReactNode; layers?: ReactNode; due?: number; weakCount?: number; screen?: string; state?: string;
+export function Screen({ route, top, flow, children, layers, due = 0, weakCount = 0, screen, state, taskId }: {
+  route: Route; top: ReactNode; flow?: boolean; children: ReactNode; layers?: ReactNode; due?: number; weakCount?: number; screen?: string; state?: string; taskId?: string;
 }) {
   return (
     <>
@@ -63,7 +64,7 @@ export function Screen({ route, top, flow, children, layers, due = 0, weakCount 
         <div className="main">
           <UpdateBanner />
           {top}
-          <main className={cx('page', flow && 'flow')} data-screen={screen ?? route.id} data-state={state}>{children}</main>
+          <main className={cx('page', flow && 'flow')} data-screen={screen ?? route.id} data-state={state} data-task={taskId}>{children}</main>
           {!flow && <BottomBar cur={tabOf(route.id)} due={due} />}
         </div>
       </div>

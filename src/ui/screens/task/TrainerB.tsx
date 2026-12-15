@@ -46,7 +46,7 @@ export function TrainerB({ rt, learner, queue, save, next, setDirty }: TrainerPr
       <TaskCard>
         <p className="ru" style={{ fontSize: 20, fontWeight: 500, lineHeight: 1.4 }} data-testid="prompt">{ex.ru}</p>
         {hint && !checked && <Hint className="narrow-only"><Pattern pattern={c.pattern} /> — {c.meaningRu}</Hint>}
-        <Field value={text} onChange={setText} placeholder="По-английски" readOnly={checked} onFirstInput={clock.markInput} testId="answer" autoFocus />
+        <Field value={text} onChange={setText} placeholder="По-английски" readOnly={checked} onFirstInput={clock.markInput} testId="answer" />
       </TaskCard>
     </>
   );

@@ -117,7 +117,7 @@ export function TaskScreen({ mode }: { mode: string }) {
     </Dialog>
   );
   return (
-    <AppScreen flow top={top} layers={exit || undefined} state={task.mode}>
+    <AppScreen flow top={top} layers={exit || undefined} state={task.mode} taskId={task.id}>
       {Trainer ? <Trainer key={task.id} rt={rt} session={session} learner={app.learner} settings={app.settings} queue={queue} save={save} next={next} setDirty={setDirty} /> : <Block><BlockBody>Нет такого задания</BlockBody></Block>}
     </AppScreen>
   );

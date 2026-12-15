@@ -101,7 +101,7 @@ function ProbeScreen({ plan, next, left, onAnswer, onExit }: { plan: DiagnosticP
         head={<ModeHead mode={mode} name={PART_RU[part]} help={`${PART_RU[part]} · ${index} из ${total}`} />}
         a={(
           <>
-            <TaskCard>{q}{part === 'produce' && <Field value={text} onChange={setText} placeholder="По-английски" testId="answer" autoFocus />}</TaskCard>
+            <TaskCard>{q}{part === 'produce' && <Field value={text} onChange={setText} placeholder="По-английски" testId="answer" />}</TaskCard>
             {part !== 'produce' && (
               <Block head="ЧТО ЭТО ЗНАЧИТ">
                 <Rows>{view.options.map((o, i) => <Row key={i} dense wrap title={o.text} current={pick === i} onClick={() => setPick(i)} chev={false} testId={`opt-${i}`} />)}</Rows>
