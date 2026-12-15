@@ -16,7 +16,7 @@ describe('normalize', () => {
     expect(expandForms("won't")).toEqual(['will not']);
     expect(expandForms("she's")).toEqual(['she is', 'she has']);
     expect(expandForms("I'd go")).toEqual(['i would go', 'i had go']);
-    expect(expandForms("John's car")).toEqual(["john's car"]);
+    expect(expandForms("John's car")).toEqual(["john's car", 'john is car', 'john has car']); // possessive, or "is" / "has"
     expect(expandForms("gonna")).toEqual(['going to']);
   });
 });
@@ -52,6 +52,77 @@ describe('checkAnswer', () => {
     expect(autoResult(m, { hints: 0, latencyMs: 9000, fastMs: 4000 })).toBe(2);
     expect(autoResult(m, { hints: 1, latencyMs: 1000, fastMs: 4000 })).toBe(2);
     expect(autoResult(checkAnswer('x', ACCEPTED), { hints: 0, latencyMs: 1, fastMs: 1 })).toBeNull();
+  });
+});
+
+describe('ambiguous \'s and \'d (audit H3)', () => {
+  const rain = ["It's been raining all day.", 'It has been raining all day.'];
+  it('rejects wrong sentences that the old expansion of the accepted side let through', () => {
+    for (const [wrong, ok] of [
+      ['It is been raining all day', rain], ['He is got a car', ["He's got a car.", 'He has got a car.']], ['I had like a coffee', ["I'd like a coffee.", 'I would like a coffee.']],
+      ['I would better go', ["I'd better go.", 'I had better go.']], ['She has tired', ["She's tired.", 'She is tired.']], ['What has your name', ["What's your name?", 'What is your name?']],
+      ['He have not gone', ["He ain't gone."]],
+    ] as [string, string[]][]) {
+      expect(checkAnswer(wrong, ok).kind, wrong).toBe('review');
+    }
+  });
+  it('still reads a typed contraction either way and accepts the authored expansion', () => {
+    expect(checkAnswer("It's been raining all day", rain)).toMatchObject({ kind: 'match', index: 0, strict: true });
+    expect(checkAnswer('It has been raining all day.', rain)).toMatchObject({ kind: 'match', index: 1 });
+    expect(checkAnswer("It's been raining all day", ['It has been raining all day.']).kind).toBe('match'); // typed 's read as "has"
+    expect(checkAnswer("I'd better go", ['I had better go.']).kind).toBe('match');
+    expect(checkAnswer("I'd rather go", ['I would rather go.']).kind).toBe('match');
+    expect(checkAnswer("He ain't gone", ['He has not gone.']).kind).toBe('match');
+  });
+  it('keeps an ambiguous contraction of the accepted side literal', () => {
+    expect(checkAnswer('It has been raining all day', ["It's been raining all day."]).kind).toBe('review');
+    expect(checkAnswer('I would rather go', ["I'd rather go."]).kind).toBe('review');
+  });
+  it('many ambiguous words in one sentence stay cheap and exact', () => {
+    const long = "It's what he's said that she'd known, and that's why they'd go; it's late and he's tired, she's here, he'd see.";
+    expect(checkAnswer(long, ['It is what he has said that she had known and that is why they would go it is late and he is tired she is here he would see']).kind).toBe('match');
+    expect(checkAnswer(long.replace("she'd", 'she would'), ['It is what he has said that she had known and that is why they would go it is late and he is tired she is here he would see']).kind).toBe('review');
+  });
+});
+
+describe('common right answers (audit M13)', () => {
+  it('abbreviations with dots, case and "ok"', () => {
+    expect(normalize('5 p.m.')).toBe('5 pm');
+    expect(checkAnswer('The meeting is at 5 pm', ['The meeting is at 5 p.m.']).kind).toBe('match');
+    expect(checkAnswer('In the US', ['In the U.S.']).kind).toBe('match');
+    expect(checkAnswer('OK', ['Okay.']).kind).toBe('match');
+    expect(checkAnswer('Send me an e-mail', ['Send me an email.']).kind).toBe('match');
+  });
+  it('diacritics', () => {
+    expect(checkAnswer('Let us go to the cafe', ['Let us go to the café.']).kind).toBe('match');
+    expect(checkAnswer('Let us go to the café', ['Let us go to the cafe.']).kind).toBe('match');
+  });
+  it('small number words and digits are the same answer, both ways', () => {
+    expect(checkAnswer('I have five dollars', ['I have 5 dollars.']).kind).toBe('match');
+    expect(checkAnswer('I have 5 dollars', ['I have five dollars.']).kind).toBe('match');
+    expect(checkAnswer('You have to be 21', ['You have to be twenty-one.']).kind).toBe('match');
+    expect(checkAnswer('I have five dollars', ['I have six dollars.']).kind).toBe('review');
+  });
+  it('noun + \'s is read as "is" or "has" on the input side', () => {
+    expect(checkAnswer("My sister's a doctor", ['My sister is a doctor.']).kind).toBe('match');
+    expect(checkAnswer("Tom's here", ['Tom is here.']).kind).toBe('match');
+    expect(checkAnswer("Tom's got a car", ['Tom has got a car.']).kind).toBe('match');
+    expect(checkAnswer("Tom's here", ['Tom has here.']).kind).toBe('match'); // only because that variant was authored
+    expect(checkAnswer('Tom has here', ['Tom is here.']).kind).toBe('review');
+    expect(checkAnswer("This is Tom's car", ["This is Tom's car."]).kind).toBe('match'); // possessive stays possible
+  });
+  it('a missing apostrophe is a typo (suggested grade 1), never a match and never a grammar error', () => {
+    const o = checkAnswer('I dont know', ["I don't know."]);
+    expect(o).toMatchObject({ kind: 'review', typo: true, nearMiss: true, suggestedTags: ['spelling'], closest: "I don't know." });
+    expect(checkAnswer('its a nice day', ["It's a nice day.", 'It is a nice day.'])).toMatchObject({ kind: 'review', typo: true });
+    expect(checkAnswer('I do not know', ["I don't know."]).kind).toBe('match');
+  });
+  it('never accepts a wrong grammar form through these helpers', () => {
+    for (const wrong of ['I dont knows', 'He have five dollars', 'She is a doctors']) {
+      const o = checkAnswer(wrong, ["I don't know.", 'He has 5 dollars.', 'She is a doctor.']);
+      expect(o.kind, wrong).toBe('review');
+      if (o.kind === 'review') expect(o.typo, wrong).toBeUndefined();
+    }
   });
 });
 
