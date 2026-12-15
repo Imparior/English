@@ -11,8 +11,10 @@ export interface Settings {
   defaultMinutes: SessionMinutes;
   /** Mode E: show the text at once instead of after listening. */
   showListeningText: boolean;
+  /** Voice of the examples: pre-rendered neural audio (when it exists) or the system voice. */
+  ttsVoice: 'neural' | 'system';
 }
-export const DEFAULT_SETTINGS: Settings = { theme: 'auto', reduceMotion: false, ttsRate: 1, defaultMinutes: 20, showListeningText: false };
+export const DEFAULT_SETTINGS: Settings = { theme: 'auto', reduceMotion: false, ttsRate: 1, defaultMinutes: 20, showListeningText: false, ttsVoice: 'system' };
 
 /** What happened with one task of a session (the queue itself stays as planned). */
 export interface TaskResult {
