@@ -1,5 +1,5 @@
 // B · Перевод на английский: Russian sentence -> type English. Auto-check against the accepted variants; no match -> diff, variants, self grade.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { HintUse } from '../../../engine';
 import { acceptedOf, evaluateTyped, fastFor, gradeOptions, type TypedEvaluation } from '../../../session';
 import { Button, ConstructionCard, Field, Foot, Hint, HintPanel, ModeHead, Pattern, TaskCard, TaskLayout } from '../../components';
@@ -19,6 +19,8 @@ export function TrainerB({ rt, learner, queue, save, next, setDirty }: TrainerPr
   const [grade, setGrade] = useState<0 | 1 | 2 | 3 | null>(null);
   const [tags, setTags] = useState<string[]>([]);
   const hintsUsed: HintUse[] = hint ? [{ kind: 'construction', text: `${c.pattern} — ${c.meaningRu}` }] : [];
+  // typed but unchecked text, or a check waiting for the self grade, is worth a Back confirmation
+  useEffect(() => { if (!ev) setDirty(text.trim().length > 0); }, [text, ev, setDirty]);
   const stage = stageNow(learner, c);
   const checked = !!ev;
   const input = (final: string) => ({ text: final, accepted, hintsUsed, ...timing, fastMs: fastFor(task), promptRu: ex.ru, promptEn: ex.en });

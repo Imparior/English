@@ -1,7 +1,7 @@
-# Code map (stages 1, 2, 4, 5, 5b)
+# Code map (stages 1, 2, 4, 5, 5b, 7)
 | Feature | Where |
 |---|---|
-| Screens (home, record, voice lab, storage), Back = history | `src/ui/App.tsx`, `Record.tsx`, `VoiceLab.tsx`, `Storage.tsx` |
+| Old screens (record, voice lab, storage) wrapped in `.legacy` styles | `src/ui/screens/Legacy.tsx`, `src/ui/legacy.css`, `Record.tsx`, `VoiceLab.tsx`, `Storage.tsx` |
 | Recorder (mic, pause/resume, raw capture) | `src/voice/capture.ts`, `mime.ts` |
 | TTS interface + system voice | `src/voice/tts.ts` |
 | Blob -> mono PCM (AudioContext.decodeAudioData) | `src/voice/decode.ts` |
@@ -16,6 +16,18 @@
 | - DTW comparison against a reference result | `dtw.ts` |
 | - tests with synthetic signals | `packages/voice-analyzer/test/` (`synth.ts` = seeded generators) |
 | IndexedDB recordings, persist, usage | `src/storage/db.ts` |
+| Storage: `Backend` (idb / memory), schema version + `MIGRATIONS` (v1 recordings, v2 attempts, sessions, progress, skills, seen, meta) | `src/storage/backend.ts`, `idb.ts`, `memory.ts` |
+| Repos: attempt log (no cap), sessions, learner state, settings, diagnostic, `commitTask` (attempt + learner + session in one tx); `repos` singleton | `src/storage/repos.ts`, `types.ts`, `index.ts`, `storage.test.ts` |
+| Session flow, pure (queue from planner, `recordTask`/`moveNext`, resume, wrap-up, summary, home model, diagnostic flow, answer evaluation -> `Attempt`) | `src/session/` (`runner.ts`, `attempt.ts`, `task.ts`, `summary.ts`, `home.ts`, `diag.ts`, `diff.ts`, `tags.ts`, `format.ts`, `session.test.ts`) |
+| Playable modes switch (A-E now; F/G/H are dropped from queues until stage 8) | `PLAYABLE_MODES` in `src/session/task.ts` |
+| Design tokens (light `data-pal="light"`, dark `data-pal="graphite"`) and app CSS (ported from the mockup; layout by container query on `#app`: page <600, split 600-1279, wide >=1280) | `src/ui/tokens.css`, `app.css`, `fonts/` |
+| Theme light/dark/auto (settings + localStorage copy), update banner (`vite-plugin-pwa`, `registerType: 'prompt'`, `?update=1` preview) | `src/ui/theme.ts`, `update.ts`, `components/nav.tsx` (`UpdateBanner`) |
+| Router: hash `#/<id>?k=v`, Back = one step, layers `?l=`, back guard (`useBackGuard`), `ROUTES` table | `src/ui/router.tsx` |
+| Component library (catalog of `design/mockup/SCREENS.md`) | `src/ui/components/` (`atoms`, `layout`, `nav`, `layers`, `task`, `index`), icons `src/ui/icons.tsx` |
+| App data (loads repos, content, learner state; `beginSession`, `commitTask`, `saveSession`, `patchSettings`) | `src/ui/app-data.tsx` |
+| Screens: home, diagnostic, summary, settings, Soon stub | `src/ui/screens/` (`Home.tsx`, `Diagnostic.tsx`, `Summary.tsx`, `Settings.tsx`, `Soon.tsx`, `frame.tsx`) |
+| Trainings A-E (ask / review, hints, self grade, error tags, TTS for E), one file per mode; `TaskScreen` picks by `TRAINERS` | `src/ui/screens/task/` (`TaskScreen.tsx`, `TrainerA..E.tsx`, `shared.tsx`) |
+| e2e: full flow (diagnostic, session, B wrong/right, reload, attempt log), shell (Back guard, theme, update banner, Soon), screenshots light + dark at 412 x 915 into `e2e-shots/` | `e2e/trainer.spec.ts`, `shell.spec.ts`, `shots.spec.ts`, `helpers.ts` |
 | PWA, base path, worker format | `vite.config.ts` (BASE_PATH, default `/English/`) |
 | Pages deploy (on push to main) | `.github/workflows/pages.yml` |
 | e2e with fake mic | `e2e/record.spec.ts`, `e2e/voicelab.spec.ts` (fake mic from a generated WAV), `playwright.config.ts` (set `PW_CHROMIUM` to a local Chromium) |
