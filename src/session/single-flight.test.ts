@@ -29,6 +29,17 @@ describe('singleFlight (M1: double tap on Дальше)', () => {
     expect(calls).toBe(2);
   });
 
+  it('a run that finishes after reset() does not mark the next task as done', async () => {
+    const f = singleFlight<number>();
+    const g = gate();
+    const old = f.run(async () => { await g.p; return 1; });
+    f.reset(); // the screen moved on while the old run was still going
+    g.go();
+    await old;
+    expect(f.done).toBe(false);
+    expect(await f.run(async () => 2)).toBe(2);
+  });
+
   it('reset starts over for the next task', async () => {
     const f = singleFlight<number>();
     await f.run(async () => 1);

@@ -46,7 +46,12 @@ test('double tap on "Проверить" and on "Дальше" writes one attemp
   const s = db.sessions.find((x: any) => x.id === 'sfb');
   expect(s.results).toHaveLength(1);
   expect(s.cursor).toBe(1);
-  expect(s.attemptCounter ?? 0).toBeGreaterThanOrEqual(0);
+  // the next task works as well (the one-shot guards were reset for it)
+  await page.getByTestId('answer').fill(v.e2.en);
+  await page.getByTestId('check').click();
+  await page.getByTestId('next').click();
+  await expect(page.locator('main.page')).toHaveAttribute('data-screen', 'summary');
+  expect((await dumpDb(page)).attempts).toHaveLength(2);
 });
 
 test('a failed save shows an error with a retry, the answer stays, nothing is lost', async ({ page }) => {

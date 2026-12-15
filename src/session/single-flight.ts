@@ -10,18 +10,21 @@ export interface SingleFlight<T> {
 export function singleFlight<T>(): SingleFlight<T> {
   let inflight: Promise<T> | null = null;
   let value: { v: T } | null = null;
+  let gen = 0;
   return {
     run(fn) {
       if (value) return Promise.resolve(value.v);
       if (inflight) return inflight;
+      const mine = gen;
+      // a run that finishes after `reset()` (the screen already moved to the next task) must not mark the NEW task as done
       const p: Promise<T> = fn().then(
-        (v) => { value = { v }; inflight = null; return v; },
-        (e: unknown) => { if (inflight === p) inflight = null; throw e; },
+        (v) => { if (mine === gen) { value = { v }; inflight = null; } return v; },
+        (e: unknown) => { if (mine === gen && inflight === p) inflight = null; throw e; },
       );
       inflight = p;
       return p;
     },
-    reset() { inflight = null; value = null; },
+    reset() { gen++; inflight = null; value = null; },
     get done() { return value !== null; },
   };
 }
