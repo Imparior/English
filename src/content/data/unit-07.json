@@ -1403,6 +1403,81 @@
      "explainRu": "Отрицание в if-части — hadn't + V3, в главной части — wouldn't have + V3."
     }
    ]
+  },
+  {
+   "id": "zero-conditional.t1",
+   "constructionIds": [
+    "zero-conditional"
+   ],
+   "base": "If I drink coffee, I can't sleep.",
+   "steps": [
+    {
+     "instructionRu": "Поменяйте части предложения местами.",
+     "answers": [
+      "I can't sleep if I drink coffee.",
+      "I cannot sleep if I drink coffee.",
+      "I can not sleep if I drink coffee."
+     ],
+     "explainRu": "Запятая нужна только когда if-часть стоит первой."
+    },
+    {
+     "instructionRu": "Скажите то же про него (he).",
+     "answers": [
+      "If he drinks coffee, he can't sleep.",
+      "He can't sleep if he drinks coffee.",
+      "If he drinks coffee, he cannot sleep.",
+      "He cannot sleep if he drinks coffee."
+     ],
+     "explainRu": "С he глагол в if-части получает -s: he drinks."
+    },
+    {
+     "instructionRu": "Скажите: «Если я не пью кофе, я сплю хорошо».",
+     "answers": [
+      "If I don't drink coffee, I sleep well.",
+      "If I do not drink coffee, I sleep well.",
+      "I sleep well if I don't drink coffee.",
+      "I sleep well if I do not drink coffee."
+     ],
+     "explainRu": "Отрицание в if-части: don't + V."
+    }
+   ]
+  },
+  {
+   "id": "unless-as-long-as.t1",
+   "constructionIds": [
+    "unless-as-long-as"
+   ],
+   "base": "I'll go unless it rains.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через as long as: «Я пойду, если не будет дождя».",
+     "answers": [
+      "I'll go as long as it doesn't rain.",
+      "I will go as long as it does not rain.",
+      "As long as it doesn't rain, I'll go.",
+      "As long as it does not rain, I will go."
+     ],
+     "explainRu": "As long as = «при условии, что»; после него обычное настоящее."
+    },
+    {
+     "instructionRu": "Поменяйте части предложения местами.",
+     "answers": [
+      "Unless it rains, I'll go.",
+      "Unless it rains, I will go."
+     ],
+     "explainRu": "Если unless-часть первая, ставим запятую."
+    },
+    {
+     "instructionRu": "Скажите: «Мы не пойдём, если дождь не прекратится» (stops).",
+     "answers": [
+      "We won't go unless it stops raining.",
+      "We will not go unless it stops raining.",
+      "Unless it stops raining, we won't go.",
+      "Unless it stops raining, we will not go."
+     ],
+     "explainRu": "После unless глагол в настоящем, без will."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1482,6 +1557,21 @@
    "ru": "Вспомните ситуацию, когда вы пожалели о своём решении. Расскажите, что случилось и что бы вы сделали иначе. Говорите 30-60 секунд.",
    "targets": [
     "third-conditional"
+   ]
+  },
+  {
+   "id": "zero-conditional.s1",
+   "ru": "Расскажите о правилах и привычках в вашей жизни, которые работают всегда: что вы делаете, если устали, заболели или опаздываете.",
+   "targets": [
+    "zero-conditional"
+   ]
+  },
+  {
+   "id": "unless-as-long-as.s1",
+   "ru": "Расскажите, на каких условиях вы готовы помочь другу или согласиться на предложение: что должно произойти, чтобы вы согласились, и что вас остановит.",
+   "targets": [
+    "unless-as-long-as",
+    "first-conditional"
    ]
   }
  ]

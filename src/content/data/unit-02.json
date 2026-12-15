@@ -1437,6 +1437,76 @@
      "explainRu": "В отрицании for тоже остаётся: I haven't been here for five years."
     }
    ]
+  },
+  {
+   "id": "have-been-to.t1",
+   "constructionIds": [
+    "have-been-to"
+   ],
+   "base": "I have been to Boston.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что вы там ни разу не были.",
+     "answers": [
+      "I have never been to Boston.",
+      "I've never been to Boston.",
+      "I haven't been to Boston.",
+      "I have not been to Boston."
+     ],
+     "explainRu": "Отрицание: never между have и been, либо haven't been."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Ты когда-нибудь был в Бостоне?»",
+     "answers": [
+      "Have you ever been to Boston?",
+      "Have you been to Boston?"
+     ],
+     "explainRu": "В вопросе have выходит вперёд: Have you ever been to...?"
+    },
+    {
+     "instructionRu": "Скажите то же про неё (she).",
+     "answers": [
+      "She has been to Boston.",
+      "She's been to Boston."
+     ],
+     "explainRu": "С she нужно has been."
+    }
+   ]
+  },
+  {
+   "id": "ever-never.t1",
+   "constructionIds": [
+    "ever-never"
+   ],
+   "base": "I have never tried sushi.",
+   "steps": [
+    {
+     "instructionRu": "Задайте вопрос: «Ты когда-нибудь пробовал суши?»",
+     "answers": [
+      "Have you ever tried sushi?"
+     ],
+     "explainRu": "В вопросах вместо never ставим ever: Have you ever + V3?"
+    },
+    {
+     "instructionRu": "Скажите то же про него (he).",
+     "answers": [
+      "He has never tried sushi.",
+      "He's never tried sushi."
+     ],
+     "explainRu": "С he нужно has never + V3."
+    },
+    {
+     "instructionRu": "Скажите: «Это лучшие суши, которые я когда-либо пробовал».",
+     "answers": [
+      "It is the best sushi I have ever tried.",
+      "It's the best sushi I've ever tried.",
+      "It is the best sushi I've ever tried.",
+      "This is the best sushi I have ever tried.",
+      "This is the best sushi I've ever tried."
+     ],
+     "explainRu": "После превосходной степени употребляем ever: the best ... I have ever + V3."
+    }
+   ]
   }
  ],
  "questions": [

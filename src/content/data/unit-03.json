@@ -1315,6 +1315,104 @@
      "explainRu": "Вопросительное слово, затем were you doing, потом when + Past Simple."
     }
    ]
+  },
+  {
+   "id": "would-habit.t1",
+   "constructionIds": [
+    "would-habit"
+   ],
+   "base": "As a kid, I would play outside every day.",
+   "steps": [
+    {
+     "instructionRu": "Задайте вопрос: «В детстве ты каждый день играл на улице?»",
+     "answers": [
+      "As a kid, would you play outside every day?",
+      "Would you play outside every day as a kid?"
+     ],
+     "explainRu": "В вопросе would выходит вперёд: Would you + V?"
+    },
+    {
+     "instructionRu": "Скажите то же про моего брата (my brother).",
+     "answers": [
+      "As a kid, my brother would play outside every day.",
+      "My brother would play outside every day as a kid."
+     ],
+     "explainRu": "Would не меняется по лицам."
+    },
+    {
+     "instructionRu": "Добавьте: «а потом приходил домой ужинать».",
+     "answers": [
+      "As a kid, I would play outside every day and then come home for dinner.",
+      "As a kid, I would play outside every day and come home for dinner."
+     ],
+     "explainRu": "Would относится к обоим глаголам: would play ... and (would) come."
+    }
+   ]
+  },
+  {
+   "id": "be-used-to.t1",
+   "constructionIds": [
+    "be-used-to"
+   ],
+   "base": "I'm used to the cold.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «я не привык к холоду».",
+     "answers": [
+      "I'm not used to the cold.",
+      "I am not used to the cold."
+     ],
+     "explainRu": "Отрицание: be not used to."
+    },
+    {
+     "instructionRu": "Скажите то же про неё (she).",
+     "answers": [
+      "She's used to the cold.",
+      "She is used to the cold."
+     ],
+     "explainRu": "С she нужно is used to."
+    },
+    {
+     "instructionRu": "Скажите: «Я привык рано вставать» (getting up early).",
+     "answers": [
+      "I'm used to getting up early.",
+      "I am used to getting up early."
+     ],
+     "explainRu": "После be used to идёт существительное или глагол с -ing."
+    }
+   ]
+  },
+  {
+   "id": "get-used-to.t1",
+   "constructionIds": [
+    "get-used-to"
+   ],
+   "base": "I'm getting used to the noise.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «я не привыкаю к шуму».",
+     "answers": [
+      "I'm not getting used to the noise.",
+      "I am not getting used to the noise."
+     ],
+     "explainRu": "Отрицание: am not getting used to."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Ты привыкаешь к шуму?»",
+     "answers": [
+      "Are you getting used to the noise?"
+     ],
+     "explainRu": "В вопросе are выходит вперёд: Are you getting used to...?"
+    },
+    {
+     "instructionRu": "Скажите про будущее: «Ты привыкнешь к шуму».",
+     "answers": [
+      "You'll get used to the noise.",
+      "You will get used to the noise."
+     ],
+     "explainRu": "Будущее: will get used to."
+    }
+   ]
   }
  ],
  "questions": [

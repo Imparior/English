@@ -32,6 +32,16 @@ describe('authored pack', () => {
     const issues = lintContent(pack, { requireAllUnits: false, minExamplesForMix: 1e9, ...LADDER_SUPPLY }).filter((i) => ['difficulty-thin', 'topic-spread'].includes(i.code));
     expect(issues.map((i) => i.message)).toEqual([]);
   });
+  it('gives every construction a speech topic, a transform set and a question; no altEn repeats en (audit L9)', () => {
+    if (partial) return;
+    for (const c of pack.constructions) {
+      expect(pack.topics.some((t) => t.targets.includes(c.id)), `${c.id} speech topic`).toBe(true);
+      expect(pack.transforms.some((t) => t.constructionIds.includes(c.id)), `${c.id} transform set`).toBe(true);
+      expect(pack.questions.some((q) => q.targets.includes(c.id)), `${c.id} question`).toBe(true);
+    }
+    expect(lintContent(pack, { requireAllUnits: false, minExamplesForMix: 1e9 }).filter((i) => i.code === 'alt-same')).toEqual([]);
+    expect(pack.examples.find((e) => e.id === 'first-conditional.05')?.altEn).not.toContain(pack.examples.find((e) => e.id === 'first-conditional.05')?.en);
+  });
   it('is complete when all units exist', () => {
     if (partial) return;
     expect(pack.constructions.length).toBe(60);

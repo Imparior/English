@@ -1345,6 +1345,76 @@
      "explainRu": "Для умения в прошлом используют could (или was able to)."
     }
    ]
+  },
+  {
+   "id": "get-adj.t1",
+   "constructionIds": [
+    "get-adj"
+   ],
+   "base": "It gets dark early in winter.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «зимой не темнеет рано».",
+     "answers": [
+      "It doesn't get dark early in winter.",
+      "It does not get dark early in winter."
+     ],
+     "explainRu": "Отрицание строится с doesn't: it doesn't get + прилагательное."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Зимой рано темнеет?»",
+     "answers": [
+      "Does it get dark early in winter?"
+     ],
+     "explainRu": "В вопросе вперёд выходит does, а get остаётся без -s."
+    },
+    {
+     "instructionRu": "Скажите, что это происходит прямо сейчас: «Сейчас темнеет».",
+     "answers": [
+      "It is getting dark now.",
+      "It's getting dark now.",
+      "It is getting dark.",
+      "It's getting dark."
+     ],
+     "explainRu": "Процесс в момент речи: is getting + прилагательное."
+    }
+   ]
+  },
+  {
+   "id": "have-got.t1",
+   "constructionIds": [
+    "have-got"
+   ],
+   "base": "I've got a new phone.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «у меня нет нового телефона».",
+     "answers": [
+      "I haven't got a new phone.",
+      "I have not got a new phone.",
+      "I don't have a new phone.",
+      "I do not have a new phone."
+     ],
+     "explainRu": "С have got отрицание: haven't got. Без got нужен don't have."
+    },
+    {
+     "instructionRu": "Задайте вопрос собеседнику: «У тебя есть новый телефон?»",
+     "answers": [
+      "Have you got a new phone?",
+      "Do you have a new phone?"
+     ],
+     "explainRu": "С have got вопрос строится перестановкой: Have you got...? Без got нужен do."
+    },
+    {
+     "instructionRu": "Скажите то же про неё (she).",
+     "answers": [
+      "She has got a new phone.",
+      "She's got a new phone.",
+      "She has a new phone."
+     ],
+     "explainRu": "С she форма have меняется на has."
+    }
+   ]
   }
  ],
  "questions": [

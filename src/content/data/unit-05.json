@@ -1372,6 +1372,38 @@
      "explainRu": "Very ставим перед good. Предлог at остаётся: very good at cooking."
     }
    ]
+  },
+  {
+   "id": "how-about.t1",
+   "constructionIds": [
+    "how-about"
+   ],
+   "base": "How about watching a movie?",
+   "steps": [
+    {
+     "instructionRu": "Скажите то же через What about.",
+     "answers": [
+      "What about watching a movie?"
+     ],
+     "explainRu": "How about и What about взаимозаменяемы: после них -ing."
+    },
+    {
+     "instructionRu": "Предложите другое: «Как насчёт прогулки?» (going for a walk).",
+     "answers": [
+      "How about going for a walk?",
+      "What about going for a walk?"
+     ],
+     "explainRu": "После how about идёт глагол с -ing."
+    },
+    {
+     "instructionRu": "Добавьте время: «сегодня вечером» (tonight).",
+     "answers": [
+      "How about watching a movie tonight?",
+      "What about watching a movie tonight?"
+     ],
+     "explainRu": "Время ставим в конец."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1452,6 +1484,21 @@
    "targets": [
     "how-about",
     "why-dont-we"
+   ]
+  },
+  {
+   "id": "would-you-mind.s1",
+   "ru": "Представьте, что вы в кафе или в самолёте и вам нужно попросить соседей о небольших одолжениях. Вежливо попросите о трёх разных вещах.",
+   "targets": [
+    "would-you-mind",
+    "could-would-you"
+   ]
+  },
+  {
+   "id": "could-would-you.s1",
+   "ru": "Вы в новом офисе в первый день. Попросите коллегу о помощи: показать, где что находится, объяснить программу и помочь с доступом.",
+   "targets": [
+    "could-would-you"
    ]
   }
  ]

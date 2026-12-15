@@ -1380,6 +1380,77 @@
      "explainRu": "Did исчезает, глагол остаётся в прошедшем: cost."
     }
    ]
+  },
+  {
+   "id": "i-wonder-if.t1",
+   "constructionIds": [
+    "i-wonder-if"
+   ],
+   "base": "I wonder if he is home.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через whether.",
+     "answers": [
+      "I wonder whether he is home.",
+      "I wonder whether he's home."
+     ],
+     "explainRu": "Whether можно использовать вместо if."
+    },
+    {
+     "instructionRu": "Скажите: «Интересно, где он».",
+     "answers": [
+      "I wonder where he is."
+     ],
+     "explainRu": "После wonder порядок слов прямой: where he is."
+    },
+    {
+     "instructionRu": "Скажите мягче: «Мне было интересно, дома ли он» (I was wondering).",
+     "answers": [
+      "I was wondering if he was home.",
+      "I was wondering whether he was home.",
+      "I was wondering if he is home.",
+      "I was wondering whether he is home."
+     ],
+     "explainRu": "I was wondering — более мягкий вариант."
+    }
+   ]
+  },
+  {
+   "id": "reporting-verbs.t1",
+   "constructionIds": [
+    "reporting-verbs"
+   ],
+   "base": "She promised to call me.",
+   "steps": [
+    {
+     "instructionRu": "Скажите: «Она призналась, что звонила мне» (admitted).",
+     "answers": [
+      "She admitted calling me.",
+      "She admitted that she called me.",
+      "She admitted that she had called me.",
+      "She admitted to calling me."
+     ],
+     "explainRu": "После admit — глагол с -ing или that-предложение."
+    },
+    {
+     "instructionRu": "Скажите: «Она отрицала, что звонила мне» (denied).",
+     "answers": [
+      "She denied calling me.",
+      "She denied that she called me.",
+      "She denied that she had called me."
+     ],
+     "explainRu": "После deny — глагол с -ing или that-предложение."
+    },
+    {
+     "instructionRu": "Скажите: «Она обещала, что позвонит мне» (that she would).",
+     "answers": [
+      "She promised that she would call me.",
+      "She promised she would call me.",
+      "She promised she'd call me."
+     ],
+     "explainRu": "После promise можно сказать that + would + глагол."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1466,6 +1537,13 @@
    "ru": "Расскажите о случае, когда кто-то что-то вам предложил, пообещал или признал. Используйте suggested, promised, admitted, denied.",
    "targets": [
     "reporting-verbs"
+   ]
+  },
+  {
+   "id": "indirect-questions.s1",
+   "ru": "Вы приехали в незнакомый город. Придумайте несколько вежливых вопросов прохожему: как пройти, когда работает музей, где можно поесть.",
+   "targets": [
+    "indirect-questions"
    ]
   }
  ]

@@ -1367,6 +1367,76 @@
      "explainRu": "Had better — это уже предупреждение: если не позвонишь, будут проблемы. После него глагол без to."
     }
    ]
+  },
+  {
+   "id": "why-dont-we.t1",
+   "constructionIds": [
+    "why-dont-we"
+   ],
+   "base": "Why don't we take a walk?",
+   "steps": [
+    {
+     "instructionRu": "Скажите то же через let's.",
+     "answers": [
+      "Let's take a walk.",
+      "Let us take a walk."
+     ],
+     "explainRu": "Let's + глагол без to — то же предложение."
+    },
+    {
+     "instructionRu": "Предложите НЕ идти: «давайте не пойдём гулять».",
+     "answers": [
+      "Let's not take a walk.",
+      "Let us not take a walk."
+     ],
+     "explainRu": "Отрицание: let's not + V."
+    },
+    {
+     "instructionRu": "Добавьте время: «после обеда» (after lunch).",
+     "answers": [
+      "Why don't we take a walk after lunch?",
+      "After lunch, why don't we take a walk?",
+      "Let's take a walk after lunch.",
+      "Let us take a walk after lunch."
+     ],
+     "explainRu": "Время ставим в конец или в начало."
+    }
+   ]
+  },
+  {
+   "id": "its-time-to.t1",
+   "constructionIds": [
+    "its-time-to"
+   ],
+   "base": "It's time to go.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что ещё НЕ пора.",
+     "answers": [
+      "It's not time to go.",
+      "It is not time to go.",
+      "It isn't time to go."
+     ],
+     "explainRu": "Отрицание: it's not time to + V."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Пора идти?»",
+     "answers": [
+      "Is it time to go?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд: Is it time to + V?"
+    },
+    {
+     "instructionRu": "Скажите: «Пора ужинать» (have dinner).",
+     "answers": [
+      "It's time to have dinner.",
+      "It is time to have dinner.",
+      "It's time to eat dinner.",
+      "It is time to eat dinner."
+     ],
+     "explainRu": "It's time to + глагол без изменений."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1446,6 +1516,20 @@
    "ru": "Вы планируете вечер с друзьями. Предложите несколько вариантов: куда пойти и что сделать вместе.",
    "targets": [
     "why-dont-we"
+   ]
+  },
+  {
+   "id": "had-better.s1",
+   "ru": "Дайте совет другу, который собирается в долгую поездку на машине: что ему лучше сделать до выезда и чего лучше не делать. Что бы вы проверили в первую очередь?",
+   "targets": [
+    "had-better"
+   ]
+  },
+  {
+   "id": "its-time-to.s1",
+   "ru": "Расскажите, что вам пора сделать в ближайшее время: дома, на работе или в жизни. Что давно пора было изменить?",
+   "targets": [
+    "its-time-to"
    ]
   }
  ]

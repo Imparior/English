@@ -164,6 +164,7 @@ export function lintContent(pack: ContentPack, options: Partial<LintOptions> = {
     }
   };
   for (const e of pack.examples) variantChecks(e.id, [e.en, ...e.altEn], e.constructionIds);
+  // transform steps move between neighbouring constructions on purpose (a question, a negative, "use let instead"), so only the contraction rules apply to them
   for (const t of pack.transforms) t.steps.forEach((s, i) => variantChecks(`${t.id}[${i}]`, s.answers, []));
   if (Object.keys(o.markers).length) {
     for (const c of pack.constructions) if (!o.markers[c.id] && pack.examples.some((e) => e.constructionIds.includes(c.id))) warn('marker-missing', `construction ${c.id} has no marker (src/content/markers.ts)`, c.id);

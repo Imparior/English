@@ -1404,6 +1404,41 @@
      "explainRu": "Should have + V3: надо было, но не сделал."
     }
    ]
+  },
+  {
+   "id": "need-to.t1",
+   "constructionIds": [
+    "need-to"
+   ],
+   "base": "I need to call my mom.",
+   "steps": [
+    {
+     "instructionRu": "Сделайте предложение отрицательным: «мне не нужно звонить маме».",
+     "answers": [
+      "I don't need to call my mom.",
+      "I do not need to call my mom.",
+      "I don't need to call my mother.",
+      "I do not need to call my mother."
+     ],
+     "explainRu": "Отрицание: don't need to + V."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Тебе нужно позвонить маме?»",
+     "answers": [
+      "Do you need to call your mom?",
+      "Do you need to call your mother?"
+     ],
+     "explainRu": "В вопросе нужен do: Do you need to + V?"
+    },
+    {
+     "instructionRu": "Скажите то же про него (he).",
+     "answers": [
+      "He needs to call his mom.",
+      "He needs to call his mother."
+     ],
+     "explainRu": "С he: needs to."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1483,6 +1518,21 @@
    "ru": "Расскажите о недавней ошибке или неудаче. Что вам надо было сделать иначе и что, возможно, пошло не так? Говорите 30-60 секунд.",
    "targets": [
     "modal-perfect"
+   ]
+  },
+  {
+   "id": "might-may-could.s1",
+   "ru": "Расскажите о планах на выходные или отпуск, когда ещё ничего не решено: что вы, возможно, сделаете и что ещё может случиться.",
+   "targets": [
+    "might-may-could"
+   ]
+  },
+  {
+   "id": "need-to.s1",
+   "ru": "Расскажите, что вам нужно сделать на этой неделе и чего делать не нужно. Что можно отложить?",
+   "targets": [
+    "need-to",
+    "have-to"
    ]
   }
  ]

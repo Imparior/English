@@ -1365,6 +1365,70 @@
      "explainRu": "Wish меняется по лицам (he wishes), а следующий глагол остаётся в прошедшем: lived."
     }
    ]
+  },
+  {
+   "id": "turn-out.t1",
+   "constructionIds": [
+    "turn-out"
+   ],
+   "base": "It turned out to be easy.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через turned out that: «Оказалось, что это было легко».",
+     "answers": [
+      "It turned out that it was easy.",
+      "It turned out it was easy."
+     ],
+     "explainRu": "После turn out that идёт полное предложение."
+    },
+    {
+     "instructionRu": "Скажите: «Отель оказался далеко» (The hotel ... far away).",
+     "answers": [
+      "The hotel turned out to be far away."
+     ],
+     "explainRu": "Turn out to be + прилагательное."
+    },
+    {
+     "instructionRu": "Скажите через as it turned out: «Как оказалось, это было легко».",
+     "answers": [
+      "As it turned out, it was easy.",
+      "It was easy, as it turned out."
+     ],
+     "explainRu": "As it turned out можно ставить в начало или в конец."
+    }
+   ]
+  },
+  {
+   "id": "by-the-time.t1",
+   "constructionIds": [
+    "by-the-time"
+   ],
+   "base": "By the time I arrived, the show had started.",
+   "steps": [
+    {
+     "instructionRu": "Поменяйте части предложения местами.",
+     "answers": [
+      "The show had started by the time I arrived."
+     ],
+     "explainRu": "Без запятой, если by the time стоит во второй части."
+    },
+    {
+     "instructionRu": "Скажите про будущее: «К тому времени, как ты придёшь, шоу уже начнётся».",
+     "answers": [
+      "By the time you arrive, the show will have started.",
+      "The show will have started by the time you arrive."
+     ],
+     "explainRu": "В части с by the time — настоящее, в главной — will have + V3."
+    },
+    {
+     "instructionRu": "Скажите про нас (we): «К тому времени, как мы приехали...».",
+     "answers": [
+      "By the time we arrived, the show had started.",
+      "The show had started by the time we arrived."
+     ],
+     "explainRu": "Меняется только подлежащее."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1444,6 +1508,20 @@
    "ru": "Расскажите, о чём вы жалеете в своей нынешней жизни: что хотели бы изменить в работе, доме или городе? Говорите 30-60 секунд.",
    "targets": [
     "wish-past"
+   ]
+  },
+  {
+   "id": "turn-out.s1",
+   "ru": "Расскажите о случае, когда всё оказалось не так, как вы ожидали: поездка, знакомство или новая работа. Что оказалось лучше или хуже?",
+   "targets": [
+    "turn-out"
+   ]
+  },
+  {
+   "id": "by-the-time.s1",
+   "ru": "Опишите свой обычный вечер или утро и отметьте, что уже должно быть сделано к определённому часу. Что вы успеваете, а что нет?",
+   "targets": [
+    "by-the-time"
    ]
   }
  ]

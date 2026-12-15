@@ -1455,6 +1455,40 @@
      "explainRu": "Plan to + V значит «планировать». Можно и planning to."
     }
    ]
+  },
+  {
+   "id": "be-likely-to.t1",
+   "constructionIds": [
+    "be-likely-to"
+   ],
+   "base": "It is likely to rain tomorrow.",
+   "steps": [
+    {
+     "instructionRu": "Скажите, что дождь маловероятен (unlikely).",
+     "answers": [
+      "It is unlikely to rain tomorrow.",
+      "It's unlikely to rain tomorrow.",
+      "It isn't likely to rain tomorrow.",
+      "It is not likely to rain tomorrow."
+     ],
+     "explainRu": "Отрицание: unlikely to или not likely to."
+    },
+    {
+     "instructionRu": "Задайте вопрос: «Завтра, вероятно, будет дождь?»",
+     "answers": [
+      "Is it likely to rain tomorrow?"
+     ],
+     "explainRu": "В вопросе is выходит вперёд: Is it likely to + V?"
+    },
+    {
+     "instructionRu": "Скажите: «Команда, скорее всего, выиграет» (The team ... win).",
+     "answers": [
+      "The team is likely to win.",
+      "The team's likely to win."
+     ],
+     "explainRu": "Be likely to + глагол в начальной форме: is likely to win."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1534,6 +1568,21 @@
    "ru": "Расскажите, чего вы ожидаете и на что надеетесь в следующем году: работа, дом, путешествия, хобби.",
    "targets": [
     "expect-to",
+    "be-going-to"
+   ]
+  },
+  {
+   "id": "be-about-to.s1",
+   "ru": "Опишите момент, когда вот-вот что-то должно произойти: начало матча, взлёт самолёта, концерт. Что происходит вокруг прямо перед этим?",
+   "targets": [
+    "be-about-to"
+   ]
+  },
+  {
+   "id": "be-likely-to.s1",
+   "ru": "Расскажите, что, скорее всего, произойдёт в вашем городе или у вас на работе в ближайшие месяцы, а что вряд ли.",
+   "targets": [
+    "be-likely-to",
     "be-going-to"
    ]
   }

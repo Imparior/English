@@ -1327,6 +1327,109 @@
      "explainRu": "Such + a + прилагательное + существительное (a hot day)."
     }
    ]
+  },
+  {
+   "id": "in-order-to.t1",
+   "constructionIds": [
+    "in-order-to"
+   ],
+   "base": "I got up early in order to catch the bus.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через so as to.",
+     "answers": [
+      "I got up early so as to catch the bus."
+     ],
+     "explainRu": "So as to = in order to."
+    },
+    {
+     "instructionRu": "Скажите через so that: «чтобы я мог успеть на автобус» (could).",
+     "answers": [
+      "I got up early so that I could catch the bus."
+     ],
+     "explainRu": "После so that идёт целое предложение, часто с could или can."
+    },
+    {
+     "instructionRu": "Скажите: «Я встал рано, чтобы не опоздать» (not to be late).",
+     "answers": [
+      "I got up early in order not to be late.",
+      "I got up early so as not to be late.",
+      "I got up early so that I wouldn't be late.",
+      "I got up early so that I would not be late."
+     ],
+     "explainRu": "Отрицание: in order not to, so as not to."
+    }
+   ]
+  },
+  {
+   "id": "the-more-the-more.t1",
+   "constructionIds": [
+    "the-more-the-more"
+   ],
+   "base": "The more I practice, the better I play.",
+   "steps": [
+    {
+     "instructionRu": "Составьте по образцу: «Чем больше я сплю, тем лучше себя чувствую» (sleep, feel).",
+     "answers": [
+      "The more I sleep, the better I feel."
+     ],
+     "explainRu": "The + сравнительная степень, the + сравнительная степень."
+    },
+    {
+     "instructionRu": "Составьте по образцу: «Чем раньше, тем лучше» (sooner).",
+     "answers": [
+      "The sooner, the better."
+     ],
+     "explainRu": "Сокращённая форма: The + сравнительная, the + сравнительная."
+    },
+    {
+     "instructionRu": "Составьте по образцу: «Чем больше я ем, тем меньше у меня энергии» (eat, less energy).",
+     "answers": [
+      "The more I eat, the less energy I have."
+     ],
+     "explainRu": "Используем the more ... the less."
+    }
+   ]
+  },
+  {
+   "id": "opinion-phrases.t1",
+   "constructionIds": [
+    "opinion-phrases"
+   ],
+   "base": "I'd say it's too late.",
+   "steps": [
+    {
+     "instructionRu": "Скажите через it seems to me.",
+     "answers": [
+      "It seems to me that it's too late.",
+      "It seems to me that it is too late.",
+      "It seems to me it's too late.",
+      "It seems to me it is too late."
+     ],
+     "explainRu": "It seems to me (that) + предложение."
+    },
+    {
+     "instructionRu": "Скажите через as far as I'm concerned.",
+     "answers": [
+      "As far as I'm concerned, it's too late.",
+      "As far as I'm concerned, it is too late.",
+      "As far as I am concerned, it is too late.",
+      "It's too late as far as I'm concerned.",
+      "It is too late as far as I'm concerned."
+     ],
+     "explainRu": "As far as I'm concerned — в начале через запятую."
+    },
+    {
+     "instructionRu": "Скажите: «Я бы сказал, что шоу слишком длинное» (the show, too long).",
+     "answers": [
+      "I'd say the show is too long.",
+      "I would say the show is too long.",
+      "I'd say that the show is too long.",
+      "I would say that the show is too long."
+     ],
+     "explainRu": "I'd say + предложение: that можно опустить."
+    }
+   ]
   }
  ],
  "questions": [
@@ -1406,6 +1509,20 @@
    "ru": "Выскажите мнение: где лучше жить, в большом городе или в небольшом городке. Используйте I'd say, it seems to me, as far as I'm concerned.",
    "targets": [
     "opinion-phrases"
+   ]
+  },
+  {
+   "id": "the-more-the-more.s1",
+   "ru": "Расскажите о привычках, где результат зависит от усилий: спорт, учёба, сон. Что вы замечали: чем больше вы делаете, тем лучше или хуже становится результат?",
+   "targets": [
+    "the-more-the-more"
+   ]
+  },
+  {
+   "id": "so-such-enough.s1",
+   "ru": "Расскажите о самом утомительном, красивом или дорогом месте, где вы были, и объясните, почему оно произвело такое впечатление.",
+   "targets": [
+    "so-such-enough"
    ]
   }
  ]
