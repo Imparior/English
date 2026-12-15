@@ -78,8 +78,8 @@ export function review(
   return { state, moved: idx - base.intervalIdx, skipped, early, first };
 }
 
-/** Which attempts feed the SRS: everything except the first meaning screen. */
-export const feedsSrs = (a: Pick<Attempt, 'phase'>) => a.phase !== 'learn';
+/** Which attempts feed the SRS: everything except the first meaning screen and the placement diagnostic. */
+export const feedsSrs = (a: Pick<Attempt, 'phase'>) => a.phase !== 'learn' && a.phase !== 'diagnostic';
 
 export function applyToSkills(skills: SkillMap, a: Attempt): { skills: SkillMap; outcome: ReviewOutcome | null } {
   if (!feedsSrs(a)) return { skills, outcome: null };

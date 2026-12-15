@@ -14,7 +14,9 @@ export const MODES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
 export type Mode = (typeof MODES)[number];
 export const TRACK_OF_MODE: Record<Mode, Track> = { A: 'read', E: 'listen', B: 'produce', C: 'produce', D: 'produce', F: 'speak', G: 'speak', H: 'speak' };
 
-export type Phase = 'learn' | 'practice' | 'check' | 'delayed';
+/** `diagnostic`: an answer given in the placement diagnostic. It is saved in the log (so an AI review can see it) but never counts as a
+ * check or a delayed check: it does not move the ladder, the SRS, the weak-spot memory or the stats, and it does not introduce a construction. */
+export type Phase = 'learn' | 'practice' | 'check' | 'delayed' | 'diagnostic';
 export type Graded = 'auto' | 'self' | 'ai';
 /** 0 failed, 1 partly right / needed heavy help, 2 correct, 3 correct and easy. */
 export type Result = 0 | 1 | 2 | 3;
@@ -124,6 +126,14 @@ export function ensureAttemptIds(attempts: Attempt[]): Attempt[] {
     return { ...a, id: makeAttemptId(a.ts, a.sessionId, n) };
   });
 }
+
+/** Modes that count for the delayed check (ladder stage 8 and retention): the learner produces the sentence himself (B, C, D typed; G, H spoken).
+ * Reading (A), listening (E) and shadowing (F) are plain reviews: seeing or hearing the construction again is not retention of using it. */
+export const DELAYED_MODES: readonly Mode[] = ['B', 'C', 'D', 'G', 'H'];
+export const isDelayedMode = (m: Mode) => DELAYED_MODES.includes(m);
+
+/** Hint kind of the construction card that stage 1-4 produce tasks (mode C) show by themselves. Not something the learner asked for. */
+export const STAGE_CARD_HINT = 'stage-card';
 
 /** A clean attempt: correct and no hint. */
 export const isClean = (a: { result: number; hints: number }) => a.result >= 2 && a.hints === 0;

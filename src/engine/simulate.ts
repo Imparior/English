@@ -176,6 +176,7 @@ export function simulate(o: SimOptions): SimResult {
     if (o.offDays?.includes(day)) continue;
     let now = SIM_START + day * DAY_MS;
     const sessionId = `s${day}`;
+    const planProgress = state.progress; // eligibility is judged on the state the plan was made from, not on what the session did since
     const planInput = { content, state, minutes, now, rnd, sessionId, maxOpen };
     const session = planSession(planInput);
     res.sessions.push(session);
@@ -199,11 +200,11 @@ export function simulate(o: SimOptions): SimResult {
         const skippedEligible = content.order.slice(0, idx).filter((id) => {
           if (unlockedBefore[id]) return false;
           const c = content.byId.get(id);
-          return !!c && c.prereq.every((p) => (unlockedBefore[p]?.level ?? -1) >= SETTLED_LEVEL) && !!content.examplesOf.get(id)?.length;
+          return !!c && c.prereq.every((p) => (planProgress[p]?.level ?? -1) >= SETTLED_LEVEL) && !!content.examplesOf.get(id)?.length;
         });
         res.unlocks.push({
           day, constructionId: t.constructionId, openBefore: openCount(state),
-          unmetPrereq: prereqs.filter((p) => (unlockedBefore[p]?.level ?? -1) < SETTLED_LEVEL), skippedEligible,
+          unmetPrereq: prereqs.filter((p) => (planProgress[p]?.level ?? -1) < SETTLED_LEVEL), skippedEligible,
         });
       }
       const ans = brain.answer(t.constructionId, t.track, difficulty, now, t.phase === 'learn');

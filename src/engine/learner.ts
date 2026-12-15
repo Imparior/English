@@ -26,6 +26,11 @@ export function introduce(state: LearnerState, constructionId: string, now: numb
 }
 
 export function applyAttempt(state: LearnerState, a: Attempt): ApplyResult {
+  if (a.phase === 'diagnostic') {
+    // a diagnostic answer is in the log for the AI review; it never opens a construction or moves a level
+    const seen = a.exampleId ? { ...state.seen, [a.exampleId]: a.ts } : state.seen;
+    return { state: { ...state, seen }, decision: 'ignored', srs: null };
+  }
   const withP = introduce(state, a.constructionId, a.ts);
   const step = stepProgress(withP.progress[a.constructionId] as ConstructionProgress, a);
   const { skills, outcome } = applyToSkills(withP.skills, a);

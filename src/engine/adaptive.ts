@@ -2,7 +2,7 @@
 // Level is computed from `check` and `delayed` attempts only (plus the one `learn` confirmation of stage 1).
 // Everything is a pure reducer over attempts: `stepProgress(progress, attempt)`; `deriveProgress` replays a log.
 import type { Difficulty, Topic } from '../content/types';
-import { type Attempt, DAY_MS, type Mode, isClean } from './types';
+import { type Attempt, DAY_MS, type Mode, STAGE_CARD_HINT, isClean, isDelayedMode } from './types';
 
 export const STAGES = [
   { stage: 1, id: 'meaning', ru: 'смысл', modes: [] as Mode[] },
@@ -75,9 +75,10 @@ export function targetDifficulty(p: Pick<ConstructionProgress, 'level' | 'holds'
 
 function counts(p: ConstructionProgress, a: Attempt): boolean {
   const stage = stageOf(p);
-  if (isOwned(p)) return a.phase === 'delayed';
+  if (a.phase === 'diagnostic') return false;
+  if (isOwned(p)) return a.phase === 'delayed' && isDelayedMode(a.mode);
   if (stage === 1) return a.phase === 'learn' && a.result >= 1;
-  if (stage === 8) return a.phase === 'delayed' && a.ts - p.enteredAt >= DELAYED_MIN_DAYS * DAY_MS;
+  if (stage === 8) return a.phase === 'delayed' && isDelayedMode(a.mode) && a.ts - p.enteredAt >= DELAYED_MIN_DAYS * DAY_MS;
   if (a.phase !== 'check') return false;
   const def = STAGES[stage - 1];
   if (!def || !def.modes.includes(a.mode)) return false;
@@ -94,12 +95,20 @@ export function sameDifficultyTail(entries: WindowEntry[], n = 2): WindowEntry[]
   return entries.filter((e) => e.difficulty === last.difficulty).slice(-n);
 }
 
+/** Hints the learner asked for. The construction card that stage 1-4 produce tasks show by themselves is not one: kind `stage-card`, and
+ * (for logs written before that kind existed) a `construction-card` in a mode C task while the construction is at stage 4 or below. */
+export function askedHints(a: Pick<Attempt, 'hints' | 'hintsUsed' | 'mode'>, stage: number): number {
+  if (!a.hintsUsed) return a.hints;
+  const builtIn = (k: string) => k === STAGE_CARD_HINT || (k === 'construction-card' && a.mode === 'C' && stage <= 4);
+  return a.hintsUsed.filter((h) => !builtIn(h.kind)).length;
+}
+
 /** Reducer: one attempt in, new progress + decision out. Pure (returns a new object). */
 export function stepProgress(prev: ConstructionProgress, a: Attempt): StepResult {
   let p: ConstructionProgress = { ...prev };
-  // weak-spot memory sees every non-learn attempt
-  if (a.phase !== 'learn') {
-    p.recent = [...p.recent, { result: a.result, clean: isClean(a) }].slice(-RECENT_MAX);
+  // weak-spot memory sees every practice, check and delayed attempt, but a built-in stage card is not a hint (M7); diagnostic answers are not seen at all
+  if (a.phase !== 'learn' && a.phase !== 'diagnostic') {
+    p.recent = [...p.recent, { result: a.result, clean: isClean({ result: a.result, hints: askedHints(a, stageOf(prev)) }) }].slice(-RECENT_MAX);
     p.lastTs = a.ts;
   }
   if (!counts(prev, a)) return { progress: p, decision: 'ignored' };
@@ -128,7 +137,8 @@ export function stepProgress(prev: ConstructionProgress, a: Attempt): StepResult
 
 function advance(p: ConstructionProgress, a: Attempt): ConstructionProgress {
   const stage = stageOf(p);
-  const homeTopics = stage === 5 ? [...new Set(p.window.map((e) => e.topic).filter((t): t is Topic => !!t))] : p.homeTopics;
+  // home topics = the topics of the two answers that passed stage 5, so stage 6 always has "another topic" to ask for
+  const homeTopics = stage === 5 ? [...new Set(sameDifficultyTail(p.window, 2).map((e) => e.topic).filter((t): t is Topic => !!t))] : p.homeTopics;
   return { ...p, level: Math.min(MAX_LEVEL, p.level + 1), enteredAt: a.ts, window: [], holds: 0, homeTopics, advances: p.advances + 1 };
 }
 

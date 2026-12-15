@@ -1,6 +1,6 @@
 // C · Конструкция: build the sentence from word tiles. Stages 1-4 show the construction (a hint, recorded); later stages hide it behind "Показать подсказку".
 import { useEffect, useMemo, useState } from 'react';
-import type { HintUse } from '../../../engine';
+import { STAGE_CARD_HINT, type HintUse } from '../../../engine';
 import { acceptedOf, buildTiles, evaluateTyped, fastFor, gradeOptions, tilesText, type TypedEvaluation } from '../../../session';
 import { Button, ConstructionCard, Foot, HintPanel, ModeHead, TaskCard, TaskLayout, WordTiles } from '../../components';
 import { MODE_META, TypedReview, skillOf, stageName, stageNow, suggestedQuick, useTaskClock } from './shared';
@@ -21,7 +21,7 @@ export function TrainerC({ rt, learner, queue, save, next, setDirty }: TrainerPr
   const [info, setInfo] = useState<SaveInfo | null>(null);
   const [grade, setGrade] = useState<0 | 1 | 2 | 3 | null>(null);
   const [tags, setTags] = useState<string[]>([]);
-  const hintsUsed: HintUse[] = showsCard || openHint ? [{ kind: 'construction-card', text: `${c.pattern} — ${c.meaningRu}` }] : [];
+  const hintsUsed: HintUse[] = showsCard || openHint ? [{ kind: showsCard ? STAGE_CARD_HINT : 'construction-card', text: `${c.pattern} — ${c.meaningRu}` }] : [];
   const text = tilesText(tiles, placed);
   const input = { text, accepted, hintsUsed, ...timing, fastMs: fastFor(task), promptRu: ex.ru, promptEn: ex.en };
   useEffect(() => { setDirty(placed.length > 0 && !ev); }, [placed, ev, setDirty]);
