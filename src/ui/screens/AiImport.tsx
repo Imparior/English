@@ -1,6 +1,6 @@
 // Tab «Импорт отчёта»: paste (or pick a file) -> parseAiReport against the real log -> preview of what changes -> confirm -> apply and persist.
 import { useEffect, useMemo, useState } from 'react';
-import { buildFixRequest, applyReport, type ReviewImportResult } from '../../ai';
+import { buildFixRequest, applyReport, planReportItems, type ReportItemsPlan, type ReviewImportResult, type SkipReason } from '../../ai';
 import type { Attempt, LearnerState } from '../../engine';
 import { plural } from '../../session';
 import { patchRecording } from '../../storage';
@@ -20,6 +20,11 @@ const ruError = (e: string): string =>
             : e;
 const RESULT_RU = ['Неверно', 'С ошибкой', 'Верно', 'Верно'];
 const VERDICT_RU = { correct: 'Верно', acceptable: 'Приемлемо', incorrect: 'Ошибка' } as const;
+const SKIP_RU: Record<SkipReason, string> = {
+  duplicate: 'этот отчёт уже был импортирован',
+  'no-progress': 'конструкцию ты ещё не начинал',
+  'already-graded': 'эту запись ты уже оценил сам',
+};
 
 interface Done { res: ReviewImportResult; undo: { changed: Attempt[]; attempts: Attempt[]; learner: LearnerState } | null }
 
@@ -35,6 +40,8 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
 
   const known = useMemo(() => app.content.constructions.map((c) => c.id), [app.content]);
   const byId = useMemo(() => new Map(app.attempts.map((a) => [a.id, a])), [app.attempts]);
+  const patternOf = (id: string) => app.content.byId.get(id)?.pattern ?? id;
+  const plan = useMemo<ReportItemsPlan | null>(() => (parsed?.ok && parsed.report ? planReportItems(parsed.report, { state: app.learner, attempts: app.attempts }) : null), [parsed, app.learner, app.attempts]);
   const check = (t = text) => setParsed(parseAiReport(t, { attempts: app.attempts, knownConstructionIds: known }));
   const reset = () => { setParsed(null); setDone(null); };
 
@@ -45,7 +52,12 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
       const before = { attempts: app.attempts, learner: app.learner };
       const res = applyReport(parsed.report, { state: app.learner, attempts: app.attempts, now: Date.now() });
       await app.replaceLog({ changed: res.changed, attempts: res.attempts, learner: res.state });
-      if (parsed.report.recordingId) await patchRecording(parsed.report.recordingId, { aiReport: { at: Date.now(), ...(parsed.report.reviewer ? { reviewer: parsed.report.reviewer } : {}), summary: parsed.report.summary.slice(0, 300) }, queued: false });
+      // the constructions the learner did not use are a note on the recording, not a failed answer
+      const notes = res.plan.notUsed.length ? ` Не использовал: ${res.plan.notUsed.map((i) => patternOf(i.constructionId)).join(', ')}.` : '';
+      const summary = `${parsed.report.summary.slice(0, 220)}${notes}`.slice(0, 300);
+      for (const rid of new Set([...(parsed.report.recordingId ? [parsed.report.recordingId] : []), ...parsed.report.recordingIds])) {
+        await patchRecording(rid, { aiReport: { at: Date.now(), ...(parsed.report.reviewer ? { reviewer: parsed.report.reviewer } : {}), summary }, queued: false });
+      }
       const originals = res.changed.flatMap((a) => { const o = byId.get(a.id); return o ? [o] : []; });
       setDone({ res, undo: res.added === 0 ? { changed: originals, attempts: before.attempts, learner: before.learner } : null });
       toast(`Применено: ${res.reviewed + res.added} ${plural(res.reviewed + res.added, 'запись', 'записи', 'записей')}`);
@@ -67,6 +79,12 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
           <BlockBody tight>
             <Verdict kind="ok" testId="import-done">Отчёт применён</Verdict>
             <FactTiles items={[{ value: r.reviewed, label: 'ответов проверено' }, { value: r.passToFail, label: 'зачтены зря' }, { value: r.failToPass, label: 'были верны', acc: r.failToPass > 0 }, ...(r.added ? [{ value: r.added, label: 'новых попыток' }] : [])].slice(0, 3)} />
+            {(r.plan.notUsed.length > 0 || r.plan.skipped.length > 0) && (
+              <p className="sec" data-testid="import-skipped">
+                {r.plan.notUsed.length > 0 && <>Не использовал: {r.plan.notUsed.map((i) => patternOf(i.constructionId)).join(', ')} (заметка, не ошибка). </>}
+                {r.plan.skipped.length > 0 && <>Без новой попытки: {r.plan.skipped.map((x) => `${patternOf(x.item.constructionId)} (${SKIP_RU[x.reason]})`).join('; ')}.</>}
+              </p>
+            )}
             <p className="sec">Оценка ИИ хранится в ответе (graded: ai), прежняя оценка сохранена. Ступени и повторения пересчитаны по журналу.</p>
             <Buttons>{done.undo && <Button onClick={() => void undo()} data-testid="undo">Отменить</Button>}<Button kind="p" onClick={reset}>Готово</Button></Buttons>
           </BlockBody>
@@ -96,7 +114,7 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
   // ---- preview
   if (parsed?.ok && parsed.report) {
     const rep = parsed.report, pv = parsed.preview;
-    const nothing = (pv?.applicable ?? 0) === 0 && rep.items.length === 0;
+    const nothing = (pv?.applicable ?? 0) === 0 && (plan?.add.length ?? 0) === 0;
     const reviewRows = rep.attemptReviews.slice(0, 8).map((r) => ({ r, a: byId.get(r.id) }));
     const dropped = parsed.dropped.length;
     // an answer review has no per-construction items: that warning is noise there
@@ -132,14 +150,16 @@ export function AiImport({ onPhase }: { onPhase: (p: ImportPhase) => void }) {
         {rep.items.length > 0 && (
           <Block head="РАЗБОР РАЗГОВОРА">
             <Rows>{rep.items.slice(0, 8).map((it, i) => (
-              <Row key={i} dense title={app.content.byId.get(it.constructionId)?.pattern ?? it.constructionId} sub={`${RESULT_RU[it.result]}${it.quote ? ` · «${it.quote}»` : ''}${it.note ? ` · ${it.note}` : ''}`} />
+              <Row key={i} dense title={app.content.byId.get(it.constructionId)?.pattern ?? it.constructionId} sub={`${it.used ? RESULT_RU[it.result] : 'Не использовал'}${it.quote ? ` · «${it.quote}»` : ''}${it.note ? ` · ${it.note}` : ''}`} />
             ))}</Rows>
           </Block>
         )}
         <Block head="ЧТО ИЗМЕНИТСЯ">
           <Rows>
             <Row dense title={`${pv?.changes.length ?? 0} ${plural(pv?.changes.length ?? 0, 'ответ', 'ответа', 'ответов')} сменят оценку`} sub={pv?.changes.length ? `${pv.passToFail} зачтены зря → в слабые места, ${pv.failToPass} верные → ступень выше` : 'оценки остаются, добавится отметка проверки ИИ'} />
-            {rep.items.length > 0 && <Row dense title={`${rep.items.length} ${plural(rep.items.length, 'новая попытка', 'новые попытки', 'новых попыток')} в журнале`} sub="проверки навыка «говорение», оценка ИИ" />}
+            {plan && plan.add.length > 0 && <Row dense title={`${plan.add.length} ${plural(plan.add.length, 'новая попытка', 'новые попытки', 'новых попыток')} в журнале`} sub="проверки навыка «говорение», оценка ИИ, по одной на конструкцию" />}
+            {plan && plan.notUsed.length > 0 && <Row dense title={`${plan.notUsed.length} ${plural(plan.notUsed.length, 'конструкция', 'конструкции', 'конструкций')} не использовано`} sub="только заметка, ошибкой не считается" testId="imp-not-used" />}
+            {plan && plan.skipped.length > 0 && <Row dense title={`${plan.skipped.length} без новой попытки`} sub={[...new Set(plan.skipped.map((x) => SKIP_RU[x.reason]))].join('; ')} testId="imp-skipped" />}
           </Rows>
           <BlockBody>
             <p className="meta">Оценка ИИ хранится отдельно (graded: ai), прежняя оценка не теряется.</p>

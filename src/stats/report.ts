@@ -1,7 +1,7 @@
 // AI report import: the learner pastes the JSON a chatbot wrote after analyzing a voice practice or recording.
 // Never trust it: parse, whitelist known keys only (everything else, "__proto__" included, is dropped and listed),
 // clip lengths, clamp numbers. Ideas from Piano store.js `clean`/`parseBackup`; nothing is shared with Piano.
-import { AI_VERDICTS, type AiVerdict, type Attempt, type AttemptReview, ERROR_TAG_IDS, type Result, makeAttemptId, reviewAttempt, sanitizeTags } from '../engine';
+import { AI_VERDICTS, type AiVerdict, type Attempt, type AttemptReview, ERROR_TAG_IDS, type Result, reviewAttempt, sanitizeTags } from '../engine';
 import type { Difficulty } from '../content/types';
 
 export const REPORT_FORMAT = 'english-trainer-ai-report';
@@ -11,7 +11,9 @@ export type ReportSource = (typeof REPORT_SOURCES)[number];
 
 export interface AiReportItem {
   constructionId: string;
-  /** 0 failed, 1 partly, 2 correct, 3 correct and easy. */
+  /** False = the learner never tried to use the construction. That is a note, not a failed check: it makes no attempt (M3). */
+  used: boolean;
+  /** 0 used and wrong, 1 partly, 2 correct, 3 correct and easy. Ignored when `used` is false. */
   result: Result;
   errorTags: string[];
   note: string;
@@ -30,7 +32,10 @@ export interface AiReport {
   v: number;
   source: ReportSource;
   createdAt: number | null;
+  /** The recording this report is about (copied from the prompt); null when it covers none or several. */
   recordingId: string | null;
+  /** Every recording the report covers (a recordings pack with several takes). */
+  recordingIds: string[];
   /** Who wrote the report (e.g. ChatGPT, Claude), copied into every applied review. */
   reviewer: string | null;
   summary: string;
@@ -46,7 +51,8 @@ export const REPORT_FIELDS: Record<string, string> = {
   v: `Schema version, ${REPORT_VERSION}.`,
   source: `Where the analysis comes from: ${REPORT_SOURCES.join(', ')}.`,
   createdAt: 'Optional, ms since 1970.',
-  recordingId: 'Optional id of the recording that was analyzed (copy it from the prompt).',
+  recordingId: 'Id of the recording this report is about (copy it from the prompt); null when it covers several or none.',
+  recordingIds: 'Ids of every recording the report covers (copy them from the prompt).',
   reviewer: 'Optional name of the AI that wrote the report, e.g. ChatGPT or Claude.',
   attemptReviews: 'Verdicts about saved answers, one entry per attempt id from the review queue (source answer-review).',
   'attemptReviews[].id': 'Attempt id from the queue (copy exactly). Ids that are not in the log are dropped.',
@@ -57,7 +63,8 @@ export const REPORT_FIELDS: Record<string, string> = {
   summary: 'Two or three sentences for the learner, in Russian.',
   items: 'One entry per construction that the learner tried to use.',
   'items[].constructionId': 'Construction id from the prompt (copy exactly).',
-  'items[].result': '0 not used or wrong, 1 partly right, 2 correct, 3 correct and natural.',
+  'items[].used': 'false when the learner never tried to use the construction (then it is only a note: result is ignored); true or absent otherwise.',
+  'items[].result': '0 used but wrong, 1 partly right, 2 correct, 3 correct and natural.',
   'items[].errorTags': 'Short lowercase tags: article, tense, aux, word-order, preposition, agreement, plural, verb-form, negation, pronoun, vocab, spelling, other.',
   'items[].note': 'What was wrong or good, one sentence, in Russian.',
   'items[].quote': 'The learner words in English that the note is about.',
@@ -104,12 +111,13 @@ export interface ParseReportResult {
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const ATTEMPT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const TAG_RE = /^[a-z0-9][a-z0-9-]{0,31}$/;
-const KNOWN_TOP = new Set(['format', 'v', 'source', 'createdAt', 'recordingId', 'reviewer', 'summary', 'items', 'attemptReviews', 'strengths', 'nextFocus']);
+const KNOWN_TOP = new Set(['format', 'v', 'source', 'createdAt', 'recordingId', 'recordingIds', 'reviewer', 'summary', 'items', 'attemptReviews', 'strengths', 'nextFocus']);
 const KNOWN_REVIEW = new Set(['id', 'verdict', 'correctedEn', 'noteRu', 'errorTags']);
 export const MAX_ATTEMPT_REVIEWS = 200;
 export const MAX_REVIEW_TEXT_CHARS = 300;
-const KNOWN_ITEM = new Set(['constructionId', 'result', 'errorTags', 'note', 'quote']);
+const KNOWN_ITEM = new Set(['constructionId', 'used', 'result', 'errorTags', 'note', 'quote']);
 const MAX_ITEMS = 60;
+const MAX_RECORDING_IDS = 50;
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
@@ -167,6 +175,7 @@ export function parseAiReport(text: string, opts: ParseReportOptions = {}): Pars
   if (source !== raw.source) warnings.push('source missing or unknown: used "text".');
   const createdAt = typeof raw.createdAt === 'number' && Number.isFinite(raw.createdAt) && raw.createdAt > 0 && raw.createdAt < 4e12 ? Math.round(raw.createdAt) : null;
   const rec = typeof raw.recordingId === 'string' && ID_RE.test(raw.recordingId) ? raw.recordingId : null;
+  const recIds = [...new Set([...(rec ? [rec] : []), ...(Array.isArray(raw.recordingIds) ? raw.recordingIds : []).filter((x): x is string => typeof x === 'string' && ID_RE.test(x))])].slice(0, MAX_RECORDING_IDS);
 
   const knownAttempts = opts.attempts ? new Set(opts.attempts.flatMap((a) => (a.id ? [a.id] : []))) : opts.knownAttemptIds ? new Set(opts.knownAttemptIds) : null;
   const attemptReviews: AttemptReviewItem[] = [];
@@ -209,12 +218,23 @@ export function parseAiReport(text: string, opts: ParseReportOptions = {}): Pars
     const tags = Array.isArray(it.errorTags)
       ? [...new Set(it.errorTags.map((t) => cleanText(t, 32).toLowerCase()).filter((t) => TAG_RE.test(t)))].slice(0, 8)
       : [];
-    items.push({ constructionId: id, result: Math.max(0, Math.min(3, Math.round(r))) as Result, errorTags: tags, note: cleanText(it.note, 500), quote: cleanText(it.quote, 300) });
+    const used = it.used !== false;
+    const row: AiReportItem = {
+      constructionId: id, used, result: used ? (Math.max(0, Math.min(3, Math.round(r))) as Result) : 0, errorTags: used ? tags : [], note: cleanText(it.note, 500), quote: cleanText(it.quote, 300),
+    };
+    // one item per construction per report: a second one is folded into the first, the weaker result wins, so one conversation cannot move a level twice
+    const at = items.findIndex((x) => x.constructionId === id);
+    if (at < 0) items.push(row);
+    else {
+      items[at] = mergeItems(items[at] as AiReportItem, row);
+      dropped.push(`items[${i}]`);
+      warnings.push(`items[${i}]: "${id}" is already in the report, the two were merged into one.`);
+    }
   });
   if (rawItems.length > maxItems) warnings.push(`only the first ${maxItems} items were read.`);
   const list = (x: unknown) => (Array.isArray(x) ? x.map((s) => cleanText(s, 200)).filter(Boolean).slice(0, 5) : []);
   const report: AiReport = {
-    format: REPORT_FORMAT, v: raw.v, source, createdAt, recordingId: rec, reviewer: cleanText(raw.reviewer, 40) || null,
+    format: REPORT_FORMAT, v: raw.v, source, createdAt, recordingId: rec, recordingIds: recIds, reviewer: cleanText(raw.reviewer, 40) || null,
     summary: cleanText(raw.summary, 2000), items, attemptReviews,
     strengths: list(raw.strengths), nextFocus: list(raw.nextFocus),
   };
@@ -225,32 +245,71 @@ export function parseAiReport(text: string, opts: ParseReportOptions = {}): Pars
 
 export interface ReportToAttemptsContext {
   now: number;
-  sessionId: string;
+  /** Default: `ai-<fingerprint>`, the same for the same report. */
+  sessionId?: string;
+  /** Fingerprint of the WHOLE report when `report.items` was already filtered (default: computed from `report`). */
+  fingerprint?: string;
   /** Mode of the voice task: G quick answer or H free speech. */
   mode?: 'G' | 'H';
   difficulty?: Difficulty;
   /** Attempts already logged per construction, to number the new ones. */
   attemptNo?: Record<string, number>;
   recordingId?: string;
-  /** Counter of the first new attempt in this session, for `makeAttemptId` (default 0). */
-  firstCounter?: number;
 }
 
-/** Turn a validated report into check attempts of the speak track, graded by the AI. */
+/** Turn a validated report into check attempts of the speak track, graded by the AI: one per construction, only for items the learner really used.
+ * The id is stable (report fingerprint + construction), so the same report always makes the same attempts and a re-import can be recognised. */
 export function reportToAttempts(report: AiReport, ctx: ReportToAttemptsContext): Attempt[] {
   const counts = { ...(ctx.attemptNo ?? {}) };
   const rec = ctx.recordingId ?? report.recordingId ?? undefined;
-  return report.items.map((it, i) => {
+  const fp = ctx.fingerprint ?? reportFingerprint(report);
+  const sessionId = ctx.sessionId ?? `ai-${fp}`;
+  const seen = new Set<string>();
+  const out: Attempt[] = [];
+  for (const it of report.items) {
+    if (!it.used || seen.has(it.constructionId)) continue;
+    seen.add(it.constructionId);
     counts[it.constructionId] = (counts[it.constructionId] ?? 0) + 1;
-    return {
-      id: makeAttemptId(ctx.now, ctx.sessionId, (ctx.firstCounter ?? 0) + i), ts: ctx.now, sessionId: ctx.sessionId, constructionId: it.constructionId, mode: ctx.mode ?? 'H', track: 'speak', phase: 'check',
+    out.push({
+      id: reportAttemptId(fp, it.constructionId), ts: ctx.now, sessionId, constructionId: it.constructionId, mode: ctx.mode ?? 'H', track: 'speak', phase: 'check',
       hints: 0, result: it.result, graded: 'ai', errorTags: it.errorTags, latencyMs: 0, durationMs: 0, difficulty: ctx.difficulty ?? 3,
       attemptNo: counts[it.constructionId] as number, ...(rec ? { recordingId: rec } : {}),
-    };
-  });
+    });
+  }
+  return out;
 }
 
 const pass = (r: number) => r >= 2;
+
+/** Two items of one construction in one report -> one. Used beats not used; among used the lower result wins; tags are united, the first note and quote stay. */
+export function mergeItems(a: AiReportItem, b: AiReportItem): AiReportItem {
+  if (a.used !== b.used) return a.used ? a : b;
+  const result = (a.used ? Math.min(a.result, b.result) : 0) as Result;
+  return {
+    constructionId: a.constructionId, used: a.used, result, errorTags: [...new Set([...a.errorTags, ...b.errorTags])].slice(0, 8),
+    note: a.note || b.note, quote: a.quote || b.quote,
+  };
+}
+
+/** Short stable fingerprint (cyrb53, base 36) of what the report says. The same report pasted twice gives the same one, whenever it is pasted. */
+export function reportFingerprint(report: AiReport): string {
+  const canon = JSON.stringify([
+    report.source, report.createdAt, report.recordingId, report.recordingIds, report.summary,
+    report.items.map((i) => [i.constructionId, i.used, i.result, i.errorTags, i.note, i.quote]),
+    report.attemptReviews.map((r) => [r.id, r.verdict, r.correctedEn ?? '', r.noteRu ?? '', r.errorTags]),
+  ]);
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < canon.length; i++) {
+    const ch = canon.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+/** Stable id of the attempt a report item makes: report fingerprint + construction. Importing the same report again finds it in the log and skips it. */
+export const reportAttemptId = (fingerprint: string, constructionId: string) => `r-${fingerprint}-${constructionId}`.slice(0, 120);
 
 /** What applying these reviews to the log would change (nothing is applied). Unknown ids are listed, not dropped silently. */
 export function previewAttemptReviews(reviews: AttemptReviewItem[], attempts: Attempt[]): ReviewPreview {

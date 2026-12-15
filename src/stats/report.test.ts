@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Attempt } from '../engine';
-import { REPORT_FORMAT, extractJson, parseAiReport, previewAttemptReviews, reportToAttempts, toAttemptReviews } from './report';
+import { REPORT_FORMAT, extractJson, parseAiReport, previewAttemptReviews, reportFingerprint, reportToAttempts, toAttemptReviews } from './report';
 
 const good = {
   format: REPORT_FORMAT, v: 1, source: 'voice-practice', recordingId: 'rec-1', summary: 'Хорошо получилось.',
@@ -34,7 +34,7 @@ describe('AI report import', () => {
     expect(r.dropped).toEqual(expect.arrayContaining(['__proto__', 'constructor', 'extra', 'items[0].__proto__', 'items[0].evil']));
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
     expect(({} as Record<string, unknown>).admin).toBeUndefined();
-    expect(Object.keys(r.report as object).sort()).toEqual(['attemptReviews', 'createdAt', 'format', 'items', 'nextFocus', 'recordingId', 'reviewer', 'source', 'strengths', 'summary', 'v']);
+    expect(Object.keys(r.report as object).sort()).toEqual(['attemptReviews', 'createdAt', 'format', 'items', 'nextFocus', 'recordingId', 'recordingIds', 'reviewer', 'source', 'strengths', 'summary', 'v']);
     expect(Object.getPrototypeOf(r.report)).toBe(Object.prototype);
     expect(r.warnings.join(' ')).toContain('__proto__');
   });
@@ -67,7 +67,7 @@ describe('AI report import', () => {
     expect(r.warnings.join(' ')).toContain('unknown construction');
   });
   it('limits the number of items', () => {
-    const items = Array.from({ length: 100 }, () => ({ constructionId: 'c1', result: 2 }));
+    const items = Array.from({ length: 100 }, (_, i) => ({ constructionId: `c${i}`, result: 2 }));
     expect(parseAiReport(JSON.stringify({ ...good, items })).report?.items).toHaveLength(60);
   });
   it('converts a report to AI-graded speak attempts', () => {
@@ -175,9 +175,45 @@ describe('attemptReviews import', () => {
     expect(toAttemptReviews(r.report!, { now: 1, reviewer: 'Me' })[0]?.reviewer).toBe('Me');
   });
 
-  it('report attempts get ids', () => {
+  it('report attempts get stable ids: report fingerprint + construction, the same whenever the report is imported', () => {
     const rep0 = parseAiReport(JSON.stringify(good)).report!;
-    const as = reportToAttempts(rep0, { now: 1000, sessionId: 's9', firstCounter: 7 });
-    expect(as.map((a) => a.id)).toEqual(['a-1000-s9-7', 'a-1000-s9-8']);
+    const fp = reportFingerprint(rep0);
+    const as = reportToAttempts(rep0, { now: 1000, sessionId: 's9' });
+    expect(as.map((a) => a.id)).toEqual([`r-${fp}-be-going-to`, `r-${fp}-will-future`]);
+    expect(reportToAttempts(rep0, { now: 999_999 }).map((a) => a.id)).toEqual(as.map((a) => a.id));
+    // the fingerprint follows the content, not the order of keys or the time of import
+    expect(reportFingerprint(parseAiReport(JSON.stringify({ ...good, strengths: ['other'] })).report!)).toBe(fp);
+    expect(reportFingerprint(parseAiReport(JSON.stringify({ ...good, summary: 'Другое.' })).report!)).not.toBe(fp);
+  });
+  it('one item per construction per report: duplicates are merged, the weaker result wins (M3)', () => {
+    const r = parseAiReport(JSON.stringify({
+      ...good, items: [
+        { constructionId: 'c1', result: 3, errorTags: ['article'], note: 'a', quote: 'q1' },
+        { constructionId: 'c2', result: 2 },
+        { constructionId: 'c1', result: 1, errorTags: ['tense', 'article'], note: 'b' },
+      ],
+    }));
+    expect(r.report?.items).toHaveLength(2);
+    expect(r.report?.items[0]).toMatchObject({ constructionId: 'c1', used: true, result: 1, errorTags: ['article', 'tense'], note: 'a', quote: 'q1' });
+    expect(r.dropped).toContain('items[2]');
+    expect(r.warnings.join(' ')).toContain('merged');
+    const as = reportToAttempts(r.report!, { now: 1 });
+    expect(as.map((a) => a.constructionId)).toEqual(['c1', 'c2']);
+    // even a hand-made report with the same construction twice makes one attempt
+    expect(reportToAttempts({ ...r.report!, items: [r.report!.items[0]!, r.report!.items[0]!] }, { now: 1 })).toHaveLength(1);
+  });
+  it('"used": false is a note: no attempt, result and tags ignored (M3)', () => {
+    const r = parseAiReport(JSON.stringify({ ...good, items: [{ constructionId: 'c1', used: false, result: 0, errorTags: ['tense'], note: 'не звучало' }, { constructionId: 'c2', result: 2 }] }));
+    expect(r.report?.items[0]).toMatchObject({ used: false, result: 0, errorTags: [], note: 'не звучало' });
+    expect(reportToAttempts(r.report!, { now: 1 }).map((a) => a.constructionId)).toEqual(['c2']);
+    // used wins over not used when the same construction comes twice
+    const both = parseAiReport(JSON.stringify({ ...good, items: [{ constructionId: 'c1', used: false }, { constructionId: 'c1', result: 2 }] }));
+    expect(both.report?.items).toEqual([expect.objectContaining({ constructionId: 'c1', used: true, result: 2 })]);
+  });
+  it('recordingId and recordingIds are read and cleaned (M3)', () => {
+    const r = parseAiReport(JSON.stringify({ ...good, recordingId: 'rec-1', recordingIds: ['rec-1', 'rec-2', '../x', 5] }));
+    expect(r.report?.recordingId).toBe('rec-1');
+    expect(r.report?.recordingIds).toEqual(['rec-1', 'rec-2']);
+    expect(parseAiReport(JSON.stringify({ ...good, recordingId: null, recordingIds: ['rec-9'] })).report?.recordingIds).toEqual(['rec-9']);
   });
 });
