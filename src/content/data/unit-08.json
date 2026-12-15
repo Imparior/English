@@ -21,7 +21,7 @@
    "pattern": "turn out + to V / that + clause",
    "meaningRu": "оказаться на деле, выясниться (результат отличается от ожиданий или впечатления)",
    "explainRu": "Turn out говорит о том, что выяснилось позже. После него идёт to be / to V или that + предложение: It turned out that... В разговоре часто опускают it и that: «Turns out he was right». Время обычно прошедшее.",
-   "ruPitfall": "Забывают out: «It turned to be easy» — так нельзя, правильно «It turned out to be easy». Ещё не нужно добавлять лишнее to be that: «It turned out that it was easy».",
+   "ruPitfall": "Забывают out: \"It turned to be easy\" — так нельзя, правильно \"It turned out to be easy\". Ещё не смешивайте две схемы в одну: либо \"It turned out to be easy\", либо \"It turned out that it was easy\", но не \"It turned out to be that it was easy\".",
    "confusedWith": [
     "end-up-v-ing"
    ],
@@ -141,7 +141,7 @@
     },
     {
      "en": "all weekend.",
-     "ru": "на все выходные"
+     "ru": "все выходные"
     }
    ],
    "topic": "daily",
@@ -188,7 +188,7 @@
    "ru": "Я хотел пробежать пять миль, но в итоге просто шёл пешком.",
    "altEn": [
     "I wanted to run five miles, but I wound up walking.",
-    "I wanted to run five miles, but I ended up walking most of it."
+    "I wanted to run five miles, but I ended up walking instead."
    ],
    "blocks": [
     {

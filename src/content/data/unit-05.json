@@ -226,7 +226,7 @@
     },
     {
      "en": "a picture of us",
-     "ru": "снимок нас"
+     "ru": "наше фото"
     },
     {
      "en": "in front of the fountain?",
@@ -510,7 +510,7 @@
    "ru": "Здесь стоит подождать столик.",
    "altEn": [
     "It is worth waiting for a table here.",
-    "Here, it's worth waiting for a table."
+    "It's worth waiting for a table at this place."
    ],
    "blocks": [
     {
@@ -629,8 +629,7 @@
    "ru": "Не думаю, что стоит так много тратить на телефон, который заменишь через два года.",
    "altEn": [
     "I don't think it's worth spending so much money on a phone you'll replace in two years.",
-    "I don't think it's worth spending that much on a phone that you'll replace in two years.",
-    "I don't think spending so much on a phone you'll replace in two years is worth it."
+    "I don't think it's worth spending that much on a phone that you'll replace in two years."
    ],
    "blocks": [
     {

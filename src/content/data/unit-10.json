@@ -267,15 +267,15 @@
    "constructionIds": [
     "say-tell"
    ],
-   "en": "She said nothing to me, but she told her sister she was moving to Denver.",
+   "en": "She didn't say anything to me, but she told her sister she was moving to Denver.",
    "ru": "Мне она ничего не сказала, но сестре сообщила, что переезжает в Денвер.",
    "altEn": [
-    "She didn't say anything to me, but she told her sister that she was moving to Denver.",
-    "She didn't tell me anything, but she told her sister she was moving to Denver."
+    "She said nothing to me, but she told her sister she was moving to Denver.",
+    "She didn't tell me anything, but she told her sister that she was moving to Denver."
    ],
    "blocks": [
     {
-     "en": "She said nothing to me,",
+     "en": "She didn't say anything to me,",
      "ru": "Мне она ничего не сказала,"
     },
     {
@@ -801,7 +801,7 @@
     "i-wonder-if"
    ],
    "en": "I'm wondering whether we should postpone the launch.",
-   "ru": "Я думаю, стоит ли нам отложить запуск.",
+   "ru": "Я размышляю, стоит ли нам отложить запуск.",
    "altEn": [
     "I wonder whether we should postpone the launch.",
     "I wonder if we should postpone the launch.",
@@ -810,7 +810,7 @@
    "blocks": [
     {
      "en": "I'm wondering",
-     "ru": "Я думаю,"
+     "ru": "Я размышляю,"
     },
     {
      "en": "whether we should",

@@ -152,7 +152,6 @@
    "en": "Did you use to have long hair?",
    "ru": "У тебя раньше были длинные волосы?",
    "altEn": [
-    "Did you have long hair back then?",
     "Did you use to wear your hair long?"
    ],
    "blocks": [
@@ -346,7 +345,7 @@
    "en": "At my first job, I would stay late almost every Friday.",
    "ru": "На первой работе я почти каждую пятницу задерживался допоздна.",
    "altEn": [
-    "In my first job, I would stay late almost every Friday.",
+    "Almost every Friday at my first job, I would stay late.",
     "At my first job I would work late almost every Friday."
    ],
    "blocks": [
@@ -571,7 +570,7 @@
     "be-used-to"
    ],
    "en": "We're not used to tipping twenty percent yet.",
-   "ru": "Мы ещё не привыкли оставлять чаевые в двадцать процентов.",
+   "ru": "Мы ещё не привыкли оставлять двадцать процентов чаевых.",
    "altEn": [
     "We aren't used to tipping 20 percent yet.",
     "We're not used to leaving a twenty percent tip yet."
@@ -583,7 +582,7 @@
     },
     {
      "en": "tipping twenty percent",
-     "ru": "оставлять чаевые в двадцать процентов"
+     "ru": "оставлять двадцать процентов чаевых"
     },
     {
      "en": "yet.",
@@ -736,7 +735,7 @@
    "en": "It took us a while to get used to driving everywhere in Texas.",
    "ru": "Нам понадобилось время, чтобы привыкнуть ездить на машине повсюду в Техасе.",
    "altEn": [
-    "We needed a while to get used to driving everywhere in Texas.",
+    "It took a while for us to get used to driving everywhere in Texas.",
     "It took us some time to get used to driving everywhere in Texas."
    ],
    "blocks": [
@@ -799,7 +798,6 @@
    "en": "I was sleeping when you called.",
    "ru": "Я спал, когда ты позвонил.",
    "altEn": [
-    "I was asleep when you called.",
     "When you called, I was sleeping."
    ],
    "blocks": [
@@ -877,7 +875,7 @@
     "past-simple-vs-continuous"
    ],
    "en": "I was presenting the results when the projector stopped working.",
-   "ru": "Я представлял результаты, когда проектор перестал работать.",
+   "ru": "Я докладывал результаты, когда проектор перестал работать.",
    "altEn": [
     "I was presenting the results when the projector broke.",
     "When the projector stopped working, I was presenting the results."
@@ -885,7 +883,7 @@
    "blocks": [
     {
      "en": "I was presenting",
-     "ru": "я представлял"
+     "ru": "я докладывал"
     },
     {
      "en": "the results",

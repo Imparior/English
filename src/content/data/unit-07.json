@@ -465,7 +465,7 @@
     "second-conditional"
    ],
    "en": "If I had more time, I'd cook more.",
-   "ru": "Если бы у меня было больше времени, я бы чаще готовил.",
+   "ru": "Если бы у меня было больше времени, я бы больше готовил.",
    "altEn": [
     "I'd cook more if I had more time.",
     "I would cook more if I had more time."
@@ -481,7 +481,7 @@
     },
     {
      "en": "more.",
-     "ru": "чаще"
+     "ru": "больше"
     }
    ],
    "topic": "daily",
@@ -889,7 +889,7 @@
     "unless-as-long-as"
    ],
    "en": "We can't start unless everyone is here.",
-   "ru": "Мы не можем начать, пока все не соберутся.",
+   "ru": "Мы не можем начать, если не все на месте.",
    "altEn": [
     "Unless everyone is here, we can't start.",
     "We can't start until everyone is here."
@@ -901,11 +901,11 @@
     },
     {
      "en": "unless",
-     "ru": "пока"
+     "ru": "если только"
     },
     {
      "en": "everyone is here.",
-     "ru": "все не соберутся"
+     "ru": "не все на месте"
     }
    ],
    "topic": "work",
@@ -1065,7 +1065,8 @@
      "instructionRu": "Сделайте результат отрицательным: «я бы не купил дом».",
      "answers": [
       "If I had more money, I wouldn't buy a house.",
-      "If I had more money, I would not buy a house."
+      "If I had more money, I would not buy a house.",
+      "I wouldn't buy a house if I had more money."
      ],
      "explainRu": "Отрицание ставится в главной части: would not (wouldn't). If-часть не меняется."
     },
@@ -1073,7 +1074,8 @@
      "instructionRu": "Расскажите о ней: «Если бы у неё было больше денег, она бы купила дом».",
      "answers": [
       "If she had more money, she would buy a house.",
-      "If she had more money, she'd buy a house."
+      "If she had more money, she'd buy a house.",
+      "She would buy a house if she had more money."
      ],
      "explainRu": "В if-части had для всех лиц, would не меняется по лицам."
     },

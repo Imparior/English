@@ -21,7 +21,7 @@
    "pattern": "have been to / have gone to",
    "meaningRu": "был и вернулся / уехал и ещё там",
    "explainRu": "Have been to + место: человек там побывал и уже вернулся (или бывал вообще). Have gone to + место: человек уехал и сейчас там или в пути. Сравните: She's been to Chicago (бывала) и She's gone to Chicago (она сейчас там). Для опыта часто спрашивают: Have you been to ...?",
-   "ruPitfall": "Русское «он ездил / он уехал» не показывает, вернулся ли человек. Поэтому говорят \"She has gone to the store\", когда она уже вернулась. Нужно \"She has been to the store\". Ещё ошибка: \"I have been in Paris\" про поездку; для визита нужно \"I have been to Paris\".",
+   "ruPitfall": "Русское «он ездил / он уехал» не показывает, вернулся ли человек. Поэтому говорят \"She has gone to the store\", когда она уже вернулась. Нужно \"She has been to the store\". Ещё ошибка: \"I have been in Paris\" про разовую поездку звучит неестественно: «побывал» это \"I have been to Paris\".",
    "confusedWith": [
     "present-perfect",
     "ever-never"
@@ -327,8 +327,7 @@
    "en": "Where's Tom? He's gone to the store.",
    "ru": "Где Том? Он ушёл в магазин.",
    "altEn": [
-    "Where is Tom? He has gone to the store.",
-    "Where's Tom? He went to the store."
+    "Where is Tom? He has gone to the store."
    ],
    "blocks": [
     {
@@ -586,7 +585,7 @@
    "en": "Don't turn on the TV, the baby has just fallen asleep.",
    "ru": "Не включай телевизор, ребёнок только что уснул.",
    "altEn": [
-    "Don't turn on the TV. The baby has just fallen asleep.",
+    "Don't turn on the TV, the baby just fell asleep.",
     "Don't turn the TV on, the baby has just fallen asleep."
    ],
    "blocks": [
@@ -754,7 +753,6 @@
    "en": "I haven't seen my grandparents for almost a year.",
    "ru": "Я не видел бабушку с дедушкой почти год.",
    "altEn": [
-    "I haven't seen my grandparents in almost a year.",
     "I haven't seen my grandma and grandpa for almost a year."
    ],
    "blocks": [
@@ -926,7 +924,7 @@
    "ru": "Она никогда не водила машину по снегу.",
    "altEn": [
     "She has never driven in the snow.",
-    "She's never driven on snow."
+    "She has never driven a car in snow."
    ],
    "blocks": [
     {
@@ -973,7 +971,6 @@
    "en": "Have you ever worked with this client before?",
    "ru": "Вы когда-нибудь раньше работали с этим клиентом?",
    "altEn": [
-    "Have you worked with this client before?",
     "Have you ever done business with this client?"
    ],
    "blocks": [

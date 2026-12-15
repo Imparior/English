@@ -226,7 +226,7 @@
     "although-despite"
    ],
    "en": "Although tipping feels strange to many visitors, it is expected in American restaurants.",
-   "ru": "Хотя чаевые кажутся странными многим приезжим, в американских ресторанах их принято оставлять.",
+   "ru": "Хотя чаевые кажутся странными многим приезжим, их принято оставлять в американских ресторанах.",
    "altEn": [
     "Tipping is expected in American restaurants, although it feels strange to many visitors.",
     "Even though tipping feels strange to many visitors, it is expected in American restaurants."
@@ -242,11 +242,11 @@
     },
     {
      "en": "it is expected",
-     "ru": "в американских ресторанах"
+     "ru": "их принято оставлять"
     },
     {
      "en": "in American restaurants.",
-     "ru": "их принято оставлять."
+     "ru": "в американских ресторанах."
     }
    ],
    "topic": "usLife",
@@ -528,8 +528,7 @@
    "en": "The more I practice, the better I get.",
    "ru": "Чем больше я практикуюсь, тем лучше у меня получается.",
    "altEn": [
-    "The more I practice, the better I become.",
-    "The more I practice, the better I am."
+    "The more I practice, the better I become."
    ],
    "blocks": [
     {
@@ -1056,7 +1055,7 @@
    "ru": "Аренда в Сан-Франциско такая высокая, что многие не могут себе позволить жить там.",
    "altEn": [
     "Rent in San Francisco is so expensive that many people can't afford to live there.",
-    "Rent in San Francisco is so high that many people can't live there."
+    "Rent in San Francisco is so high that many people can't afford to live in the city."
    ],
    "blocks": [
     {

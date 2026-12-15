@@ -309,8 +309,7 @@
    "ru": "Я собираюсь приготовить ужин.",
    "altEn": [
     "I am going to cook dinner.",
-    "I'm going to cook dinner.",
-    "I'm going to fix dinner."
+    "I'm going to cook dinner."
    ],
    "blocks": [
     {
@@ -513,7 +512,7 @@
    "altEn": [
     "I am about to leave the house.",
     "I'm about to leave home.",
-    "I'm about to head out of the house."
+    "I'm about to head out."
    ],
    "blocks": [
     {
@@ -567,7 +566,7 @@
     "be-about-to"
    ],
    "en": "Sorry, I'm about to join a call.",
-   "ru": "Извини, я сейчас должен подключиться к звонку.",
+   "ru": "Извини, я сейчас подключусь к звонку.",
    "altEn": [
     "Sorry, I am about to join a call.",
     "Sorry, I'm about to hop on a call.",
@@ -754,8 +753,7 @@
    "ru": "Скорее всего, мы закончим отчёт к пятнице.",
    "altEn": [
     "We are likely to finish the report by Friday.",
-    "We're likely to get the report done by Friday.",
-    "We'll likely finish the report by Friday."
+    "We're likely to get the report done by Friday."
    ],
    "blocks": [
     {
@@ -1208,7 +1206,7 @@
      "explainRu": "Конструкция та же: be about to + глагол без to."
     },
     {
-     "instructionRu": "Поставьте в прошедшее время: «Поезд вот-вот должен был отправиться».",
+     "instructionRu": "Поставьте в прошедшее время: «Поезд уже собирался отправиться».",
      "answers": [
       "The train was about to leave."
      ],
@@ -1245,7 +1243,7 @@
       "I'm hoping to finish the report today.",
       "I am hoping to finish the report today."
      ],
-     "explainRu": "Hope to + V тоже без -ing. Hope выражает надежду, а expect — уверенность."
+     "explainRu": "После hope to тоже идёт глагол: hope to finish (допустимо и I'm hoping to finish). Hope выражает надежду, а expect — ожидание, основанное на расчёте."
     },
     {
      "instructionRu": "Скажите, что вы планируете это сделать, через plan.",

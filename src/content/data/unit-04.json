@@ -148,7 +148,6 @@
    "ru": "Вам удобнее встретиться утром?",
    "altEn": [
     "Would you rather have the meeting in the morning?",
-    "Would you prefer to meet in the morning?",
     "Would you rather have a meeting in the morning?"
    ],
    "blocks": [
@@ -462,8 +461,7 @@
    "en": "You should drink more water.",
    "ru": "Тебе стоит пить больше воды.",
    "altEn": [
-    "You ought to drink more water.",
-    "You should be drinking more water."
+    "You ought to drink more water."
    ],
    "blocks": [
     {
@@ -989,7 +987,7 @@
    "altEn": [
     "It is time to renew your driver's license before the DMV gets busy.",
     "It's time to renew your driver's license before the DMV gets crowded.",
-    "It's time to renew your driver's license before the DMV fills up."
+    "It's time to renew your driver's license before the DMV gets packed."
    ],
    "blocks": [
     {

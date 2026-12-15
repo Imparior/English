@@ -107,7 +107,7 @@
    "blocks": [
     {
      "en": "English",
-     "ru": "Здесь"
+     "ru": "по-английски"
     },
     {
      "en": "is spoken",
@@ -115,7 +115,7 @@
     },
     {
      "en": "here.",
-     "ru": "по-английски."
+     "ru": "здесь"
     }
    ],
    "topic": "daily",
@@ -633,7 +633,7 @@
     "get-something-done"
    ],
    "en": "This year I had my taxes done by an accountant.",
-   "ru": "В этом году налоги мне оформлял бухгалтер.",
+   "ru": "В этом году налоги мне делал бухгалтер.",
    "altEn": [
     "This year I got my taxes done by an accountant.",
     "I had my taxes done by an accountant this year.",
@@ -646,7 +646,7 @@
     },
     {
      "en": "I had my taxes done",
-     "ru": "налоги мне оформлял"
+     "ru": "налоги мне делал"
     },
     {
      "en": "by an accountant.",
@@ -810,7 +810,7 @@
    "ru": "Дай мне знать, если тебе что-нибудь понадобится.",
    "altEn": [
     "Let me know if there's anything you need.",
-    "Let me know if you need anything else."
+    "Let me know if you need something."
    ],
    "blocks": [
     {
@@ -1011,7 +1011,7 @@
     "it-is-said-that"
    ],
    "en": "The company is said to be hiring dozens of engineers this year.",
-   "ru": "Компания, говорят, наймёт десятки инженеров в этом году.",
+   "ru": "Компания, говорят, нанимает десятки инженеров в этом году.",
    "altEn": [
     "It is said that the company is hiring dozens of engineers this year.",
     "They say the company is hiring dozens of engineers this year."
@@ -1023,7 +1023,7 @@
     },
     {
      "en": "is said to be hiring",
-     "ru": "говорят, наймёт"
+     "ru": "говорят, нанимает"
     },
     {
      "en": "dozens of engineers",
@@ -1209,7 +1209,6 @@
      "answers": [
       "Have you had your car fixed yet?",
       "Have you gotten your car fixed yet?",
-      "Have you got your car fixed yet?",
       "Have you had your car fixed?",
       "Have you gotten your car fixed?"
      ],
