@@ -174,11 +174,13 @@ test('settings are saved to the store and apply; storage and backup rows are rea
   await expect(page.locator('html')).toHaveAttribute('data-pal', 'graphite');
   await page.getByRole('group', { name: 'Скорость' }).getByRole('button', { name: '0,75' }).click();
   await page.getByRole('group', { name: 'Время по умолчанию' }).getByRole('button', { name: '30' }).click();
-  await page.getByRole('group', { name: 'Голос' }).getByRole('button', { name: 'Нейронный' }).click();
+  // the neural voice does not exist yet: no option that does nothing (audit L7)
+  await expect(page.getByRole('button', { name: 'Нейронный' })).toHaveCount(0);
+  await expect(page.getByTestId('voice-note')).toContainText('скоро');
   await page.getByText('Меньше анимации').click();
   await page.getByText('Показывать текст при аудировании').click();
   await expect.poll(async () => (await dumpDb(page, ['meta'])).meta.find((m: any) => m.key === 'settings')?.value).toMatchObject({
-    theme: 'dark', ttsRate: 0.75, defaultMinutes: 30, ttsVoice: 'neural', reduceMotion: true, showListeningText: true,
+    theme: 'dark', ttsRate: 0.75, defaultMinutes: 30, ttsVoice: 'system', reduceMotion: true, showListeningText: true,
   });
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-pal', 'graphite');

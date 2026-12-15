@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { pack } from '../content/data';
 import {
-  type Attempt, type LearnerState, type Result, applyAttempt, emptyLearner, indexContent, mulberry32, stageOf, applyDiagnostic, DAY_MS,
+  type Attempt, type LearnerState, type Result, applyAttempt, emptyLearner, indexContent, isClean, mulberry32, review as srsReview, stageOf, applyDiagnostic, DAY_MS,
 } from '../engine';
 import type { StoredSession, TaskResult } from '../storage';
 import {
   type Outcome, type ResolvedTask, PLAYABLE_MODES, acceptedOf, buildTiles, currentIsRecorded, currentTask, diffSegments, evaluateBlocks, evaluateSteps, evaluateTyped,
   finishNow, gradeOptions, homeModel, inDays, makePlan, meaningOptions, minutesLeft, moveNext, nextProbe, plural, recordTask, resolveTask, startSession, streakDays, summarize,
-  answerChoice, answerTyped, finishDiagnostic, startRecord, tilesText, toAttempt, unitStatus,
+  answerChoice, answerTyped, diagnosticAttempt, finishDiagnostic, startRecord, tilesText, toAttempt, unitStatus,
 } from '.';
 
 const content = indexContent(pack);
@@ -62,8 +62,26 @@ describe('answer record', () => {
     const g = evaluateTyped({ ...base, text: 'completely wrong words', selfGrade: 1, errorTags: ['vocab'] });
     expect(g.outcome).toMatchObject({ result: 1, graded: 'self', selfGrade: 1, autoVerdict: 'no-match', errorTags: ['vocab'], answerText: 'completely wrong words' });
   });
-  it('a self grade of 2+ carries no error tags', () => {
-    expect(evaluateTyped({ ...base, text: 'nope', selfGrade: 2, errorTags: ['vocab'] }).outcome?.errorTags).toEqual([]);
+  it('self grade buttons map to engine results 0, 1, 1, 2 and keep the button index; never 3 (H2)', () => {
+    const run = (selfGrade: 0 | 1 | 2 | 3) => evaluateTyped({ ...base, text: 'nope nope', selfGrade, errorTags: ['vocab'] }).outcome!;
+    expect([0, 1, 2, 3].map((g) => run(g as 0).result)).toEqual([0, 1, 1, 2]);
+    expect([0, 1, 2, 3].map((g) => run(g as 0).selfGrade)).toEqual([0, 1, 2, 3]);
+    expect([0, 1, 2, 3].every((g) => run(g as 0).graded === 'self')).toBe(true);
+    // "Почти" is not a clean pass
+    expect(isClean({ result: run(2).result, hints: 0 })).toBe(false);
+    expect(isClean({ result: run(3).result, hints: 0 })).toBe(true);
+  });
+  it('error tags are kept for every grade below Верно, dropped for Верно (H2)', () => {
+    const tags = (selfGrade: 0 | 1 | 2 | 3) => evaluateTyped({ ...base, text: 'nope', selfGrade, errorTags: ['vocab'] }).outcome?.errorTags;
+    expect([tags(0), tags(1), tags(2), tags(3)]).toEqual([['vocab'], ['vocab'], ['vocab'], []]);
+  });
+  it('"Не знаю" with the right answer typed in the box is result 0, graded self, text verbatim (H6)', () => {
+    const e = evaluateTyped({ ...base, text: `  ${ex.en}  `, gaveUp: true });
+    expect(e.check.kind).toBe('match'); // what the checker would have said
+    expect(e.outcome).toMatchObject({ result: 0, graded: 'self', selfGrade: 0, autoVerdict: 'no-match', answerText: `  ${ex.en}  `.slice(0, 1000) });
+    expect(evaluateTyped({ ...base, text: '', gaveUp: true }).outcome).toMatchObject({ result: 0, graded: 'self', answerText: '' });
+    // without the flag the same text is a clean automatic pass
+    expect(evaluateTyped({ ...base, text: ex.en }).outcome).toMatchObject({ graded: 'auto', autoVerdict: 'match' });
   });
   it('toAttempt fills the whole contract', () => {
     const o = evaluateTyped({ ...base, text: 'nope', hintsUsed: [{ kind: 'construction', text: 'p' }], selfGrade: 0, errorTags: ['tense', 'bogus'] }).outcome!;
@@ -74,6 +92,15 @@ describe('answer record', () => {
     });
     expect(a.errorTags).toEqual(['tense']); // only tags of the fixed list
   });
+  it('listening (E) saves plays and whether the text was shown; shown text is a hint (M10)', () => {
+    const task = { ...rt.task, mode: 'E' as const, track: 'listen' as const, phase: 'check' as const };
+    const e = evaluateBlocks(ex, [], { hintsUsed: [{ kind: 'text-shown', text: 'shown before the first play' }], latencyMs: 1000, durationMs: 4000, fastMs: 6000 });
+    const a = toAttempt({ ...rt, task }, { ...e, plays: 2, textShown: true }, { sessionId: 's1', counter: 0, ts: T0, attemptNo: 1 });
+    expect(a).toMatchObject({ mode: 'E', plays: 2, textShown: true, hints: 1, hintsUsed: [{ kind: 'text-shown' }] });
+    expect(a.result).toBeLessThanOrEqual(2); // a hinted answer is never "easy"
+    expect(toAttempt({ ...rt, task }, e, { sessionId: 's1', counter: 1, ts: T0, attemptNo: 2 }).plays).toBeUndefined();
+  });
+
   it('blocks (A, E): tapped blocks are saved as text; the learn confirmation counts as understood', () => {
     const o = evaluateBlocks(ex, [0, 0, 99], { hintsUsed: [], latencyMs: 1000, durationMs: 2000, fastMs: 6000 });
     expect(o.unclearBlocks).toEqual([ex.blocks[0]!.en]);
@@ -94,7 +121,16 @@ describe('answer record', () => {
   it('grade buttons show the next review the SRS would give', () => {
     const g = gradeOptions(undefined, task, 0, T0);
     expect(g.map((x) => x.label)).toEqual(['Неверно', 'С ошибкой', 'Почти', 'Верно']);
+    expect(g.map((x) => x.grade)).toEqual([0, 1, 2, 3]);
     expect(g.every((x) => x.next === 'завтра')).toBe(true);
+  });
+  it('the hint under each button is the interval of the result that button really gives (H2)', () => {
+    const skill = { constructionId: task.constructionId, track: task.track, intervalIdx: 2, due: T0, streak: 2, lapses: 0, last: T0 - 7 * 86_400_000, reps: 4, easy: 0 };
+    const g = gradeOptions(skill, task, 0, T0);
+    const real = (result: Result) => inDays(srsReview(skill, { constructionId: task.constructionId, track: task.track, result, hints: 0, ts: T0 }).state.due, T0);
+    expect(g.map((x) => x.next)).toEqual([real(0), real(1), real(1), real(2)]);
+    expect(g[1]!.next).toBe(g[2]!.next); // С ошибкой and Почти are the same hold
+    expect(g[3]!.next).not.toBe(g[2]!.next); // Верно moves the review out
   });
 });
 
@@ -141,6 +177,15 @@ describe('session runner', () => {
     expect(s.queue.every((t) => PLAYABLE_MODES.includes(t.mode))).toBe(true);
     expect(s.status).toBe('active');
     expect(currentTask(s)).toBe(s.queue[0]);
+  });
+
+  it('a device with no English voice gets no listening task E (M10)', () => {
+    const withE = startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1) });
+    expect(withE.queue.some((t) => t.mode === 'E')).toBe(true); // the fixture plan has listening tasks
+    const noE = startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1), caps: { listening: false } });
+    expect(noE.queue.some((t) => t.mode === 'E')).toBe(false);
+    expect(noE.queue.length).toBe(withE.queue.filter((t) => t.mode !== 'E').length);
+    expect(startSession({ content, learner, minutes: 30, now: T0, rnd: mulberry32(1), caps: { listening: true } }).queue).toEqual(withE.queue);
   });
 
   it('a whole session: every task becomes a full attempt, the learner state advances, the wrap-up is added once, it finishes', () => {
@@ -275,6 +320,20 @@ describe('diagnostic flow', () => {
     expect(unitStatus(5)).toBe('known');
     expect(unitStatus(2)).toBe('partly');
     expect(unitStatus(0)).toBe('new');
+  });
+  it('a typed probe answer is also an attempt with phase diagnostic, with the text as typed; choices and «Не знаю» are not (M9)', () => {
+    const p = plan.probes.find((x) => x.track === 'produce')!;
+    const ex = content.examples.get(p.exampleId)!;
+    const typed = answerTyped(p, { text: '  i used TO go  ', accepted: acceptedOf(ex), promptRu: ex.ru, at: T0 });
+    const a = diagnosticAttempt(p, typed, { example: ex, counter: 4, attemptNo: 1 })!;
+    expect(a).toMatchObject({
+      id: `a-${T0}-diagnostic-4`, ts: T0, sessionId: 'diagnostic', constructionId: p.constructionId, exampleId: ex.id, mode: 'B', track: 'produce', phase: 'diagnostic',
+      answerText: '  i used TO go  ', promptRu: ex.ru, promptEn: ex.en, hints: 0, graded: 'auto', acceptedSnapshot: acceptedOf(ex).slice(0, 20),
+    });
+    expect(a.autoVerdict).toBe(typed.correct ? 'match' : 'no-match');
+    expect(diagnosticAttempt(p, answerTyped(p, { text: '', accepted: acceptedOf(ex), promptRu: ex.ru, at: T0, skipped: true }), { example: ex, counter: 5, attemptNo: 1 })).toBeNull();
+    const read = plan.probes.find((x) => x.track === 'read')!;
+    expect(diagnosticAttempt(read, answerChoice(read, { correct: true, at: T0, text: 'x' }), { example: content.examples.get(read.exampleId)!, counter: 0, attemptNo: 1 })).toBeNull();
   });
   it('typed answers are kept as typed; «Не знаю» is a skipped 0', () => {
     const p = plan.probes.find((x) => x.track === 'produce')!;

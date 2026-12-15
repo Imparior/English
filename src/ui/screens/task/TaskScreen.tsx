@@ -1,10 +1,11 @@
 // Session runner screen: shows the current task of the saved session in its trainer, saves after every task, exits with a dialog.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { applyAttempt, mulberry32, stageOf } from '../../../engine';
-import { type Outcome, currentIsRecorded, currentTask, finishNow, inDays, mmss, moveNext, recordTask, remainingSeconds, resolveTask, toAttempt } from '../../../session';
+import { type Outcome, singleFlight, currentIsRecorded, currentTask, finishNow, inDays, mmss, moveNext, recordTask, remainingSeconds, resolveTask, toAttempt } from '../../../session';
 import type { StoredSession, TaskResult } from '../../../storage';
+import { deviceEnglishVoice } from '../../../voice';
 import { useApp } from '../../app-data';
-import { Block, BlockBody, Button, Buttons, Dialog, SessionBar, TopBack } from '../../components';
+import { Block, BlockBody, Button, Buttons, Dialog, Hint, SessionBar, TopBack } from '../../components';
 import { navigate, useBackGuard, useNav, useRoute } from '../../router';
 import { AppScreen } from '../frame';
 import { SessionQueue, skillOf } from './shared';
@@ -20,6 +21,9 @@ import type { SaveInfo, TrainerProps } from './types';
 
 const TRAINERS: Record<string, (p: TrainerProps) => React.ReactNode> = { A: TrainerA, B: TrainerB, C: TrainerC, D: TrainerD, E: TrainerE, F: TrainerF, G: TrainerG, H: TrainerH };
 
+/** What the learner sees when a write fails (quota, a closed database, an aborted transaction). */
+const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e)).slice(0, 160);
+
 export function TaskScreen({ mode }: { mode: string }) {
   const app = useApp();
   const route = useRoute();
@@ -30,14 +34,20 @@ export function TaskScreen({ mode }: { mode: string }) {
   const savedTask = useRef<string | null>(null);
   // the freshest values after a save (React state lags behind the awaits)
   const latest = useRef<{ session: StoredSession; learner: typeof app.learner; attempts: typeof app.attempts } | null>(null);
+  // M1: the save in flight (a second tap gets the same promise), the outcome waiting for a successful save, the move to the next task in flight
+  const saveFlight = useRef(singleFlight<SaveInfo>());
+  const pending = useRef<Outcome | null>(null);
+  const advanceFlight = useRef(singleFlight<void>());
+  const [busy, setBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const task = session ? currentTask(session) : null;
   const rt = useMemo(() => (task ? resolveTask(app.content, task) : null), [app.content, task]);
 
   // reset per task
-  useEffect(() => { setDirty(false); savedTask.current = null; latest.current = null; }, [task?.id]);
+  useEffect(() => { setDirty(false); savedTask.current = null; latest.current = null; saveFlight.current.reset(); advanceFlight.current.reset(); pending.current = null; setBusy(false); setSaveError(null); }, [task?.id]);
 
   const goNext = useCallback(async (s: StoredSession, learner: typeof app.learner, attempts: typeof app.attempts) => {
-    const moved = moveNext({ session: s, now: Date.now(), content: app.content, learner, attempts, rnd: mulberry32(Date.now()) });
+    const moved = moveNext({ session: s, now: Date.now(), content: app.content, learner, attempts, rnd: mulberry32(Date.now()), caps: { listening: deviceEnglishVoice() !== 'no' } });
     leaving.current = moved.status !== 'active';
     await app.saveSession(moved);
     const t = currentTask(moved);
@@ -71,9 +81,9 @@ export function TaskScreen({ mode }: { mode: string }) {
 
   if (!session || !task || !rt) return <AppScreen flow top={<TopBack title="Сессия" onBack={back} />}><div className="empty-pane">Загрузка…</div></AppScreen>;
 
-  const save = async (o: Outcome): Promise<SaveInfo> => {
+  /** Write the attempt, learner and session in ONE transaction. */
+  const commit = async (o: Outcome): Promise<SaveInfo> => {
     const base = latest.current ?? { session, learner: app.learner, attempts: app.attempts };
-    if (savedTask.current === task.id && latest.current) return infoOf(latest.current.learner);
     savedTask.current = task.id;
     const ts = Date.now();
     const attemptNo = base.attempts.filter((a) => a.constructionId === task.constructionId && a.mode === task.mode).length + 1;
@@ -84,23 +94,48 @@ export function TaskScreen({ mode }: { mode: string }) {
       levelFrom: base.learner.progress[task.constructionId]?.level ?? 0, levelTo: state.progress[task.constructionId]?.level ?? 0, at: ts,
     };
     const nextSession = recordTask(session, res);
-    await app.commitTask({ attempt, learner: state, session: nextSession });
+    try {
+      await app.commitTask({ attempt, learner: state, session: nextSession });
+    } catch (e) {
+      savedTask.current = null;
+      throw e;
+    }
     latest.current = { session: nextSession, learner: state, attempts: [...base.attempts, attempt] };
     return infoOf(state);
+  };
+  /** Save once per task. A second call while the first is running (double tap) gets the same promise and writes nothing; after a failure the next call tries again.
+   * Never rejects: a failure shows the error with a retry button and returns the stage as it was, `next()` refuses to leave until the attempt is saved. */
+  const save = (o: Outcome): Promise<SaveInfo> => {
+    pending.current = o;
+    setBusy(true);
+    return saveFlight.current.run(() => commit(o)).then(
+      (info) => { setSaveError(null); pending.current = null; return info; },
+      (e: unknown) => { setSaveError(errorText(e)); return infoOf(app.learner); },
+    ).finally(() => setBusy(false));
   };
   const infoOf = (learner: typeof app.learner): SaveInfo => {
     const p = learner.progress[task.constructionId];
     const sk = skillOf(learner, task);
     return { stage: p ? stageOf(p) : 1, nextReview: sk ? inDays(sk.due, Date.now()) : '' };
   };
-  const next = async () => {
-    const l = latest.current ?? { session, learner: app.learner, attempts: app.attempts };
-    await goNext(l.session, l.learner, l.attempts);
+  /** The banner button: try the same save again. */
+  const retry = async () => { if (pending.current) await save(pending.current); };
+  const next = (): Promise<void> => {
+    if (advanceFlight.current.done) return Promise.resolve();
+    return advanceFlight.current.run(async () => {
+      if (pending.current && !saveFlight.current.done) {
+        await save(pending.current);
+        if (!saveFlight.current.done) throw new Error('not saved'); // still not saved: stay on the task, the error is on the screen
+      }
+      const l = latest.current ?? { session, learner: app.learner, attempts: app.attempts };
+      setBusy(true);
+      try { await goNext(l.session, l.learner, l.attempts); } catch (e) { setSaveError(errorText(e)); setBusy(false); throw e; }
+    }).catch(() => undefined);
   };
 
   const skip = async () => {
     const s = recordTask(session, { taskId: task.id, skipped: true, at: Date.now() });
-    await goNext(s, app.learner, app.attempts);
+    await advanceFlight.current.run(() => goNext(s, app.learner, app.attempts)).catch((e: unknown) => { setSaveError(errorText(e)); });
   };
 
   const left = remainingSeconds(session);
@@ -125,7 +160,13 @@ export function TaskScreen({ mode }: { mode: string }) {
   );
   return (
     <AppScreen flow top={top} layers={exit || undefined} state={task.mode} taskId={task.id}>
-      {Trainer ? <Trainer key={task.id} rt={rt} session={session} learner={app.learner} settings={app.settings} queue={queue} save={save} next={next} skip={skip} setDirty={setDirty} /> : <Block><BlockBody>Нет такого задания</BlockBody></Block>}
+      {saveError && (
+        <div role="alert" data-testid="save-error" className="save-err">
+          <Hint icon="warn">Не удалось сохранить ответ: {saveError}. Ответ не потерян, он на экране.</Hint>
+          <Buttons><Button kind="p" data-testid="save-retry" onClick={() => void retry()} disabled={busy}>Повторить</Button></Buttons>
+        </div>
+      )}
+      {Trainer ? <Trainer key={task.id} rt={rt} session={session} learner={app.learner} settings={app.settings} queue={queue} save={save} next={next} skip={skip} setDirty={setDirty} busy={busy} /> : <Block><BlockBody>Нет такого задания</BlockBody></Block>}
     </AppScreen>
   );
 }

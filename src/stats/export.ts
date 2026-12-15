@@ -247,7 +247,7 @@ export const FIELDS: Record<string, string> = {
   'log[].steps[].autoVerdict': 'match or no-match for this step.',
   'log[].acceptedSnapshot': 'The accepted variants the answer was compared to. They are examples, not a complete list: a different answer can still be correct.',
   'log[].autoVerdict': 'match = the checker found the answer among the accepted variants (after normalizing case, punctuation, contractions); no-match = it did not, the learner graded himself.',
-  'log[].selfGrade': 'Result 0..3 that the learner gave himself after seeing the variants. Stays when an AI review replaces result.',
+  'log[].selfGrade': 'Self-grade button the learner pressed after seeing the variants: 0 Неверно, 1 С ошибкой, 2 Почти, 3 Верно (they give result 0, 1, 1, 2). Stays when an AI review replaces result.',
   'log[].hintsUsed': 'Hints that were used, one entry each.',
   'log[].hintsUsed[].kind': 'Kind of hint, e.g. pattern, first-words, translation, explanation, audio.',
   'log[].hintsUsed[].text': 'Text of the hint that was shown, when known.',

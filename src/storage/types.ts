@@ -51,6 +51,8 @@ export interface DiagnosticAnswer extends ProbeResult {
   promptEn?: string;
   acceptedSnapshot?: string[];
   correct?: boolean;
+  /** Id of the attempt (phase `diagnostic`) written for a typed answer, so the AI review queue sees it. */
+  attemptId?: string;
 }
 
 export interface DiagnosticRecord {
@@ -66,5 +68,9 @@ export interface DiagnosticRecord {
   units: UnitOutcome[];
   recordingIds: string[];
 }
+
+/** What the listening task E saves besides the engine's `Attempt` fields (M10): how many times the phrase was played, and whether the English text was on screen
+ * while he listened (shown before the first play, or the "show the text at once" setting). Shown text is also recorded as a hint. */
+export interface ListeningFacts { plays?: number; textShown?: boolean }
 
 export type { Attempt };

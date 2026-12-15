@@ -4,7 +4,7 @@ import {
   type Attempt, type ContentIndex, type LearnerState, type Rnd, type SessionMinutes, type Task, planSession, planWrapup,
 } from '../engine';
 import type { StoredSession, TaskResult } from '../storage';
-import { isPlayable } from './task';
+import { type DeviceCaps, isPlayable } from './task';
 
 export function newSessionId(now: number): string {
   return `s${now.toString(36)}`;
@@ -16,6 +16,8 @@ export interface StartInput {
   minutes: SessionMinutes;
   now: number;
   rnd: Rnd;
+  /** Without an English voice the listening task E is not planned. */
+  caps?: DeviceCaps;
 }
 
 /** Plan a session. Tasks of modes the app cannot play yet (F, G, H) are dropped, so a 5-minute plan is made of A-E tasks only. */
@@ -23,7 +25,7 @@ export function startSession(i: StartInput): StoredSession {
   const id = newSessionId(i.now);
   const planned = planSession({ content: i.content, state: i.learner, minutes: i.minutes, now: i.now, rnd: i.rnd, sessionId: id });
   return {
-    ...planned, queue: planned.queue.filter((t) => isPlayable(t.mode)), cursor: 0,
+    ...planned, queue: planned.queue.filter((t) => isPlayable(t.mode, i.caps)), cursor: 0,
     status: 'active', startedAt: i.now, results: [], wrapupAdded: false, attemptCounter: 0,
   };
 }
@@ -60,6 +62,7 @@ export interface MoveInput {
   learner: LearnerState;
   attempts: Attempt[];
   rnd: Rnd;
+  caps?: DeviceCaps;
 }
 
 /** Move to the next task; at the end of the queue add the error wrap-up once, then finish. */
@@ -70,7 +73,7 @@ export function moveNext(i: MoveInput): StoredSession {
     const extra = planWrapup(
       { content: i.content, state: i.learner, minutes: s.plannedMinutes, now: i.now, rnd: i.rnd, sessionId: `${s.id}w` }, s,
       i.attempts.filter((a) => a.sessionId === s.id),
-    ).filter((t) => isPlayable(t.mode));
+    ).filter((t) => isPlayable(t.mode, i.caps));
     next = { ...next, wrapupAdded: true, queue: [...next.queue, ...extra] };
   }
   if (next.cursor >= next.queue.length) next = { ...next, status: 'done', endedAt: i.now };

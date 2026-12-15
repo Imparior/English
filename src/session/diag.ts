@@ -1,6 +1,7 @@
 // Diagnostic flow (pure): probes in three parts (read, listen, produce), adaptive skips, the answer record, start levels.
+import type { Example } from '../content';
 import {
-  type ContentIndex, type DiagnosticOutcome, type DiagnosticPlan, type Probe, type ProbeResult, type Result, EST_SECONDS, checkAnswer, mapDiagnostic,
+  type Attempt, makeAttemptId, type ContentIndex, type DiagnosticOutcome, type DiagnosticPlan, type Probe, type ProbeResult, type Result, EST_SECONDS, checkAnswer, mapDiagnostic,
   mulberry32, selectProbes, shouldSkipProbe, applyDiagnostic, type LearnerState,
 } from '../engine';
 import type { DiagnosticAnswer, DiagnosticRecord } from '../storage';
@@ -71,6 +72,18 @@ export function answerTyped(probe: Probe, o: { text: string; accepted: string[];
   return {
     probeId: probe.id, result, hints: 0, at: o.at, correct: ok, ...(o.skipped ? { skipped: true } : {}),
     answerText: o.text.slice(0, 1000), promptRu: o.promptRu, acceptedSnapshot: o.accepted.slice(0, 20), 
+  };
+}
+
+/** The answer record of a TYPED probe (produce) as an attempt of the log with phase 'diagnostic' (M9). It carries no ladder level (the diagnostic maps its results to
+ * start levels itself and the engine ignores this phase), but the AI review queue sees the typed text. A "Не знаю" has nothing to review: no attempt. */
+export function diagnosticAttempt(probe: Probe, answer: DiagnosticAnswer, o: { example: Example; counter: number; attemptNo: number }): Attempt | null {
+  if (probe.track !== 'produce' || answer.skipped || !answer.answerText?.trim()) return null;
+  const match = answer.correct === true;
+  return {
+    id: makeAttemptId(answer.at, 'diagnostic', o.counter), ts: answer.at, sessionId: 'diagnostic', constructionId: probe.constructionId, exampleId: o.example.id, mode: 'B', track: 'produce',
+    phase: 'diagnostic', hints: 0, result: answer.result, graded: 'auto', errorTags: [], latencyMs: 0, durationMs: 0, difficulty: o.example.difficulty, attemptNo: o.attemptNo, topic: o.example.topic,
+    promptRu: answer.promptRu ?? o.example.ru, promptEn: o.example.en, answerText: answer.answerText, acceptedSnapshot: answer.acceptedSnapshot ?? [], autoVerdict: match ? 'match' : 'no-match', hintsUsed: [],
   };
 }
 

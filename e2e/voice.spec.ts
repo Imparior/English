@@ -67,7 +67,7 @@ test('H, F, F, G voice, G typed: every attempt is saved with its recording and a
   expect(db.attempts).toHaveLength(1);
   const h: any = db.attempts[0];
   let recs = await recordings(page);
-  expect(h).toMatchObject({ mode: 'H', track: 'speak', graded: 'self', selfGrade: 2, result: 2, promptRu: v.topic.ru, itemId: v.topic.id, constructionId: v.cid });
+  expect(h).toMatchObject({ mode: 'H', track: 'speak', graded: 'self', selfGrade: 2, result: 1, promptRu: v.topic.ru, itemId: v.topic.id, constructionId: v.cid });
   expect(h.id).toMatch(/^a-\d+-se2e-0$/);
   expect(h.recordingId).toBe(recs[0].id);
   expect(recs[0]).toMatchObject({ mode: 'H', queued: true, promptRu: v.topic.ru, constructionIds: [v.cid], taskId: 'e2e:0', sessionId: 'se2e', used: [v.cid] });
@@ -98,7 +98,7 @@ test('H, F, F, G voice, G typed: every attempt is saved with its recording and a
   recs = await recordings(page);
   const fs = db.attempts.filter((a: any) => a.mode === 'F');
   expect(fs).toHaveLength(2);
-  expect(fs[0]).toMatchObject({ exampleId: v.example.id, promptEn: v.example.en, selfGrade: 3, graded: 'self' });
+  expect(fs[0]).toMatchObject({ exampleId: v.example.id, promptEn: v.example.en, selfGrade: 3, result: 2, graded: 'self' });
   expect(fs[0].recordingId).toBe(recs[1].id);
   expect(recs[2].analysis.comparison).toMatchObject({ to: 'own-take', recordingId: recs[1].id });
   expect(recs[1]).toMatchObject({ mode: 'F', referenceText: v.example.en });
@@ -136,7 +136,7 @@ test('H, F, F, G voice, G typed: every attempt is saved with its recording and a
   await expect(page.locator('main.page')).toHaveAttribute('data-screen', 'summary');
   db = await dumpDb(page);
   const gt: any = db.attempts.find((a: any) => a.mode === 'G' && a.answerText);
-  expect(gt).toMatchObject({ answerText: 'I used to play soccer with my friends.', selfGrade: 3, result: 3, acceptedSnapshot: v.question.sampleAnswers.slice(0, 20) });
+  expect(gt).toMatchObject({ answerText: 'I used to play soccer with my friends.', selfGrade: 3, result: 2, acceptedSnapshot: v.question.sampleAnswers.slice(0, 20) });
   expect(gt.recordingId).toBeUndefined();
   expect(db.attempts).toHaveLength(5);
   expect(db.sessions[0].status).toBe('done');

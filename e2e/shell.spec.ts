@@ -45,7 +45,7 @@ test('theme pick is stored in settings and survives a reload', async ({ page }) 
 
 test('update banner shows in the design-check mode', async ({ page }) => {
   await page.goto('/?update=1#/home');
-  await expect(page.getByText('Новая версия')).toBeVisible();
+  await expect(page.getByText('Доступно обновление')).toBeVisible();
   await expect(page.getByText('Обновить')).toBeVisible();
 });
 

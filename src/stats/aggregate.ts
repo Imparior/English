@@ -143,9 +143,10 @@ export function rate(as: Pick<Attempt, 'result' | 'hints'>[]): Rate {
   return { n: as.length, pass, accuracy: as.length ? round(pass / as.length) : null, cleanRate: as.length ? round(clean / as.length) : null };
 }
 const counted = (a: Attempt) => a.phase === 'check' || a.phase === 'delayed';
-const nonLearn = (a: Attempt) => a.phase !== 'learn';
+/** The placement diagnostic (phase 'diagnostic') is neither practice nor a check: it is kept in the log for review, not counted in speed or accuracy. */
+const nonLearn = (a: Attempt) => a.phase !== 'learn' && a.phase !== 'diagnostic';
 /** Correct, non-learn attempts with a measured latency (AI-graded attempts have none). */
-const timed = (a: Attempt) => a.phase !== 'learn' && isPass(a) && a.latencyMs > 0;
+const timed = (a: Attempt) => nonLearn(a) && isPass(a) && a.latencyMs > 0;
 const dayKey = (ts: number, tz: number) => new Date(Math.floor((ts + tz * 60_000) / DAY_MS) * DAY_MS).toISOString().slice(0, 10);
 
 function gapBucket(days: number): RetentionBucket['gap'] {

@@ -2,7 +2,7 @@
 | Feature | Where |
 |---|---|
 | Old screens (record, voice lab, storage) wrapped in `.legacy` styles | `src/ui/screens/Legacy.tsx`, `src/ui/legacy.css`, `Record.tsx`, `VoiceLab.tsx`, `Storage.tsx` |
-| Recorder (mic, pause/resume, raw capture) | `src/voice/capture.ts`, `mime.ts` |
+| Recorder (mic, pause/resume, raw capture) | `src/voice/capture.ts` (idempotent start, `release`, `onUnexpectedEnd`), `mime.ts` |
 | TTS interface + system voice | `src/voice/tts.ts` |
 | Blob -> mono PCM (AudioContext.decodeAudioData) | `src/voice/decode.ts` |
 | Analyzer in a Web Worker + glue (`analyzeBlob`, `analyzePcm`) | `src/voice/analyzer.worker.ts`, `src/voice/analyzer.ts` |
@@ -21,7 +21,7 @@
 | Session flow, pure (queue from planner, `recordTask`/`moveNext`, resume, wrap-up, summary, home model, diagnostic flow, answer evaluation -> `Attempt`) | `src/session/` (`runner.ts`, `attempt.ts`, `task.ts`, `summary.ts`, `home.ts`, `diag.ts`, `diff.ts`, `tags.ts`, `format.ts`, `session.test.ts`) |
 | Playable modes switch (all eight since stage 8) | `PLAYABLE_MODES` in `src/session/task.ts` |
 | Design tokens (light `data-pal="light"`, dark `data-pal="graphite"`) and app CSS (ported from the mockup; layout by container query on `#app`: page <600, split 600-1279, wide >=1280) | `src/ui/tokens.css`, `app.css`, `fonts/` |
-| Theme light/dark/auto (settings + localStorage copy), update banner (`vite-plugin-pwa`, `registerType: 'prompt'`, `?update=1` preview) | `src/ui/theme.ts`, `update.ts`, `components/nav.tsx` (`UpdateBanner`) |
+| Theme light/dark/auto (settings + localStorage copy), update banner (`vite-plugin-pwa`, `registerType: 'prompt'`, `?update=1` preview) | `src/ui/theme.ts`, `update.tsx` (one `UpdateProvider` at the root), `components/nav.tsx` (`UpdateBanner`) |
 | Router: hash `#/<id>?k=v`, Back = one step, layers `?l=`, back guard (`useBackGuard`), `ROUTES` table | `src/ui/router.tsx` |
 | Component library (catalog of `design/mockup/SCREENS.md`) | `src/ui/components/` (`atoms`, `layout`, `nav`, `layers`, `task`, `index`), icons `src/ui/icons.tsx` |
 | App data (loads repos, content, learner state; `beginSession`, `commitTask`, `saveSession`, `patchSettings`) | `src/ui/app-data.tsx` |
@@ -30,7 +30,7 @@
 | e2e: full flow (diagnostic, session, B wrong/right, reload, attempt log), shell (Back guard, theme, update banner, Soon), screenshots light + dark at 412 x 915 into `e2e-shots/` | `e2e/trainer.spec.ts`, `shell.spec.ts`, `shots.spec.ts`, `helpers.ts` |
 | Stage 9: screens stats, weak, history, library, construction, backup, storage, settings (lazy chunks via `lazyScreen`; content pack is its own chunk) | `src/ui/screens/` (`Stats`, `Weak`, `History`, `Library`, `Construction`, `ConstructionDetail`, `Backup`, `StoragePage`, `Settings`), `src/ui/lazy.tsx`, charts `src/ui/components/charts.tsx` |
 | Stage 9 pure screen models (stats indicators as counts, activity, weak, history, library filter/search, construction detail) | `src/models/` (`models.test.ts`) |
-| Backup: export (no audio), parse + whitelist clean + validate, preview, merge (newer wins, never deletes) / replace | `src/storage/backup.ts`, `backup.test.ts` |
+| Backup: export (no audio), parse + whitelist clean + validate, preview, merge (newer wins, never deletes) / replace | `src/storage/backup.ts`, `rows.ts` (whitelist builders per row), `backup.test.ts`; merge copies attempts, sessions, seen, meta and rebuilds progress and skills from the merged log |
 | e2e stage 9 (seed helper, screens, backup round trip, shots at 412 light/dark); `PW_PORT` picks the preview port | `e2e/stage9.spec.ts`, `shots9.spec.ts`, `seed.ts` |
 | PWA, base path, worker format | `vite.config.ts` (BASE_PATH, default `/English/`) |
 | Pages deploy (on push to main) | `.github/workflows/pages.yml` |

@@ -86,13 +86,14 @@ export function Variants({ items, label, numbered }: { items: string[]; label: s
   );
 }
 
-export interface GradeOption { result: 0 | 1 | 2 | 3; label: string; next: string }
+/** `grade` is the index of the button (0 Неверно .. 3 Верно); the engine result behind it is `selfResult(grade)`. */
+export interface GradeOption { grade: 0 | 1 | 2 | 3; label: string; next: string }
 export function GradeBar({ options, value, onPick }: { options: GradeOption[]; value: number | null; onPick: (r: 0 | 1 | 2 | 3) => void }) {
   return (
     <div className="ans">
       <span className="lab">Оцени сам</span>
       <div className="grade" role="group" aria-label="Оценка">
-        {options.map((o) => <button key={o.result} type="button" aria-pressed={value === o.result} onClick={() => onPick(o.result)}>{o.label}<small>{o.next}</small></button>)}
+        {options.map((o) => <button key={o.grade} type="button" aria-pressed={value === o.grade} onClick={() => onPick(o.grade)}>{o.label}<small>{o.next}</small></button>)}
       </div>
     </div>
   );

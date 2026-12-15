@@ -7,15 +7,19 @@ export interface PracticeConstruction { id: string; pattern: string; meaningRu: 
 
 export const PRACTICE_TOPICS: { value: PracticeTopic; label: string }[] = [{ value: 'weak', label: 'Слабые места' }, { value: 'due', label: 'Повторение' }, { value: 'free', label: 'Свободно' }];
 
-const schema = (source: string) => `{
+const schema = (source: string, recordings: boolean) => `{
   "format": "${REPORT_FORMAT}",
   "v": ${REPORT_VERSION},
   "source": "${source}",
-  "reviewer": "ChatGPT",
+  "reviewer": "ChatGPT",${recordings ? `
+  "recordingId": "<the recording id from the file list when the report is about exactly one recording, otherwise null>",
+  "recordingIds": ["<every recording id the report covers, copied exactly from the file list>"],` : `
+  "recordingId": null,`}
   "summary": "<2-3 sentences for the learner, in Russian>",
   "items": [
     {
       "constructionId": "<id from the list above, copied exactly>",
+      "used": true,
       "result": 0,
       "errorTags": ["<tag>"],
       "note": "<one sentence in Russian: what was wrong or good>",
@@ -26,7 +30,8 @@ const schema = (source: string) => `{
   "nextFocus": ["<short, in Russian>"]
 }`;
 
-const RESULT_RULES = `"result" is an integer: 0 = not used or wrong, 1 = used with a clear mistake, 2 = used correctly, 3 = used correctly and naturally. No other numbers, no percentages.`;
+const RESULT_RULES = `"result" is an integer: 0 = used but wrong, 1 = used with a clear mistake, 2 = used correctly, 3 = used correctly and naturally. No other numbers, no percentages.
+- "used" is true when I tried to use the construction. If I never used it, either leave the item out or write "used": false (then "result" is ignored and the item is only a note, it is not a failed answer). One item per construction: never list the same id twice.`;
 
 /** The text the learner pastes into ChatGPT voice mode. `constructions` are the targets (weak spots, due reviews, or the open ones for free talk). */
 export function buildVoicePracticePrompt(o: { topic: PracticeTopic; constructions: PracticeConstruction[] }): string {
@@ -44,10 +49,10 @@ Rules:
 - Do not correct me during the conversation. Keep a private list of what I said.
 - Talk for about 5 minutes, then stop and tell me you will write the report.
 - At the end write the report as ONLY one JSON object (no text before or after, no markdown fence), exactly this shape:
-${schema('voice-practice')}
+${schema('voice-practice', false)}
 - ${RESULT_RULES}
 - "errorTags" only from this list: ${ERROR_TAG_IDS.join(', ')}. Empty array when there is no error.
-- Write one item per target construction that I tried to use. Leave out constructions I did not use.
+- Write one item per target construction that I tried to use. Leave out constructions I did not use (or give them "used": false).
 - "note", "summary", "strengths" and "nextFocus" are in Russian; "quote" is my exact English.
 `;
 }
@@ -67,9 +72,9 @@ ${list}
 Check: is the English grammatical and natural? Did the learner use the target constructions? Is the meaning of the task answered?
 Do not rate pronunciation with numbers or percentages. Mention clear pronunciation problems in a note if you hear them.
 Return ONLY one JSON object (no text before or after, no markdown fence), combining all recordings, exactly this shape:
-${schema('audio-analysis')}
+${schema('audio-analysis', true)}
 - ${RESULT_RULES}
 - "errorTags" only from this list: ${ERROR_TAG_IDS.join(', ')}.
-- One item per target construction the learner tried to use. "note", "summary", "strengths" and "nextFocus" are in Russian; "quote" is the learner's exact English.
+- One item per target construction the learner tried to use ("used": false for one never used). Copy the recording id or ids exactly from the file list into "recordingId" / "recordingIds". "note", "summary", "strengths" and "nextFocus" are in Russian; "quote" is the learner's exact English.
 `;
 }

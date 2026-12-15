@@ -66,7 +66,9 @@ export function Segmented<T extends string>({ items, value, onChange, large, lab
 export function Capsule<T extends string>({ items, value, onChange, name }: { items: SegItem<T>[]; value: T; onChange: (v: T) => void; name?: string }) {
   return (
     <div className="capsule" role="group" data-capsule={name}>
-      {items.map((it) => <button key={it.value} type="button" aria-pressed={it.value === value} onClick={() => onChange(it.value)}>{it.label}</button>)}
+      <div className="capsule-in">
+        {items.map((it) => <button key={it.value} type="button" aria-pressed={it.value === value} onClick={() => onChange(it.value)}>{it.label}</button>)}
+      </div>
     </div>
   );
 }

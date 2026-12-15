@@ -2,7 +2,7 @@
 // (save typed answers -> review queue -> prompt -> a hand-written chatbot reply -> parse -> preview -> apply -> persist -> reload).
 import { describe, expect, it } from 'vitest';
 import { pack } from '../content/data';
-import { type Attempt, type LearnerState, ERROR_TAG_IDS, applyAttempt, emptyLearner, indexContent, replayLog, skillKey } from '../engine';
+import { type Attempt, type LearnerState, ERROR_TAG_IDS, applyAttempt, emptyLearner, indexContent, introduce, replayLog, skillKey } from '../engine';
 import { acceptedOf, evaluateTyped, toAttempt, type ResolvedTask } from '../session';
 import { memoryBackend, createRepos } from '../storage';
 import { aggregate, buildReviewQueue, parseAiReport, REPORT_FORMAT } from '../stats';
@@ -36,15 +36,68 @@ describe('voice practice and recordings prompts', () => {
     const reply = `Спасибо за разговор!\n${JSON.stringify({ format: REPORT_FORMAT, v: 1, source: 'voice-practice', reviewer: 'ChatGPT', summary: 'Хорошо.', items: [{ constructionId: content.order[0], result: 1, errorTags: ['article', 'madeup'], note: 'Артикль.', quote: 'I have car' }], strengths: ['Темп'], nextFocus: ['Артикли'] })}`;
     const parsed = parseAiReport(reply, { knownConstructionIds: content.order });
     expect(parsed.ok).toBe(true);
-    const res = applyReport(parsed.report!, { state: emptyLearner(), attempts: [], now: T0 });
+    // an item for a construction the learner never started makes no attempt (M3)
+    expect(applyReport(parsed.report!, { state: emptyLearner(), attempts: [], now: T0 })).toMatchObject({ added: 0, plan: { skipped: [{ reason: 'no-progress' }] } });
+    const started = introduce(emptyLearner(), content.order[0]!, T0 - 1e6);
+    const res = applyReport(parsed.report!, { state: started, attempts: [], now: T0 });
     expect(res.added).toBe(1);
     expect(res.attempts[0]).toMatchObject({ mode: 'H', track: 'speak', graded: 'ai', result: 1, errorTags: ['article'] });
     expect(res.state.progress[content.order[0]!]).toBeDefined();
   });
-  it('the recordings README asks for audio-analysis JSON', () => {
+  it('the recordings README asks for audio-analysis JSON and for the recording ids, one item per construction (M3)', () => {
     const t = buildRecordingReviewPrompt({ recordings: [{ id: 'r1', file: 'audio/x.webm', mode: 'H', note: 'prompts/x.txt' }], constructions: cs });
     expect(t).toContain('audio/x.webm');
     expect(t).toContain('"source": "audio-analysis"');
+    expect(t).toContain('"recordingId"');
+    expect(t).toContain('"recordingIds"');
+    expect(t).toContain('"used": true');
+    expect(t).toMatch(/never list the same id twice/);
+    expect(t).not.toContain('0 = not used or wrong');
+    // the conversation prompt has no app recording: the field is there and null
+    expect(buildVoicePracticePrompt({ topic: 'weak', constructions: cs })).toContain('"recordingId": null');
+  });
+
+  const sixItems = (extra: object[] = []) => JSON.stringify({ format: REPORT_FORMAT, v: 1, source: 'voice-practice', summary: 'Ок.', items: [{ constructionId: content.order[0], result: 3, errorTags: [], note: 'x', quote: 'q' }, ...extra] });
+  it('the same report pasted twice makes its attempts once; the second import changes nothing (M3)', () => {
+    const c0 = content.order[0]!;
+    const started = introduce(emptyLearner(), c0, T0 - 1e6);
+    const rep = parseAiReport(sixItems(), { knownConstructionIds: content.order }).report!;
+    const first = applyReport(rep, { state: started, attempts: [], now: T0 });
+    expect(first.added).toBe(1);
+    const again = applyReport(rep, { state: first.state, attempts: first.attempts, now: T0 + 9e6 });
+    expect(again.added).toBe(0);
+    expect(again.plan.skipped).toMatchObject([{ reason: 'duplicate' }]);
+    expect(again.state).toEqual(first.state);
+    expect(again.attempts).toEqual(first.attempts);
+  });
+  it('the same construction twice in one report moves the level once, by the weaker item (M3)', () => {
+    const c0 = content.order[0]!;
+    const started = introduce(emptyLearner(), c0, T0 - 1e6, 6);
+    const twice = parseAiReport(sixItems([{ constructionId: c0, result: 3 }, { constructionId: c0, result: 3 }]), { knownConstructionIds: content.order }).report!;
+    const res = applyReport(twice, { state: started, attempts: [], now: T0 });
+    expect(res.added).toBe(1);
+    expect(res.attempts.filter((a) => a.constructionId === c0)).toHaveLength(1);
+  });
+  it('"not used" is a note, not a failed check, and opens nothing (M3)', () => {
+    const c0 = content.order[0]!, c1 = content.order[1]!;
+    const started = introduce(emptyLearner(), c0, T0 - 1e6);
+    const rep = parseAiReport(JSON.stringify({ format: REPORT_FORMAT, v: 1, summary: 'Ок.', items: [{ constructionId: c0, used: false, result: 0, note: 'не прозвучало' }, { constructionId: c1, result: 0 }] }), { knownConstructionIds: content.order }).report!;
+    const res = applyReport(rep, { state: started, attempts: [], now: T0 });
+    expect(res.added).toBe(0);
+    expect(res.attempts).toEqual([]);
+    expect(res.plan.notUsed.map((i) => i.constructionId)).toEqual([c0]);
+    expect(res.plan.skipped).toMatchObject([{ reason: 'no-progress' }]); // c1 was never started: no failed check opens it
+    expect(res.state.progress[c1]).toBeUndefined();
+    expect(res.state).toEqual(started);
+  });
+  it('a take the learner already graded does not count twice (M3)', () => {
+    const c0 = content.order[0]!;
+    const started = introduce(emptyLearner(), c0, T0 - 1e6);
+    const mine: Attempt = { id: 'a-1-s-0', ts: T0 - 10, sessionId: 's', constructionId: c0, mode: 'H', track: 'speak', phase: 'check', hints: 0, result: 2, graded: 'self', errorTags: [], latencyMs: 1, durationMs: 1, difficulty: 3, attemptNo: 1, recordingId: 'rec-1' };
+    const rep = parseAiReport(JSON.stringify({ format: REPORT_FORMAT, v: 1, source: 'audio-analysis', recordingId: 'rec-1', recordingIds: ['rec-1'], summary: 'Ок.', items: [{ constructionId: c0, result: 3 }] }), { knownConstructionIds: content.order }).report!;
+    const res = applyReport(rep, { state: applyAttempt(started, mine).state, attempts: [mine], now: T0 });
+    expect(res.added).toBe(0);
+    expect(res.plan.skipped).toMatchObject([{ reason: 'already-graded' }]);
   });
   it('the fix request carries the problems and the schema', () => {
     const t = buildFixRequest(['verdict must be one of correct, acceptable, incorrect.']);

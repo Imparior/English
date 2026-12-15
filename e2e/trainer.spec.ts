@@ -40,7 +40,12 @@ test('first run -> diagnostic -> 10 minute session -> B wrong and right -> summa
   await page.reload();
   await expect(page.getByText('ПОСЛЕДНЯЯ СЕССИЯ')).toBeVisible();
   const db = await dumpDb(page);
-  const attempts: any[] = db.attempts;
+  // the typed diagnostic answers are in the log too (phase 'diagnostic', M9); the session's own attempts are the rest
+  const diagAttempts: any[] = db.attempts.filter((a: any) => a.phase === 'diagnostic');
+  expect(diagAttempts.length).toBeGreaterThan(0);
+  for (const d of diagAttempts) { expect(d).toMatchObject({ mode: 'B', sessionId: 'diagnostic', graded: 'auto' }); expect(d.answerText).toBeTruthy(); }
+  expect(diag.answers.filter((a: any) => a.attemptId).length).toBe(diagAttempts.length);
+  const attempts: any[] = db.attempts.filter((a: any) => a.phase !== 'diagnostic');
   expect(attempts.length).toBe(log.length);
   for (const a of attempts) {
     expect(a.id).toMatch(/^a-\d+-/);

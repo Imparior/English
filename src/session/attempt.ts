@@ -5,6 +5,7 @@ import {
   answerFields, autoResult, checkAnswer, gradeComprehension, makeAttemptId, sanitizeTags,
 } from '../engine';
 import type { Example } from '../content';
+import type { ListeningFacts } from '../storage';
 import { inDays } from './format';
 import { FAST_MS, type ResolvedTask } from './task';
 
@@ -16,6 +17,7 @@ export interface Outcome {
   answerText?: string;
   acceptedSnapshot?: string[];
   autoVerdict?: AutoVerdict;
+  /** Index of the self-grade button pressed (0 Неверно, 1 С ошибкой, 2 Почти, 3 Верно); `result` is derived from it (`selfResult`). */
   selfGrade?: Result;
   hintsUsed: HintUse[];
   steps?: AttemptStep[];
@@ -24,6 +26,9 @@ export interface Outcome {
   promptEn?: string;
   /** Voice tasks (F, G, H): the saved recording. */
   recordingId?: string;
+  /** Listening (E): number of plays and whether the text was shown while listening. */
+  plays?: number;
+  textShown?: boolean;
   latencyMs: number;
   durationMs: number;
 }
@@ -37,9 +42,9 @@ export interface AttemptCtx {
   attemptNo: number;
 }
 
-export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt {
+export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt & ListeningFacts {
   const { task, example } = rt;
-  const a: Attempt = {
+  const a: Attempt & ListeningFacts = {
     id: makeAttemptId(c.ts, c.sessionId, c.counter), ts: c.ts, sessionId: c.sessionId, constructionId: task.constructionId,
     mode: task.mode, track: task.track, phase: task.phase, hints: o.hintsUsed.length, result: o.result, graded: o.graded,
     errorTags: sanitizeTags(o.errorTags), latencyMs: Math.max(0, Math.round(o.latencyMs)), durationMs: Math.max(0, Math.round(o.durationMs)),
@@ -50,6 +55,8 @@ export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt 
   if (o.promptRu !== undefined) a.promptRu = o.promptRu;
   if (o.promptEn !== undefined) a.promptEn = o.promptEn;
   if (o.recordingId !== undefined) a.recordingId = o.recordingId;
+  if (o.plays !== undefined) a.plays = Math.max(0, Math.min(1000, Math.round(o.plays)));
+  if (o.textShown !== undefined) a.textShown = o.textShown;
   if (o.answerText !== undefined) a.answerText = o.answerText;
   if (o.acceptedSnapshot) a.acceptedSnapshot = o.acceptedSnapshot;
   if (o.autoVerdict) a.autoVerdict = o.autoVerdict;
@@ -59,6 +66,15 @@ export function toAttempt(rt: ResolvedTask, o: Outcome, c: AttemptCtx): Attempt 
   return a;
 }
 
+/** The four self-grade buttons. `selfGrade` stores the INDEX of the pressed button; the engine result is derived from it (audit H2).
+ * Неверно 0 -> 0, С ошибкой 1 -> 1, Почти 1 -> 1 (a hold: not a clean pass), Верно 2 -> 2. A self grade never gives 3 ("easy" comes from a fast, hint-free auto match). */
+export type SelfGrade = 0 | 1 | 2 | 3;
+export const SELF_GRADE_LABELS: readonly string[] = ['Неверно', 'С ошибкой', 'Почти', 'Верно'];
+export const SELF_GRADE_RESULT: Record<SelfGrade, Result> = { 0: 0, 1: 1, 2: 1, 3: 2 };
+export const selfResult = (g: SelfGrade): Result => SELF_GRADE_RESULT[g];
+/** Error tags are asked for (and kept) for every grade below "Верно". */
+export const keepsTags = (g: SelfGrade) => g < 3;
+
 export interface TypedInput {
   text: string;
   accepted: string[];
@@ -66,8 +82,10 @@ export interface TypedInput {
   latencyMs: number;
   durationMs: number;
   fastMs: number;
-  /** Set once the learner graded himself (needed when nothing matched). */
-  selfGrade?: Result;
+  /** Set once the learner graded himself (needed when nothing matched): the index of the pressed button, see `SelfGrade`. */
+  selfGrade?: SelfGrade;
+  /** The learner pressed "Не знаю". The text (maybe empty, maybe a full answer he did not trust) is stored verbatim; the result is 0, graded by himself, whatever the text is. */
+  gaveUp?: boolean;
   errorTags?: string[];
   promptRu?: string;
   promptEn?: string;
@@ -85,10 +103,11 @@ export function evaluateTyped(i: TypedInput): TypedEvaluation {
     ...answerFields(i.text, i.accepted, check), hintsUsed: i.hintsUsed, latencyMs: i.latencyMs, durationMs: i.durationMs,
     ...(i.promptRu !== undefined ? { promptRu: i.promptRu } : {}), ...(i.promptEn !== undefined ? { promptEn: i.promptEn } : {}),
   };
+  if (i.gaveUp) return { check, outcome: { ...base, autoVerdict: 'no-match', result: 0, graded: 'self', selfGrade: 0, errorTags: sanitizeTags(i.errorTags) } };
   const auto = autoResult(check, { hints: i.hintsUsed.length, latencyMs: i.latencyMs, fastMs: i.fastMs });
   if (auto !== null) return { check, outcome: { ...base, result: auto, graded: 'auto', errorTags: [] } };
   if (i.selfGrade === undefined) return { check, outcome: null };
-  return { check, outcome: { ...base, result: i.selfGrade, graded: 'self', selfGrade: i.selfGrade, errorTags: i.selfGrade >= 2 ? [] : (i.errorTags ?? []) } };
+  return { check, outcome: { ...base, result: selfResult(i.selfGrade), graded: 'self', selfGrade: i.selfGrade, errorTags: keepsTags(i.selfGrade) ? (i.errorTags ?? []) : [] } };
 }
 
 /** Meaning blocks (A, E): tapped = not understood. */
@@ -131,11 +150,11 @@ export function evaluateSteps(base: string, steps: StepRecord[], o: { hintsUsed:
 
 export const fastFor = (task: Task) => FAST_MS[task.mode];
 
-/** The four self-grade buttons with the next review each would give (from the real SRS rules). */
-export function gradeOptions(skill: SkillState | undefined, task: Task, hints: number, now: number): { result: Result; label: string; next: string }[] {
-  const labels: [Result, string][] = [[0, 'Неверно'], [1, 'С ошибкой'], [2, 'Почти'], [3, 'Верно']];
-  return labels.map(([result, label]) => {
-    const next = task.phase === 'learn' ? '' : inDays(srsReview(skill, { constructionId: task.constructionId, track: task.track, result, hints, ts: now }).state.due, now);
-    return { result, label, next };
+/** The four self-grade buttons with the next review each one really gives: the hint is computed from the same SRS rules with the result the button maps to. */
+export function gradeOptions(skill: SkillState | undefined, task: Task, hints: number, now: number): { grade: SelfGrade; label: string; next: string }[] {
+  return SELF_GRADE_LABELS.map((label, i) => {
+    const grade = i as SelfGrade;
+    const next = task.phase === 'learn' ? '' : inDays(srsReview(skill, { constructionId: task.constructionId, track: task.track, result: selfResult(grade), hints, ts: now }).state.due, now);
+    return { grade, label, next };
   });
 }

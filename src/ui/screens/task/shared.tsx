@@ -91,10 +91,12 @@ export interface TypedReviewProps {
   /** After an auto match: ladder stage reached and the next review. */
   after?: { stage: number; pattern: string; next: string } | null;
   doneLabel?: string;
+  /** "Не знаю" was pressed: the answer is 0 whatever the text says, no grade to pick. */
+  gaveUp?: boolean;
 }
 export function TypedReview(p: TypedReviewProps) {
   const { check } = p;
-  if (check.kind === 'match') {
+  if (check.kind === 'match' && !p.gaveUp) {
     const others = p.accepted.filter((_, i) => i !== check.index);
     return (
       <Block className="rv">
@@ -111,17 +113,17 @@ export function TypedReview(p: TypedReviewProps) {
       </Block>
     );
   }
-  const closest = check.closest ?? p.accepted[0] ?? '';
+  const closest = (check.kind === 'review' ? check.closest : p.accepted[check.index]) ?? p.accepted[0] ?? '';
   const segs: DiffSegment[] = p.text.trim() ? diffSegments(p.text, closest) : [];
   return (
     <Block className="rv">
       <BlockBody>
-        <Verdict kind="mid">Не совпало с вариантами</Verdict>
+        {p.gaveUp ? <Verdict kind="no">Не знаю: ответ не засчитан</Verdict> : <Verdict kind="mid">Не совпало с вариантами</Verdict>}
         <AnswerLine label="Твой ответ · отличия от ближайшего варианта" diff testId="your-answer">{p.text.trim() ? <DiffText segs={segs} /> : <span className="mut">Ответа нет</span>}</AnswerLine>
         <Variants label="Верные варианты" items={p.accepted.slice(0, 5)} numbered />
         {p.explain && <Hint icon="info">{typeof p.explain === 'string' ? shortExplain(p.explain) : p.explain}</Hint>}
-        <GradeBar options={p.gradeOptions} value={p.grade} onPick={p.onGrade} />
-        {(p.grade === null || p.grade < 3) && <ErrorTagPicker tags={SELF_TAGS} value={p.tags} onToggle={p.onTag} />}
+        {!p.gaveUp && <GradeBar options={p.gradeOptions} value={p.grade} onPick={p.onGrade} />}
+        {!p.gaveUp && (p.grade === null || p.grade < 3) && <ErrorTagPicker tags={SELF_TAGS} value={p.tags} onToggle={p.onTag} />}
       </BlockBody>
     </Block>
   );

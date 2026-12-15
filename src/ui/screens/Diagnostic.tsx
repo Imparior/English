@@ -1,8 +1,9 @@
 // Диагностика: intro, read, listen, produce, voice (3 voice samples, DiagVoice.tsx), result. Answers are saved after every probe (resume).
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { type DiagnosticPlan } from '../../engine';
+import type { Example } from '../../content';
+import { type Attempt, type DiagnosticPlan, type Probe } from '../../engine';
 import {
-  DIAG_VOICE_SAMPLES, PART_RU, answerChoice, answerTyped, finishDiagnostic, makePlan, minutesLeft, nextProbe, plural, probeView, startRecord, unitStatus,
+  DIAG_VOICE_SAMPLES, PART_RU, answerChoice, answerTyped, diagnosticAttempt, finishDiagnostic, makePlan, minutesLeft, nextProbe, plural, probeView, startRecord, unitStatus,
 } from '../../session';
 import { type DiagnosticAnswer, type DiagnosticRecord, type RecordingRow, listRecordings } from '../../storage';
 import { useApp } from '../app-data';
@@ -25,14 +26,21 @@ export function Diagnostic() {
   const [stage, setStage] = useState<Stage>(finished ? 'result' : started ? (nextProbe(plan, answers) ? 'probe' : 'voice') : 'intro');
   const next = nextProbe(plan, answers);
 
-  async function record(list: DiagnosticAnswer[], at = Date.now()) {
+  async function record(list: DiagnosticAnswer[], attempt?: Attempt, at = Date.now()) {
     setAnswers(list);
-    await app.saveDiagnostic({ ...startRecord(seed, app.diagnostic?.at ?? at), answers: list });
+    await app.saveDiagnostic({ ...startRecord(seed, app.diagnostic?.at ?? at), answers: list }, undefined, attempt);
   }
-  async function answer(a: DiagnosticAnswer) {
-    const list = [...answers, a];
-    await record(list);
-    setStage(nextProbe(plan, list) ? 'probe' : 'voice');
+  const answering = useRef(false);
+  async function answer(a: DiagnosticAnswer, probe: Probe, example: Example) {
+    if (answering.current || answers.some((x) => x.probeId === a.probeId)) return; // a double tap must not save the same probe twice
+    answering.current = true;
+    try {
+      // a typed answer is also an attempt of the log (phase 'diagnostic'), so "review my answers" sees it
+      const attempt = diagnosticAttempt(probe, a, { example, counter: answers.length, attemptNo: app.attempts.filter((x) => x.constructionId === probe.constructionId && x.mode === 'B').length + 1 });
+      const list = [...answers, attempt ? { ...a, attemptId: attempt.id } : a];
+      await record(list, attempt ?? undefined);
+      setStage(nextProbe(plan, list) ? 'probe' : 'voice');
+    } finally { answering.current = false; }
   }
 
   if (stage === 'intro') return <Intro plan={plan} onStart={() => setStage('probe')} onLater={back} />;
@@ -71,7 +79,7 @@ function Intro({ plan, onStart, onLater }: { plan: DiagnosticPlan; onStart: () =
   );
 }
 
-function ProbeScreen({ plan, next, left, onAnswer, onExit }: { plan: DiagnosticPlan; next: NonNullable<ReturnType<typeof nextProbe>>; left: number; onAnswer: (a: DiagnosticAnswer) => Promise<void>; onExit: () => void }) {
+function ProbeScreen({ plan, next, left, onAnswer, onExit }: { plan: DiagnosticPlan; next: NonNullable<ReturnType<typeof nextProbe>>; left: number; onAnswer: (a: DiagnosticAnswer, probe: Probe, example: Example) => Promise<void>; onExit: () => void }) {
   const app = useApp();
   const { probe, part, index, total } = next;
   const view = useMemo(() => probeView(app.content, probe), [app.content, probe]);
@@ -84,9 +92,9 @@ function ProbeScreen({ plan, next, left, onAnswer, onExit }: { plan: DiagnosticP
 
   const submitChoice = (skipped: boolean) => {
     const opt = pick !== null ? view.options[pick] : undefined;
-    void onAnswer(answerChoice(probe, { correct: !skipped && !!opt?.correct, at: Date.now(), promptEn: ex.en, ...(opt && !skipped ? { text: opt.text } : {}), skipped }));
+    void onAnswer(answerChoice(probe, { correct: !skipped && !!opt?.correct, at: Date.now(), promptEn: ex.en, ...(opt && !skipped ? { text: opt.text } : {}), skipped }), probe, ex);
   };
-  const submitTyped = (skipped: boolean) => void onAnswer(answerTyped(probe, { text: skipped ? '' : text, accepted: view.accepted, promptRu: ex.ru, at: Date.now(), skipped }));
+  const submitTyped = (skipped: boolean) => void onAnswer(answerTyped(probe, { text: skipped ? '' : text, accepted: view.accepted, promptRu: ex.ru, at: Date.now(), skipped }), probe, ex);
 
   const mode = part === 'read' ? 'A' : part === 'listen' ? 'E' : 'B';
   const q = part === 'read'

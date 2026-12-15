@@ -7,6 +7,6 @@ export * from './backend';
 export * from './memory';
 export * from './repos';
 export * from './backup';
-export { idbBackend, openIdb, defaultBackend, DB_NAME } from './idb';
+export { idbBackend, openIdb, defaultBackend, DB_NAME, DB_STALE_EVENT } from './idb';
 /** The app's repos over IndexedDB. */
 export const repos = createRepos(defaultBackend);

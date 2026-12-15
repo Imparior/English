@@ -43,7 +43,7 @@ export interface StatsModel {
 }
 
 const isCheck = (a: Attempt) => a.phase === 'check' || a.phase === 'delayed';
-const nonLearn = (a: Attempt) => a.phase !== 'learn';
+const nonLearn = (a: Attempt) => a.phase !== 'learn' && a.phase !== 'diagnostic';
 const within = (as: Attempt[], from: number, to: number) => as.filter((a) => a.ts >= from && a.ts < to);
 
 /** "2 ч 46 мин" / "35 мин" / "0 мин". */
